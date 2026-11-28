@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wo bist du? – Festival-Treffen</title>
+<style>
+:root{--bg:#0f1115;--card:#1a1d24;--txt:#f2f3f5;--mut:#9aa0aa;--acc:#ff7a3d;--ok:#3ddc97;--line:#2c313b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--txt);padding:16px;padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(16px + env(safe-area-inset-bottom));max-width:520px;margin-left:auto;margin-right:auto}
+h1{font-size:1.3rem;margin:0 0 4px}
+.sub{color:var(--mut);font-size:.85rem;margin-bottom:16px}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:14px}
+label{font-size:.8rem;color:var(--mut);display:block;margin-bottom:6px}
+input:not([type=file]){width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#101216;color:var(--txt);font-size:1rem}
+input[type=file]{width:100%;color:var(--mut);font-size:.9rem}
+.spots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.spot{padding:12px;border-radius:10px;border:1px solid var(--line);background:#101216;color:var(--txt);font-size:.95rem;cursor:pointer;text-align:left}
+.spot.on{border-color:var(--acc);background:#2a1d15}
+.btn{width:100%;padding:14px;border:0;border-radius:12px;background:var(--acc);color:#111;font-weight:700;font-size:1rem;margin-top:12px;cursor:pointer}
+.btn:disabled{opacity:.6}
+.btn.ghost{background:transparent;color:var(--mut);border:1px solid var(--line);font-weight:400;font-size:.9rem;padding:10px}
+.photo-prev{width:100%;max-height:200px;object-fit:cover;border-radius:10px;margin-top:10px;display:none}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.name{font-weight:600}
+.where{color:var(--ok);font-size:.95rem;text-align:right}
+.time{color:var(--mut);font-size:.75rem;text-align:right}
+.thumb{width:44px;height:44px;object-fit:cover;border-radius:8px;flex-shrink:0}
+.logthumb{width:28px;height:28px;object-fit:cover;border-radius:6px;flex-shrink:0}
+.warn{color:#ffb020;font-size:.85rem}
+.small{font-size:.8rem;color:var(--mut)}
+.meet{font-size:.95rem;color:var(--mut);margin-top:10px;min-height:1.2em}
+</style>
+</head>
+<body>
+<h1>Wo bist du?</h1>
+<div class="sub">Live-Status eurer Gruppe. Ohne Anmeldung, aktualisiert sich alle paar Sekunden.</div>
+
+<div class="card">
+  <label>Verlauf (neueste oben)</label>
+  <div id="log"><div class="warn">Lade …</div></div>
+</div>
+
+<div class="card">
+  <label>Aktuell in der Gruppe (letzte 3 Std.)</label>
+  <div id="peers"><div class="warn">Lade …</div></div>
+  <div class="meet" id="meetOut"></div>
+</div>
+
+<div class="card">
+  <label>Wo bist du gerade? <span style="color:var(--acc)">(Pflicht)</span></label>
+  <div class="spots" id="spots"></div>
+  <input id="custom" maxlength="40" placeholder="oder eigener Ort, z. B. Stage X, Bar links" style="margin-top:10px">
+
+  <label for="name" style="margin-top:14px">Name (optional)</label>
+  <input id="name" maxlength="16" placeholder="z. B. Burak">
+
+  <label for="meet" style="margin-top:14px">Gemeinsamer Treffpunkt (optional)</label>
+  <input id="meet" maxlength="60" placeholder="z. B. Merch-Stand um 22:00">
+
+  <label style="margin-top:14px">Foto (optional)</label>
+  <input id="photo" type="file" accept="image/*">
+  <img id="photoPrev" class="photo-prev" alt="">
+  <button class="btn ghost" id="clearPhoto" style="display:none">Foto entfernen</button>
+
+  <button class="btn" id="send">Status senden</button>
+  <div class="small" id="hint" style="margin-top:8px"></div>
+</div>
+
+<script>
+// Hier die URL der Apps-Script-Web-App eintragen (siehe Code.gs)
+const API = 'PASTE_APPS_SCRIPT_URL_HERE';
+const KEY = 'wo-bist-du';
+const SPOTS = ['MainStage','Hardstyle','Bühne A','Bühne B','Bar','Food','Küche','Merch','Toiletten','Ausgang','Garderobe'];
+const WINDOW_MS = 3 * 60 * 60 * 1000;
+const $ = id => document.getElementById(id);
+
+let selected = '';
+let photo = '';
+let entries = [];
+
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
+if (saved.name) $('name').value = saved.name;
+selected = saved.where || '';
+
+function setHint(t) { $('hint').textContent = t; }
+function fmtTime(t) { return new Date(t).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }); }
+function currentWhere() { return $('custom').value.trim() || selected; }
+
+function safeImg(src, cls) {
+  if (typeof src !== 'string' || !src.startsWith('data:image/')) return null;
+  const i = document.createElement('img');
+  i.src = src; i.className = cls; i.alt = '';
+  return i;
+}
+
+function renderSpots() {
+  const box = $('spots');
+  box.textContent = '';
+  SPOTS.forEach(s => {
+    const b = document.createElement('button');
+    b.className = 'spot' + (selected === s ? ' on' : '');
+    b.textContent = s;
+    b.onclick = () => { selected = s; $('custom').value = ''; renderSpots(); };
+    box.appendChild(b);
+  });
+}
+
+function compressPhoto(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, 240 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.width * s));
+      c.height = Math.max(1, Math.round(img.height * s));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL('image/jpeg', 0.6));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('bild')); };
+    img.src = url;
+  });
+}
+
+$('photo').addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  try {
+    photo = await compressPhoto(f);
+    $('photoPrev').src = photo;
+    $('photoPrev').style.display = 'block';
+    $('clearPhoto').style.display = 'block';
+    setHint('Foto bereit. Mit „Status senden“ übernehmen.');
+  } catch (err) {
+    setHint('Foto konnte nicht geladen werden.');
+  }
+});
+
+$('clearPhoto').onclick = () => {
+  photo = '';
+  $('photo').value = '';
+  $('photoPrev').style.display = 'none';
+  $('clearPhoto').style.display = 'none';
+  setHint('');
+};
+
+function render() {
+  const now = Date.now();
+  const logBox = $('log');
+  logBox.textContent = '';
+  if (!entries.length) {
+    const w = document.createElement('div');
+    w.className = 'warn';
+    w.textContent = 'Noch keine Einträge.';
+    logBox.appendChild(w);
+  }
+  entries.forEach(e => {
+    const row = document.createElement('div');
+    row.className = 'row';
+    const left = document.createElement('div');
+    left.style.display = 'flex';
+    left.style.alignItems = 'center';
+    left.style.gap = '8px';
+    const img = safeImg(e.photo, 'logthumb');
+    if (img) left.appendChild(img);
+    const t = document.createElement('span');
+    t.textContent = fmtTime(e.at) + '  ' + (e.name || 'Jemand') + ' → ' + e.where;
+    left.appendChild(t);
+    row.appendChild(left);
+    logBox.appendChild(row);
+  });
+
+  // Aktuell: pro Name der neueste Eintrag, nur letzte 3 Stunden
+  const peersBox = $('peers');
+  peersBox.textContent = '';
+  const seenNames = new Set();
+  const current = [];
+  entries.forEach((e, i) => {
+    if (now - e.at > WINDOW_MS) return;
+    const key = e.name ? 'n:' + e.name : 'a:' + i;
+    if (seenNames.has(key)) return;
+    seenNames.add(key);
+    current.push(e);
+  });
+  if (!current.length) {
+    const w = document.createElement('div');
+    w.className = 'warn';
+    w.textContent = 'Gerade niemand eingetragen.';
+    peersBox.appendChild(w);
+  }
+  current.forEach(e => {
+    const row = document.createElement('div');
+    row.className = 'row';
+    const left = document.createElement('div');
+    const n = document.createElement('div');
+    n.className = 'name';
+    n.textContent = e.name || 'Jemand';
+    left.appendChild(n);
+    const right = document.createElement('div');
+    const w = document.createElement('div');
+    w.className = 'where';
+    w.textContent = e.where;
+    const tm = document.createElement('div');
+    tm.className = 'time';
+    tm.textContent = 'seit ' + fmtTime(e.at);
+    right.appendChild(w);
+    right.appendChild(tm);
+    row.appendChild(left);
+    row.appendChild(right);
+    const img = safeImg(e.photo, 'thumb');
+    if (img) row.appendChild(img);
+    peersBox.appendChild(row);
+  });
+
+  const withMeet = entries.find(e => e.meet && now - e.at < WINDOW_MS);
+  $('meetOut').textContent = withMeet
+    ? 'Treffpunkt: ' + withMeet.meet + ' (von ' + (withMeet.name || 'Jemand') + ')'
+    : '';
+}
+
+async function load() {
+  if (!API.startsWith('https://')) {
+    setHint('Noch keine API-URL eingetragen.');
+    return;
+  }
+  try {
+    const r = await fetch(API + '?t=' + Date.now());
+    const j = await r.json();
+    entries = j.entries || [];
+    render();
+  } catch (e) {
+    setHint('Verbindung zum Server fehlgeschlagen. Neu laden.');
+  }
+}
+
+async function push() {
+  const where = currentWhere();
+  if (!where) { setHint('Bitte zuerst eine Stage, Bar oder Küche wählen.'); return; }
+  const name = $('name').value.trim().slice(0, 16);
+  const meet = $('meet').value.trim();
+  try { localStorage.setItem(KEY, JSON.stringify({ name, where: selected })); } catch (e) {}
+
+  $('send').disabled = true;
+  setHint('Sende …');
+  try {
+    const r = await fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ name, where, meet, photo })
+    });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || 'Fehler');
+    setHint('Gesendet um ' + fmtTime(j.at));
+    await load();
+  } catch (e) {
+    setHint('Senden fehlgeschlagen. Internet prüfen und nochmal versuchen.');
+  } finally {
+    $('send').disabled = false;
+  }
+}
+
+renderSpots();
+$('send').onclick = push;
+load();
+setInterval(load, 5000);
+</script>
+</body>
+</html>
