@@ -16,22 +16,26 @@
   // ---- Betriebe ----
   function renderList() {
     const l = $('list'); l.innerHTML = '';
-    all().forEach((b, i) => {
+    all().forEach(b => {
       const el = document.createElement('button');
-      el.className = 'biz'; el.textContent = b.name;
-      const s = document.createElement('span'); s.textContent = b.eigen ? 'eigener ›' : '›'; el.appendChild(s);
+      el.className = 'tile'; el.textContent = b.name;
+      if (/DEINE_SCRIPT_ID/.test(b.apiUrl)) { const s = document.createElement('small'); s.textContent = 'Backend fehlt noch'; el.appendChild(s); }
       el.onclick = () => pick(b);
       l.appendChild(el);
     });
+    const add = document.createElement('button');
+    add.className = 'tile empty'; add.innerHTML = '<b>+</b>Betrieb hinzufügen';
+    add.onclick = () => { $('addForm').classList.remove('hidden'); $('aName').focus(); };
+    l.appendChild(add);
   }
   function pick(b) {
     biz = b; $('lName').textContent = b.name; $('loginMsg').textContent = '';
+    if (/DEINE_SCRIPT_ID/.test(b.apiUrl)) { show('vLogin'); $('pin').value = ''; $('loginMsg').textContent = 'Für diesen Betrieb ist noch kein Backend eingerichtet (siehe README). Trag die Script-URL in betriebe.js ein.'; $('loginMsg').className = 'msg err'; return; }
     let saved = ''; try { saved = localStorage.getItem(PINK + b.id) || ''; } catch (e) {}
     $('pin').value = saved; $('remember').checked = !!saved;
     show('vLogin');
     if (saved) login();
   }
-  $('addToggle').onclick = () => $('addForm').classList.toggle('hidden');
   $('addForm').onsubmit = e => {
     e.preventDefault();
     const api = $('aApi').value.trim();

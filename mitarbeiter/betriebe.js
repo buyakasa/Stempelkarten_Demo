@@ -12,5 +12,11 @@ window.BETRIEBE = [
     name: 'Salon Feinschnitt',
     apiUrl: 'https://script.google.com/macros/s/AKfycbxm6b8nEk2y9uYOLPYvjG9wWTsTX8qSbpIKfnDLv8fvxPgdkIktUcN0wNCdG8yuj3Sa/exec',
     siteUrl: 'https://buyakasa.github.io/Stempelkarten_Demo/feinschnitt/index.html'
+  },
+  {
+    id: 'fusspflege',
+    name: 'Fußpflege Musterschritt',
+    apiUrl: 'https://script.google.com/macros/s/DEINE_SCRIPT_ID/exec', // nach dem Einrichten des Backends hier die echte URL eintragen
+    siteUrl: 'https://buyakasa.github.io/Stempelkarten_Demo/fusspflege/index.html'
   }
 ];
