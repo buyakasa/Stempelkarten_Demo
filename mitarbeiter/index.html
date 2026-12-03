@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stempeln</title>
+<meta name="theme-color" content="#111827">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <!-- 1. Betrieb wählen -->
+  <section id="vHome">
+    <h1>Stempeln</h1>
+    <p class="muted">Betrieb wählen</p>
+    <div id="list"></div>
+    <button id="addToggle" class="ghost">+ Betrieb hinzufügen</button>
+    <form id="addForm" class="card hidden" autocomplete="off">
+      <label>Name<input id="aName" required placeholder="z. B. Café Sonne"></label>
+      <label>Script-URL (endet auf /exec)<input id="aApi" required inputmode="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
+      <label>Adresse der Kunden-Seite<input id="aSite" inputmode="url" placeholder="https://…/index.html"></label>
+      <button class="primary">Speichern</button>
+      <p id="aMsg" class="msg"></p>
+    </form>
+  </section>
+
+  <!-- 2. PIN -->
+  <section id="vLogin" class="hidden">
+    <button class="back" data-go="home">‹ Betriebe</button>
+    <h1 id="lName"></h1>
+    <label>Personal-PIN<input id="pin" type="password" inputmode="numeric" autocomplete="off"></label>
+    <label class="check"><input id="remember" type="checkbox"> PIN auf diesem Gerät merken</label>
+    <button id="loginBtn" class="primary">Anmelden</button>
+    <p id="loginMsg" class="msg"></p>
+  </section>
+
+  <!-- 3. Stempeln -->
+  <section id="vApp" class="hidden">
+    <button class="back" data-go="home">‹ Betrieb wechseln</button>
+    <h1 id="aTitle"></h1>
+    <p id="oldWarn" class="warn hidden">Das Backend dieses Betriebs ist noch alt. Mehrfach-Stempel, Entfernen und Rückgängig gehen erst nach dem Update (siehe README).</p>
+
+    <div class="card">
+      <video id="video" playsinline muted></video>
+      <canvas id="canvas" hidden></canvas>
+      <div class="row">
+        <input id="manual" placeholder="Karten-ID" autocapitalize="characters">
+        <button id="useManual">Öffnen</button>
+      </div>
+    </div>
+
+    <div id="cardPanel" class="card hidden">
+      <p id="cardInfo" class="info"></p>
+      <div id="slots" class="slots"></div>
+
+      <div class="stepper">
+        <button id="minus" aria-label="weniger">−</button>
+        <output id="cnt">1</output>
+        <button id="plus" aria-label="mehr">+</button>
+      </div>
+      <button id="stampBtn" class="primary">Stempel geben</button>
+      <button id="removeBtn" class="danger">Stempel entfernen</button>
+      <button id="redeemBtn" class="primary hidden">Prämie einlösen</button>
+
+      <div class="row two">
+        <button id="undoBtn" class="ghost">↩ Rückgängig</button>
+        <button id="clearBtn" class="ghost">Karte leeren</button>
+      </div>
+      <div id="confirm" class="confirm hidden">
+        <p id="confirmText"></p>
+        <div class="row two"><button id="confirmYes" class="danger">Ja</button><button id="confirmNo" class="ghost">Abbrechen</button></div>
+      </div>
+
+      <p id="result" class="msg"></p>
+
+      <h3>Verlauf</h3>
+      <p class="small muted">Nichts geht verloren. „Auf diesen Stand“ stellt die Karte so wieder her, wie sie danach war.</p>
+      <ul id="hist" class="hist"></ul>
+      <button id="nextBtn" class="ghost">Nächster Kunde</button>
+    </div>
+
+    <div class="card">
+      <button id="newBtn" class="ghost">Neue Karte anlegen</button>
+      <div id="newPanel" class="hidden">
+        <p>Diesen Code dem Kunden zeigen:</p>
+        <div id="newQr" class="qr"></div>
+        <p id="newLink" class="small"></p>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="betriebe.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
