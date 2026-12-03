@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fußpflege Musterschritt · Hildesheim</title>
+<style>
+/* Drei Pastelltöne: Nebelblau, Apricot, Salbei. Dazu nur Tinte (dunkles Blau) und Weiß. */
+:root {
+  --nebel: #dde5ef;
+  --apricot: #f3d6c5;
+  --salbei: #d6e0d4;
+  --tinte: #27324a;
+  --tinte-2: #5f6a80;
+  --grund: #fbfcfd;
+  --haar: rgba(39, 50, 74, .14);
+  --fehler: #9c3b2e;
+  --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body {
+  margin: 0; background: var(--grund); color: var(--tinte);
+  font-family: var(--sans); font-size: 18px; line-height: 1.6; font-weight: 400;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--grund); z-index: 40; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--tinte); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-left: max(24px, var(--safe-l)); padding-right: max(24px, var(--safe-r)); }
+
+/* Typografie: Serif für Überschriften, leicht und groß; Atkinson für alles Lesbare */
+.h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(60px, 10vw, 128px); line-height: .95; letter-spacing: -.03em; }
+.h2 { font-family: var(--serif); font-weight: 350; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.05; letter-spacing: -.02em; }
+.h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 2.6vw, 32px); line-height: 1.15; letter-spacing: -.01em; }
+.lead { font-size: clamp(19px, 1.7vw, 21px); line-height: 1.6; color: var(--tinte-2); max-width: 40ch; font-weight: 300; }
+.klein { font-size: 16px; color: var(--tinte-2); }
+section { padding-block: clamp(64px, 8vw, 104px); }
+
+/* Kopf */
+.kopf { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: rgba(251, 252, 253, .86); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom: 1px solid transparent; transition: border-color .3s ease; }
+.kopf.unten { border-bottom-color: var(--haar); }
+.kopf .wrap { display: flex; align-items: center; gap: 32px; height: 72px; }
+.marke { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.marke svg { width: 26px; height: 30px; }
+.marke span { font-family: var(--serif); font-size: 23px; font-weight: 400; letter-spacing: -.01em; }
+.kopf nav { display: flex; gap: 30px; margin-left: auto; font-size: 16px; }
+.kopf nav a { text-decoration: none; color: var(--tinte-2); transition: color .2s ease; }
+.kopf nav a:hover { color: var(--tinte); }
+.kopf .tel { font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap; padding: 9px 16px; border-radius: 999px; background: var(--nebel); }
+@media (max-width: 880px) { .kopf nav { display: none; } .kopf .tel { margin-left: auto; } }
+
+/* Knöpfe: Tinte auf Pastell, ruhig und eindeutig */
+.knopf {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 56px; padding: 0 30px; border-radius: 999px; border: 0; cursor: pointer;
+  background: var(--tinte); color: #fff; font-weight: 600; font-size: 17px; letter-spacing: .005em; text-decoration: none;
+  transition: transform .2s ease, background .2s ease;
+}
+.knopf:hover { background: #1c2538; }
+.knopf:active { transform: scale(.98); }
+.knopf.leise { background: transparent; color: var(--tinte); box-shadow: inset 0 0 0 1px var(--tinte); }
+.knopf.leise:hover { background: var(--nebel); box-shadow: inset 0 0 0 1px transparent; }
+.knopf.klein { min-height: 44px; padding: 0 20px; font-size: 16px; }
+.knopf[disabled] { opacity: .45; cursor: default; }
+
+/* Hero */
+.hero { padding: clamp(32px, 6vw, 80px) 0 clamp(48px, 6vw, 80px); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(28px, 6vw, 88px); align-items: center; }
+.offen { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; color: var(--tinte-2); margin-bottom: 30px; }
+.offen i { width: 8px; height: 8px; border-radius: 50%; background: #7fa37a; box-shadow: 0 0 0 5px var(--salbei); }
+.offen.zu i { background: var(--tinte-2); box-shadow: 0 0 0 5px var(--nebel); }
+.hero .h1 .z { display: block; overflow: hidden; padding-bottom: .08em; }
+.hero .h1 .z > span { display: block; }
+.hero .h1 em { font-style: italic; }
+.hero .lead { margin-top: 30px; }
+.hero .tun { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+.sohlen-rahmen { position: relative; border-radius: 240px 240px 32px 32px; background: var(--apricot); padding: 13% 12% 10%; justify-self: center; width: 100%; max-width: 420px; }
+.sohlen { position: relative; aspect-ratio: 260 / 330; width: 100%; }
+.sohlen .feld {
+  position: absolute; inset: 0; background: var(--nebel);
+  background-image: repeating-radial-gradient(ellipse at 34% 30%, transparent 0 8px, rgba(39, 50, 74, .22) 8px 9px), repeating-radial-gradient(ellipse at 72% 74%, transparent 0 8px, rgba(39, 50, 74, .18) 8px 9px);
+  -webkit-mask: var(--fuss-maske) center / contain no-repeat; mask: var(--fuss-maske) center / contain no-repeat;
+}
+.sohlen .feld.lebt { background-image: none; }
+.sohlen-rahmen figcaption { margin-top: 18px; text-align: center; font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--tinte-2); }
+@media (max-width: 760px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .sohlen-rahmen { max-width: 260px; justify-self: start; order: 2; }
+}
+
+/* Einführung */
+.warum { padding-block: 0 clamp(56px, 7vw, 96px); }
+.warum .wrap > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 24px clamp(32px, 6vw, 96px); padding-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--haar); }
+.warum p { color: var(--tinte-2); max-width: 58ch; }
+.warum p + p { margin-top: 14px; }
+.warum strong { color: var(--tinte); font-weight: 600; }
+@media (max-width: 760px) { .warum .wrap > div { grid-template-columns: 1fr; } }
+
+/* Wo drückt der Schuh? */
+.leistungen-sek { background: var(--nebel); border-radius: clamp(28px, 4vw, 48px); margin-inline: max(12px, var(--safe-l)); }
+.karte { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); gap: clamp(32px, 7vw, 104px); align-items: start; margin-top: 48px; }
+.fuss-wahl svg { width: 100%; height: auto; display: block; overflow: visible; }
+.fuss-wahl .haut { fill: #fff; stroke: var(--tinte); stroke-width: 1; }
+.zone { fill: var(--apricot); fill-opacity: 0; cursor: pointer; transition: fill-opacity .3s ease; }
+.zone:hover { fill-opacity: .55; }
+.zone.an { fill-opacity: 1; }
+.zone:focus-visible { outline: none; fill-opacity: .7; }
+.zonen-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.zonen-knoepfe button { border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; background: rgba(255, 255, 255, .6); font-size: 16px; transition: background .2s ease; }
+.zonen-knoepfe button:hover { background: #fff; }
+.zonen-knoepfe button[aria-pressed="true"] { background: var(--tinte); color: #fff; }
+.befund { min-height: 0; }
+.befund > p { margin-top: 10px; color: var(--tinte-2); max-width: 48ch; }
+.behandlungen { list-style: none; margin: 28px 0 0; padding: 0; }
+.behandlungen li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; padding: 20px 0; border-top: 1px solid var(--haar); }
+.behandlungen li:last-child { border-bottom: 1px solid var(--haar); }
+.behandlungen b { font-weight: 600; font-size: 19px; }
+.behandlungen .preis { font-family: var(--serif); font-size: 24px; font-weight: 400; text-align: right; font-variant-numeric: lining-nums tabular-nums; line-height: 1.2; }
+.behandlungen p { grid-column: 1; color: var(--tinte-2); font-size: 16px; max-width: 54ch; }
+.behandlungen .dauer { grid-column: 2; grid-row: 2; text-align: right; font-size: 15px; color: var(--tinte-2); }
+.behandlungen .wahl { grid-column: 1 / -1; justify-self: start; margin-top: 8px; border: 0; background: none; padding: 4px 0; cursor: pointer; font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.befund .zusatz { margin-top: 18px; font-size: 15px; color: var(--tinte-2); }
+@media (max-width: 760px) { .karte { grid-template-columns: 1fr; } .fuss-wahl { max-width: 230px; } .befund { min-height: 0; } }
+
+/* Ablauf, kompakt */
+.ablauf-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 40px; }
+.zeitstrahl { display: flex; gap: 4px; margin-top: 44px; height: 8px; }
+.zeitstrahl i { display: block; height: 100%; border-radius: 4px; transform-origin: left; }
+.schritte { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 22px; }
+.schritte b { display: block; font-family: var(--serif); font-weight: 400; font-size: 23px; margin-bottom: 4px; }
+.schritte b span { font-size: 16px; font-family: var(--sans); color: var(--tinte-2); margin-left: 6px; }
+.schritte p { color: var(--tinte-2); font-size: 16px; }
+.hygiene { margin-top: 40px; font-size: 16px; color: var(--tinte-2); max-width: 70ch; }
+.hygiene strong { color: var(--tinte); font-weight: 600; }
+@media (max-width: 820px) { .schritte { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .schritte { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+
+/* Termin */
+.termin-sek { background: var(--salbei); border-radius: clamp(28px, 4vw, 48px); margin-inline: max(12px, var(--safe-l)); }
+.buchen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: clamp(28px, 5vw, 72px); align-items: start; margin-top: 44px; }
+.schritt { padding-bottom: 30px; }
+.schritt + .schritt { padding-top: 28px; border-top: 1px solid var(--haar); }
+.schritt .titel { font-family: var(--serif); font-size: 22px; font-weight: 400; margin-bottom: 14px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend.titel { padding: 0; float: left; width: 100%; }
+legend + * { clear: both; }
+.wahl-gitter { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 8px; }
+.wahl-gitter label { display: block; position: relative; padding: 12px 16px; border-radius: 16px; background: rgba(255, 255, 255, .55); cursor: pointer; line-height: 1.35; transition: background .2s ease, box-shadow .2s ease; }
+.wahl-gitter label:hover { background: rgba(255, 255, 255, .85); }
+.wahl-gitter input { position: absolute; opacity: 0; pointer-events: none; }
+.wahl-gitter label:has(input:checked) { background: #fff; box-shadow: inset 0 0 0 1.5px var(--tinte); }
+.wahl-gitter label:has(input:focus-visible) { outline: 2px solid var(--tinte); outline-offset: 2px; }
+.wahl-gitter small { display: block; color: var(--tinte-2); font-size: 14px; }
+.tage { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.tage button { flex: none; scroll-snap-align: start; width: 70px; padding: 10px 0; border: 0; border-radius: 16px; background: rgba(255, 255, 255, .55); cursor: pointer; display: grid; justify-items: center; line-height: 1.25; }
+.tage button b { font-family: var(--serif); font-weight: 400; font-size: 26px; font-variant-numeric: lining-nums; }
+.tage button small { font-size: 13px; color: var(--tinte-2); }
+.tage button[aria-pressed="true"] { background: var(--tinte); color: #fff; }
+.tage button[aria-pressed="true"] small { color: rgba(255, 255, 255, .7); }
+.zeiten { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.zeiten button { min-height: 46px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .55); cursor: pointer; font-variant-numeric: tabular-nums; }
+.zeiten button[aria-pressed="true"] { background: var(--tinte); color: #fff; }
+.zeiten button:disabled { background: transparent; color: rgba(39, 50, 74, .35); text-decoration: line-through; cursor: default; }
+.leer { grid-column: 1 / -1; color: var(--tinte-2); font-size: 16px; padding: 6px 0; }
+.felder { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+.feldchen { display: grid; gap: 4px; }
+.feldchen label { font-size: 15px; color: var(--tinte-2); }
+.feldchen input { min-height: 52px; border: 0; border-radius: 14px; padding: 0 16px; background: rgba(255, 255, 255, .7); box-shadow: inset 0 0 0 1px transparent; }
+.feldchen input:focus { outline: none; background: #fff; box-shadow: inset 0 0 0 1.5px var(--tinte); }
+.haken { display: flex; gap: 12px; align-items: flex-start; margin-top: 16px; cursor: pointer; font-size: 17px; }
+.haken input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--tinte); flex: none; }
+.haken small { display: block; color: var(--tinte-2); font-size: 15px; }
+#adresseFeld { margin-top: 12px; }
+
+.zettel-halter { position: sticky; top: 100px; }
+.zettel { position: relative; background: #fff; border-radius: 22px; padding: 30px 28px 26px; box-shadow: 0 30px 60px -36px rgba(39, 50, 74, .45); }
+.zettel .von { font-size: 14px; color: var(--tinte-2); }
+.zettel .wer { font-family: var(--serif); font-size: 26px; font-weight: 400; margin-bottom: 18px; }
+.zeile { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 10px 0 6px; border-bottom: 1px dashed var(--haar); }
+.zeile span { font-size: 14px; color: var(--tinte-2); }
+.zeile b { font-weight: 600; font-size: 17px; min-height: 1.5em; }
+.zeile b.offen-l { color: rgba(39, 50, 74, .3); font-weight: 400; }
+.zettel .summe { display: flex; justify-content: space-between; align-items: baseline; margin-top: 20px; }
+.zettel .summe span:last-child { font-family: var(--serif); font-size: 32px; font-variant-numeric: lining-nums; }
+.zettel .knopf { width: 100%; margin-top: 20px; }
+.zettel .hinweis { margin-top: 14px; font-size: 14px; color: var(--tinte-2); }
+.zettel .meldung { margin-top: 12px; font-size: 15px; color: var(--fehler); }
+.siegel {
+  position: absolute; right: 24px; bottom: 130px; width: 98px; height: 98px; border-radius: 50%;
+  background: var(--apricot); color: var(--tinte); display: grid; place-items: center; text-align: center;
+  font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 1.05; transform: rotate(-12deg); opacity: 0; pointer-events: none;
+}
+@media (max-width: 860px) { .buchen { grid-template-columns: minmax(0, 1fr); } .zettel-halter { position: static; } }
+
+/* Stempelkarte */
+.treue { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: clamp(28px, 6vw, 88px); align-items: center; }
+.treue .lead { margin-top: 18px; }
+#stempelkarte { padding-top: 0; }
+@media (max-width: 860px) { .treue { grid-template-columns: minmax(0, 1fr); } }
+.karte-ui { background: var(--nebel); border-radius: 28px; padding: 28px 26px 24px; display: grid; gap: 20px; }
+.karte-ui header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.karte-ui header strong { font-family: var(--serif); font-weight: 400; font-size: 22px; }
+.chip { font-size: 13px; padding: 3px 11px; border-radius: 999px; background: rgba(255, 255, 255, .7); white-space: nowrap; }
+.chip.live { background: var(--apricot); }
+.abdruecke { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; align-items: end; height: 108px; }
+.abdruck { display: grid; justify-items: center; align-self: var(--y); }
+.abdruck svg { width: 100%; max-width: 26px; height: auto; fill: none; stroke: var(--tinte); stroke-opacity: .35; stroke-width: 1.4; }
+.abdruck.an svg { fill: var(--apricot); stroke: var(--tinte); stroke-opacity: 1; stroke-width: 1.6; }
+.abdruck small { font-size: 12px; color: var(--tinte-2); margin-top: 4px; }
+.karte-ui .stand { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; font-size: 16px; }
+.karte-ui .stand strong { font-weight: 600; }
+.karte-ui .faellig { font-weight: 600; }
+.qr { display: grid; justify-items: center; gap: 8px; padding-top: 20px; border-top: 1px solid var(--haar); }
+.qr-box { background: #fff; padding: 12px; border-radius: 16px; line-height: 0; }
+.qr-box svg { width: 170px; height: 170px; max-width: 100%; }
+.code { font-weight: 600; letter-spacing: .12em; }
+.verbinden { display: flex; gap: 8px; margin-top: 8px; }
+.verbinden input { flex: 1; min-width: 0; min-height: 48px; border: 0; border-radius: 999px; padding: 0 18px; background: var(--nebel); text-transform: uppercase; letter-spacing: .08em; }
+.verbinden input::placeholder { text-transform: none; letter-spacing: 0; }
+.karten-tun { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.karten-msg { margin-top: 12px; color: var(--fehler); font-size: 15px; }
+
+/* Besuch */
+.besuch { padding-bottom: clamp(48px, 6vw, 72px); }
+.besuch .gitter { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 36px 64px; margin-top: 40px; padding-top: 36px; border-top: 1px solid var(--haar); }
+.besuch .h3 { font-size: 24px; margin-bottom: 12px; }
+.zeiten-liste { list-style: none; margin: 0; padding: 0; font-size: 16px; }
+.zeiten-liste li { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-bottom: 1px solid var(--haar); }
+.zeiten-liste li span:last-child { color: var(--tinte-2); }
+.zeiten-liste li.heute { font-weight: 600; }
+.zeiten-liste li.heute span:last-child { color: var(--tinte); }
+.besuch address { font-style: normal; }
+.gross-tel { display: inline-block; font-family: var(--serif); font-size: clamp(30px, 3.4vw, 38px); font-weight: 400; text-decoration: none; margin: 8px 0 2px; font-variant-numeric: lining-nums; }
+.fakten { margin: 0; padding: 0; list-style: none; color: var(--tinte-2); font-size: 16px; }
+.fakten li { padding: 7px 0; border-bottom: 1px solid var(--haar); }
+
+footer { padding: 32px 0 calc(40px + var(--safe-b)); font-size: 14px; color: var(--tinte-2); }
+footer .wrap { border-top: 1px solid var(--haar); padding-top: 24px; }
+footer p + p { margin-top: 6px; }
+
+/* Handy: Anrufen und Termin unten, erst nach dem Hero */
+.daumen { display: none; }
+@media (max-width: 760px) {
+  body { padding-bottom: calc(80px + var(--safe-b)); }
+  .daumen {
+    display: grid; grid-template-columns: 1fr 1.5fr; gap: 8px; position: fixed; z-index: 35;
+    left: max(12px, var(--safe-l)); right: max(12px, var(--safe-r)); bottom: calc(12px + var(--safe-b));
+    padding: 7px; border-radius: 999px; background: rgba(251, 252, 253, .9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    box-shadow: 0 10px 30px -12px rgba(39, 50, 74, .35), inset 0 0 0 1px var(--haar);
+    transition: transform .4s cubic-bezier(.3, 1.3, .5, 1), opacity .25s ease;
+  }
+  .daumen .knopf { min-height: 50px; padding: 0 12px; }
+  .daumen.weg { transform: translateY(130%); opacity: 0; pointer-events: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="kopf" id="kopf">
+  <div class="wrap">
+    <a class="marke" href="#start" aria-label="Fußpflege Musterschritt, zum Anfang">
+      <svg viewBox="0 0 52 60" aria-hidden="true" id="logo"></svg>
+      <span>Musterschritt</span>
+    </a>
+    <nav aria-label="Bereiche">
+      <a href="#stempelkarte">Stempelkarte</a>
+      <a href="#leistungen">Leistungen</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#termin">Termin</a>
+      <a href="#besuch">Anfahrt</a>
+    </nav>
+    <a class="tel" href="tel:05121123456">05121 123 456</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="start" aria-labelledby="heroTitel">
+    <div class="wrap">
+      <div>
+        <p class="offen" id="offen"><i></i><span id="offenText">Heute geöffnet</span></p>
+        <h1 class="h1" id="heroTitel"><span class="z"><span>Gut</span></span><span class="z"><span>zu Fuß.</span></span></h1>
+        <p class="lead">Medizinische Fußpflege in Hildesheim, auch bei Diabetes und als Hausbesuch.</p>
+        <div class="tun">
+          <a class="knopf" href="#termin">Termin buchen</a>
+          <a class="knopf leise" href="#leistungen">Leistungen ansehen</a>
+        </div>
+      </div>
+      <figure class="sohlen-rahmen" style="margin:0" aria-hidden="true">
+        <div class="sohlen"><div class="feld" id="sohlenFeld"></div></div>
+        <figcaption>So sieht eine Fußdruckmessung aus</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="warum" aria-labelledby="warumTitel">
+    <div class="wrap">
+      <div>
+        <h2 class="h3" id="warumTitel">Warum regelmäßige Fußpflege wichtig ist</h2>
+        <div>
+          <p>Schmerzt der Fuß, ändert sich der Gang, und das spüren bald auch Knie und Rücken. <strong>Bei Diabetes</strong> heilen schon kleine Verletzungen schlecht. Wer alle vier bis sechs Wochen kommt, erkennt Probleme früh.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stempelkarte" aria-labelledby="treueTitel">
+    <div class="wrap treue">
+      <div>
+        <h2 class="h2" id="treueTitel">Jeder Besuch ein Schritt</h2>
+        <p class="lead" id="karteLead">Nach 8 Behandlungen schenken wir Ihnen ein Fußbad mit Massage.</p>
+        <div id="verbindenBox" hidden>
+          <label class="klein" for="codeEingabe" style="display:block;margin-top:24px">Karten-Code eingeben</label>
+          <form class="verbinden" id="verbindenForm" novalidate>
+            <input id="codeEingabe" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="z. B. 7F3K9Q2M" maxlength="12">
+            <button class="knopf klein" type="submit">Verbinden</button>
+          </form>
+        </div>
+        <div class="karten-tun" id="kartenTun"></div>
+        <p class="karten-msg" id="kartenMsg" role="status"></p>
+      </div>
+      <div class="karte-ui" id="karteUi">
+        <header><strong>Treuekarte</strong><span class="chip" id="kartenChip">Beispiel</span></header>
+        <div class="abdruecke" id="abdruecke"></div>
+        <div class="stand"><strong id="kartenStand">5 von 8 Besuchen</strong><span id="kartenPraemie"></span></div>
+        <div class="qr" id="qrWrap" hidden>
+          <span class="klein">Beim Termin vorzeigen</span>
+          <div class="qr-box" id="qr"></div>
+          <span class="code" id="kartenCode"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="leistungen-sek" id="leistungen" aria-labelledby="leistTitel">
+    <div class="wrap">
+      <h2 class="h2" id="leistTitel">Wo drückt der Schuh?</h2>
+      <p class="lead" style="margin-top:14px">Tippen Sie auf die Stelle, die Ihnen Beschwerden macht.</p>
+      <div class="karte">
+        <div class="fuss-wahl">
+          <svg id="fussKarte" viewBox="-8 -8 126 316" role="group" aria-label="Fußsohle mit Bereichen zum Antippen"></svg>
+          <div class="zonen-knoepfe" id="zonenKnoepfe" role="group" aria-label="Bereich wählen"></div>
+        </div>
+        <div class="befund" id="befund" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ablauf" aria-labelledby="ablaufTitel">
+    <div class="wrap">
+      <div class="ablauf-kopf">
+        <h2 class="h2" id="ablaufTitel">So läuft Ihr Termin ab</h2>
+        <p class="klein">Etwa 45 Minuten für eine medizinische Fußpflege</p>
+      </div>
+      <div class="zeitstrahl" id="zeitstrahl" aria-hidden="true">
+        <i style="flex:5;background:var(--nebel)"></i><i style="flex:10;background:var(--salbei)"></i><i style="flex:25;background:var(--apricot)"></i><i style="flex:5;background:var(--nebel)"></i>
+      </div>
+      <div class="schritte">
+        <div><b>Gespräch<span>5 Min.</span></b><p>Was stört Sie, welche Medikamente nehmen Sie? Dann schauen wir uns beide Füße an.</p></div>
+        <div><b>Fußbad<span>10 Min.</span></b><p>Warmes Wasser mit Kamille macht Haut und Nägel weich.</p></div>
+        <div><b>Behandlung<span>25 Min.</span></b><p>Nägel, Hornhaut, Hühneraugen. Sagen Sie jederzeit, wenn etwas unangenehm ist.</p></div>
+        <div><b>Pflege<span>5 Min.</span></b><p>Creme, ein Tipp für zu Hause und der nächste Termin.</p></div>
+      </div>
+      <p class="hygiene"><strong>Hygiene:</strong> Jedes Instrument kommt steril verpackt aus dem Autoklaven und wird vor Ihren Augen geöffnet. Feilen, Klingen und Handschuhe benutzen wir nur einmal.</p>
+    </div>
+  </section>
+
+  <section class="termin-sek" id="termin" aria-labelledby="terminTitel">
+    <div class="wrap">
+      <h2 class="h2" id="terminTitel">Termin buchen</h2>
+      <p class="lead" style="margin-top:14px">Wir bestätigen Ihren Termin per Anruf oder SMS.</p>
+      <div class="buchen">
+        <form id="terminForm" novalidate>
+          <fieldset class="schritt">
+            <legend class="titel">Behandlung</legend>
+            <div class="wahl-gitter" id="leistungsWahl"></div>
+          </fieldset>
+          <div class="schritt">
+            <p class="titel" id="tagTitel">Tag</p>
+            <div class="tage" id="tage" role="group" aria-labelledby="tagTitel"></div>
+          </div>
+          <div class="schritt">
+            <p class="titel" id="zeitTitel">Uhrzeit</p>
+            <div class="zeiten" id="zeiten" role="group" aria-labelledby="zeitTitel"></div>
+          </div>
+          <fieldset class="schritt">
+            <legend class="titel">Ihre Angaben</legend>
+            <div class="felder">
+              <div class="feldchen"><label for="name">Name</label><input type="text" id="name" autocomplete="name" placeholder="z. B. Erika Muster"></div>
+              <div class="feldchen"><label for="telefon">Telefon</label><input type="tel" id="telefon" autocomplete="tel" placeholder="z. B. 0151 2345678"></div>
+            </div>
+            <label class="haken"><input type="checkbox" id="hausbesuch"><span>Hausbesuch<small>Wir kommen zu Ihnen, im Umkreis von 10 km, 15 € zusätzlich.</small></span></label>
+            <div class="feldchen" id="adresseFeld" hidden><label for="adresse">Adresse für den Hausbesuch</label><input type="text" id="adresse" autocomplete="street-address" placeholder="Straße, Hausnummer, Ort"></div>
+            <label class="haken"><input type="checkbox" id="diabetes"><span>Ich habe Diabetes oder nehme blutverdünnende Mittel<small>Dann planen wir besonders schonend und 10 Minuten mehr ein.</small></span></label>
+          </fieldset>
+        </form>
+
+        <div class="zettel-halter">
+          <div class="zettel" id="zettel">
+            <p class="von">Ihr nächster Termin bei</p>
+            <p class="wer">Fußpflege Musterschritt</p>
+            <div class="zeile"><span>Für</span><b id="zName" class="offen-l">Ihr Name</b></div>
+            <div class="zeile"><span>Behandlung</span><b id="zLeistung" class="offen-l">noch offen</b></div>
+            <div class="zeile"><span>Am</span><b id="zTag" class="offen-l">noch offen</b></div>
+            <div class="zeile"><span>Um</span><b id="zZeit" class="offen-l">noch offen</b></div>
+            <div class="zeile"><span>Wo</span><b id="zOrt">in der Praxis</b></div>
+            <div class="summe"><span>Preis</span><span id="zPreis">0 €</span></div>
+            <button class="knopf" type="submit" form="terminForm" id="anfragen">Termin anfragen</button>
+            <p class="meldung" id="terminMeldung" role="alert"></p>
+            <p class="hinweis" id="terminHinweis">Musterseite: Die Anfrage wird nicht verschickt.</p>
+            <div class="siegel" id="siegel" aria-hidden="true">vor-<br>gemerkt</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="besuch" id="besuch" aria-labelledby="besuchTitel">
+    <div class="wrap">
+      <h2 class="h2" id="besuchTitel">So finden Sie uns</h2>
+      <div class="gitter">
+        <div>
+          <h3 class="h3">Praxis</h3>
+          <address>Musterstraße 24<br>31134 Hildesheim</address>
+          <a class="gross-tel" href="tel:05121123456">05121 123 456</a>
+          <p class="klein">Wir buchen auch gern telefonisch.</p>
+        </div>
+        <div>
+          <h3 class="h3">Öffnungszeiten</h3>
+          <ul class="zeiten-liste" id="zeitenListe"></ul>
+        </div>
+        <div>
+          <h3 class="h3">Gut zu erreichen</h3>
+          <ul class="fakten">
+            <li>Eingang ebenerdig, ohne Stufen</li>
+            <li>Parkplätze direkt vor der Tür</li>
+            <li>Bushaltestelle in zwei Minuten zu Fuß</li>
+            <li>Hausbesuche dienstags und donnerstags</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Fußpflege Musterschritt ist ein fiktiver Musterbetrieb. Name, Preise, Zeiten und Adresse sind Beispiele.</p>
+    <p>Medizinische Fußpflege ersetzt keine ärztliche Behandlung. Bei offenen Wunden oder Entzündungen gehen Sie bitte zuerst zum Arzt. Die Stempelkarte speichert nur eine zufällige Karten-ID und die Anzahl der Stempel.</p>
+  </div>
+</footer>
+
+<div class="daumen weg" id="daumen" aria-label="Schnellzugriff">
+  <a class="knopf leise" href="tel:05121123456">Anrufen</a>
+  <a class="knopf" href="#termin">Termin buchen</a>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+// ---------- Fußform: rechte Sohle von unten, große Zehe innen ----------
+const SOHLE = 'M30 70C30 50 50 40 70 42C90 44 104 58 102 82C100 108 92 128 92 150C92 180 90 205 86 230C82 270 70 296 54 296C36 296 26 276 26 248C26 220 40 200 44 178C48 150 24 120 22 100C20 88 30 80 30 70Z';
+const ZEHEN = [[38, 24, 13, 16], [62, 17, 7.5, 8.5], [77, 21, 6.5, 7.5], [89, 29, 5.5, 6.5], [98, 40, 5, 5.5]];
+const fussSvg = (attr = '') => `<path d="${SOHLE}" ${attr}/>` + ZEHEN.map(([x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" ${attr}/>`).join('');
+const abdruck = (links) => `<svg viewBox="-4 -4 118 308" aria-hidden="true"><g${links ? ' transform="translate(110 0) scale(-1 1)"' : ''}>${fussSvg()}</g></svg>`;
+
+(function formen() {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 330"><g fill="#000"><g transform="translate(122 4) scale(-1 1)">${fussSvg()}</g><g transform="translate(140 30)">${fussSvg()}</g></g></svg>`;
+  document.documentElement.style.setProperty('--fuss-maske', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+  document.getElementById('logo').innerHTML = `<g transform="translate(24 2) scale(.17) translate(110 0) scale(-1 1)" fill="#27324a">${fussSvg()}</g><g transform="translate(28 8) scale(.17)" fill="#f3d6c5" stroke="#27324a" stroke-width="7">${fussSvg()}</g>`;
+})();
+
+const $ = (id) => document.getElementById(id);
+const ruhig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const eur = (n) => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: n % 1 ? 2 : 0 });
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+};
+
+// ---------- Leistungen: Preise stehen nur an der Fußkarte und als Summe auf dem Terminzettel ----------
+const LEISTUNGEN = [
+  { id: 'basis', name: 'Medizinische Fußpflege', min: 45, preis: 39, text: 'Nägel kürzen und formen, Hornhaut abtragen, Nagelfalz reinigen, eincremen.' },
+  { id: 'diabetes', name: 'Fußpflege bei Diabetes', min: 55, preis: 44, text: 'Besonders schonend, dazu prüfen wir Haut und Empfinden und notieren, was auffällt.' },
+  { id: 'huehnerauge', name: 'Hühnerauge entfernen', min: 20, preis: 19, text: 'Wir tragen den harten Kern schichtweise ab und polstern die Stelle danach.' },
+  { id: 'eingewachsen', name: 'Eingewachsener Nagel', min: 30, preis: 35, text: 'Wir lösen den Nagelrand aus der Haut, damit er wieder richtig wächst.' },
+  { id: 'spange', name: 'Nagelkorrekturspange', min: 40, preis: 55, ab: true, text: 'Eine dünne Spange hebt Nägel an, die immer wieder einwachsen.' },
+  { id: 'dicknagel', name: 'Verdickte Nägel abtragen', min: 25, preis: 24, text: 'Dicke oder pilzbefallene Nägel schleifen wir dünn. Den Pilz selbst behandelt Ihr Arzt.' },
+  { id: 'schrunden', name: 'Risse an der Ferse', min: 30, preis: 29, text: 'Harte Hornhaut abtragen, Ränder glätten und die richtige Pflege für zu Hause.' },
+  { id: 'fussbad', name: 'Fußbad mit Massage', min: 25, preis: 22, text: 'Warmes Kamillenbad und eine Fußmassage.' },
+  { id: 'lack', name: 'Nagellack', min: 15, preis: 9, text: 'Unterlack, Farbe Ihrer Wahl, Überlack.' },
+];
+const L = (id) => LEISTUNGEN.find((x) => x.id === id);
+const preisText = (l) => (l.ab ? 'ab ' : '') + eur(l.preis);
+
+const ZONEN = [
+  { id: 'naegel', name: 'Nägel', text: 'Eingewachsen, verdickt oder schwer selbst zu schneiden.', leistungen: ['eingewachsen', 'spange', 'dicknagel', 'lack'],
+    form: ZEHEN.map(([x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y - ry * .35}" rx="${rx * .85}" ry="${ry * .6}"/>`).join('') },
+  { id: 'zehen', name: 'Zehen', text: 'Ein Hühnerauge auf oder zwischen den Zehen tut bei jedem Schritt weh.', leistungen: ['huehnerauge', 'basis'],
+    form: ZEHEN.map(([x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y + ry * .35}" rx="${rx * .95}" ry="${ry * .62}"/>`).join('') },
+  { id: 'ballen', name: 'Ballen', text: 'Hier trägt der Fuß das meiste Gewicht. Hornhaut und Druckstellen entstehen fast immer hier.', leistungen: ['basis', 'huehnerauge'],
+    form: '<path d="M30 70C30 50 50 40 70 42C90 44 104 58 102 82C101 98 97 112 94 124C70 130 46 128 25 116C22 108 21 102 22 100C20 88 30 80 30 70Z"/>' },
+  { id: 'ferse', name: 'Ferse', text: 'Trockene Haut reißt hier leicht ein, besonders im Winter und in offenen Schuhen.', leistungen: ['schrunden', 'basis'],
+    form: '<path d="M88 222C84 266 72 296 54 296C36 296 26 276 26 248C27 236 31 226 35 218C52 224 72 225 88 222Z"/>' },
+  { id: 'ganz', name: 'Der ganze Fuß', text: 'Bei Diabetes, oder wenn Sie Ihren Füßen einfach etwas Gutes tun möchten.', leistungen: ['diabetes', 'basis', 'fussbad'],
+    form: '<path d="M93 132C92 160 90 196 88 218C72 222 52 221 36 215C38 200 42 190 44 178C46 162 38 145 28 124C50 134 72 136 93 132Z"/>' },
+];
+
+(function fussKarte() {
+  $('fussKarte').innerHTML = `<g class="haut">${fussSvg()}</g>` + ZONEN.map((z) =>
+    `<g class="zone" data-zone="${z.id}" tabindex="0" role="button" aria-label="${z.name}">${z.form}</g>`).join('');
+  $('zonenKnoepfe').innerHTML = ZONEN.map((z) => `<button type="button" data-zone="${z.id}" aria-pressed="false">${z.name}</button>`).join('');
+})();
+
+function zeigeZone(id) {
+  const z = ZONEN.find((x) => x.id === id);
+  document.querySelectorAll('.zone').forEach((g) => g.classList.toggle('an', g.dataset.zone === id));
+  document.querySelectorAll('#zonenKnoepfe button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.zone === id));
+  $('befund').innerHTML = `<h3 class="h3">${z.name}</h3><p>${z.text}</p><ul class="behandlungen">${z.leistungen.map((lid) => {
+    const l = L(lid);
+    return `<li><b>${l.name}</b><span class="preis">${preisText(l)}</span><p>${l.text}</p><span class="dauer">${l.min} Min.</span>
+      <button class="wahl" type="button" data-buchen="${l.id}">Termin dafür buchen</button></li>`;
+  }).join('')}</ul><p class="zusatz">Hausbesuch: 15 € zusätzlich pro Termin.</p>`;
+  if (window.gsap && !ruhig()) {
+    gsap.from('#befund li', { y: 12, autoAlpha: 0, duration: .45, stagger: .06, ease: 'power2.out' });
+  }
+}
+$('fussKarte').addEventListener('click', (e) => { const g = e.target.closest('.zone'); if (g) zeigeZone(g.dataset.zone); });
+$('fussKarte').addEventListener('keydown', (e) => {
+  const g = e.target.closest('.zone');
+  if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); zeigeZone(g.dataset.zone); }
+});
+$('zonenKnoepfe').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) zeigeZone(b.dataset.zone); });
+$('befund').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-buchen]');
+  if (!b) return;
+  waehleLeistung(b.dataset.buchen);
+  springe('#termin');
+});
+zeigeZone('ballen');
+
+// ---------- Öffnungszeiten (Montag = 0) ----------
+const ZEITEN = [['Montag', '08:00', '18:00'], ['Dienstag', '08:00', '18:00'], ['Mittwoch', '08:00', '13:00'], ['Donnerstag', '10:00', '19:00'], ['Freitag', '08:00', '15:00'], ['Samstag', '09:00', '12:00'], ['Sonntag', null, null]];
+const zuMin = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
+const zuUhr = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+const uhrKurz = (t) => (t.endsWith(':00') ? String(Number(t.slice(0, 2))) : t.replace(/^0/, ''));
+(function oeffnung() {
+  const jetzt = new Date();
+  const h = (jetzt.getDay() + 6) % 7;
+  $('zeitenListe').innerHTML = ZEITEN.map(([d, a, b], i) =>
+    `<li${i === h ? ' class="heute"' : ''}><span>${d}</span><span>${a ? `${uhrKurz(a)} bis ${uhrKurz(b)} Uhr` : 'geschlossen'}</span></li>`).join('');
+  const [, a, b] = ZEITEN[h];
+  const m = jetzt.getHours() * 60 + jetzt.getMinutes();
+  const offen = a && m >= zuMin(a) && m < zuMin(b);
+  $('offenText').textContent = offen ? `Jetzt geöffnet bis ${uhrKurz(b)} Uhr` : a && m < zuMin(a) ? `Heute ab ${uhrKurz(a)} Uhr geöffnet` : 'Gerade geschlossen, online buchen geht immer';
+  $('offen').classList.toggle('zu', !offen);
+})();
+
+// ---------- Terminbuchung ----------
+const T = { leistung: null, tag: null, zeit: null };
+const WOCHENTAG = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+const MONAT = ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sep.', 'Okt.', 'Nov.', 'Dez.'];
+const tagLang = (d) => d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+const extra = () => ($('diabetes').checked && T.leistung !== 'diabetes' ? 10 : 0);
+// Belegte Zeiten sind für die Musterseite ausgedacht, pro Tag aber immer gleich
+function belegt(key) { let h = 0; for (const c of key) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % 10 < 4; }
+
+$('leistungsWahl').innerHTML = LEISTUNGEN.map((l) => `<label><input type="radio" name="leistung" value="${l.id}">${l.name}<small>${l.min} Minuten</small></label>`).join('');
+
+const TAGE = (() => {
+  const out = [];
+  const d = new Date(); d.setHours(0, 0, 0, 0);
+  while (out.length < 14) {
+    if (ZEITEN[(d.getDay() + 6) % 7][1]) out.push(new Date(d));
+    d.setDate(d.getDate() + 1);
+  }
+  return out;
+})();
+$('tage').innerHTML = TAGE.map((d, i) => `<button type="button" data-i="${i}" aria-pressed="false" aria-label="${tagLang(d)}"><small>${d.toDateString() === new Date().toDateString() ? 'Heute' : WOCHENTAG[d.getDay()]}</small><b>${d.getDate()}</b><small>${MONAT[d.getMonth()]}</small></button>`).join('');
+
+function zeichneZeiten() {
+  const box = $('zeiten');
+  if (T.tag === null) { box.innerHTML = '<p class="leer">Wählen Sie zuerst einen Tag.</p>'; return; }
+  const d = TAGE[T.tag];
+  const [, a, b] = ZEITEN[(d.getDay() + 6) % 7];
+  const dauer = (T.leistung ? L(T.leistung).min : 30) + extra();
+  const jetzt = new Date();
+  const frueh = d.toDateString() === jetzt.toDateString() ? jetzt.getHours() * 60 + jetzt.getMinutes() + 60 : 0;
+  const slots = [];
+  for (let m = zuMin(a); m + dauer <= zuMin(b); m += 30) {
+    if (m >= frueh) slots.push({ t: zuUhr(m), frei: !belegt(`${d.toDateString()}-${m}`) });
+  }
+  if (T.zeit && !slots.some((s) => s.t === T.zeit && s.frei)) T.zeit = null;
+  box.innerHTML = slots.some((s) => s.frei)
+    ? slots.map((s) => `<button type="button" ${s.frei ? '' : `disabled aria-label="${s.t} Uhr, belegt"`} aria-pressed="${s.t === T.zeit}">${s.t}</button>`).join('')
+    : '<p class="leer">An diesem Tag ist nichts mehr frei. Bitte wählen Sie einen anderen Tag.</p>';
+}
+
+function setzeZeile(id, text, leer) {
+  const el = $(id);
+  const neu = text || leer;
+  if (el.textContent === neu) return;
+  el.textContent = neu;
+  el.classList.toggle('offen-l', !text);
+  if (text && window.gsap && !ruhig()) {
+    gsap.fromTo(el, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .55, ease: 'power2.out', clearProps: 'clipPath' });
+  }
+}
+
+function zeichneZettel() {
+  const l = T.leistung && L(T.leistung);
+  const haus = $('hausbesuch').checked;
+  setzeZeile('zName', $('name').value.trim(), 'Ihr Name');
+  setzeZeile('zLeistung', l ? l.name : '', 'noch offen');
+  setzeZeile('zTag', T.tag !== null ? tagLang(TAGE[T.tag]) : '', 'noch offen');
+  setzeZeile('zZeit', T.zeit ? `${T.zeit} Uhr${l ? `, etwa ${l.min + extra()} Min.` : ''}` : '', 'noch offen');
+  setzeZeile('zOrt', haus ? ($('adresse').value.trim() || 'bei Ihnen zu Hause') : 'in der Praxis', '');
+  const preis = (l ? l.preis : 0) + (haus ? 15 : 0);
+  $('zPreis').textContent = (l && l.ab ? 'ab ' : '') + eur(preis);
+}
+
+function waehleLeistung(id) {
+  T.leistung = id;
+  const r = document.querySelector(`#leistungsWahl input[value="${id}"]`);
+  if (r) r.checked = true;
+  zeichneZeiten(); zeichneZettel();
+}
+
+$('leistungsWahl').addEventListener('change', (e) => waehleLeistung(e.target.value));
+$('tage').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  T.tag = Number(b.dataset.i);
+  $('tage').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  zeichneZeiten(); zeichneZettel();
+});
+$('zeiten').addEventListener('click', (e) => {
+  const b = e.target.closest('button:not(:disabled)'); if (!b) return;
+  T.zeit = b.textContent;
+  $('zeiten').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  zeichneZettel();
+});
+$('hausbesuch').addEventListener('change', () => { $('adresseFeld').hidden = !$('hausbesuch').checked; zeichneZettel(); });
+$('diabetes').addEventListener('change', () => { zeichneZeiten(); zeichneZettel(); });
+['name', 'adresse'].forEach((id) => $(id).addEventListener('input', zeichneZettel));
+
+$('terminForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const fehlt = [];
+  if (!T.leistung) fehlt.push('eine Behandlung');
+  if (T.tag === null) fehlt.push('einen Tag');
+  if (!T.zeit) fehlt.push('eine Uhrzeit');
+  if (!$('name').value.trim()) fehlt.push('Ihren Namen');
+  if (!$('telefon').value.trim()) fehlt.push('eine Telefonnummer');
+  if ($('hausbesuch').checked && !$('adresse').value.trim()) fehlt.push('die Adresse für den Hausbesuch');
+  if (fehlt.length) {
+    $('terminMeldung').textContent = `Bitte ergänzen Sie noch ${fehlt.length > 1 ? fehlt.slice(0, -1).join(', ') + ' und ' + fehlt[fehlt.length - 1] : fehlt[0]}.`;
+    return;
+  }
+  $('terminMeldung').textContent = '';
+  $('anfragen').textContent = 'Termin angefragt';
+  $('anfragen').disabled = true;
+  $('terminHinweis').textContent = `Danke. Wir rufen Sie unter ${$('telefon').value.trim()} an und bestätigen den Termin. (Musterseite: nichts wurde verschickt.)`;
+  if (window.gsap && !ruhig()) gsap.fromTo('#siegel', { scale: 2.2, opacity: 0, rotation: -40 }, { scale: 1, opacity: 1, rotation: -12, duration: .5, ease: 'back.out(1.8)' });
+  else $('siegel').style.opacity = 1;
+});
+$('terminForm').addEventListener('input', () => {
+  if (!$('anfragen').disabled) return;
+  $('anfragen').disabled = false; $('anfragen').textContent = 'Termin anfragen';
+  $('terminHinweis').textContent = 'Musterseite: Die Anfrage wird nicht verschickt.';
+  $('siegel').style.opacity = 0;
+});
+zeichneZeiten();
+
+// ---------- Stempelkarte (gleiches Backend wie bei der Bäckerei) ----------
+const C = Object.assign({ name: 'Fußpflege Musterschritt', stampsTotal: 8, reward: '1 Wellness-Fußbad mit Massage', apiUrl: '' }, window.STEMPEL_CONFIG || {});
+const DEMO = !C.apiUrl || C.apiUrl.includes('DEINE_SCRIPT_ID');
+const TOTAL = C.stampsTotal;
+let kartenId = new URLSearchParams(location.search).get('id');
+if (kartenId) store.set('musterschritt-id', kartenId); else kartenId = store.get('musterschritt-id');
+let qrFuer = null, letzterStand = null;
+
+function zeichneAbdruecke(n, neuAb) {
+  $('abdruecke').innerHTML = Array.from({ length: TOTAL }, (_, i) => {
+    const links = i % 2 === 0;
+    return `<span class="abdruck${i < n ? ' an' : ''}${neuAb !== undefined && i >= neuAb && i < n ? ' neu' : ''}" style="--y:${links ? 'end' : 'start'}">${abdruck(links)}<small>${i + 1}</small></span>`;
+  }).join('');
+  $('kartenStand').textContent = `${n} von ${TOTAL} Besuchen`;
+  const p = $('kartenPraemie');
+  p.className = n >= TOTAL ? 'faellig' : '';
+  p.textContent = n >= TOTAL ? `Geschenk fällig: ${C.reward}` : `noch ${TOTAL - n} bis zum Fußbad`;
+  const neu = document.querySelectorAll('.abdruck.neu svg');
+  if (neu.length && window.gsap && !ruhig()) gsap.fromTo(neu, { scale: 1.5, opacity: 0, y: -12 }, { scale: 1, opacity: 1, y: 0, duration: .4, ease: 'power3.in', stagger: .08 });
+}
+function zeichneQr() {
+  if (qrFuer === kartenId) return;
+  $('qrWrap').hidden = false;
+  $('kartenCode').textContent = kartenId;
+  if (typeof qrcode !== 'undefined') { const q = qrcode(0, 'M'); q.addData(`${location.origin}${location.pathname}?id=${kartenId}`); q.make(); $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0 }); }
+  qrFuer = kartenId;
+}
+function knopf(text, cls, fn) { const b = document.createElement('button'); b.type = 'button'; b.className = `knopf klein ${cls}`; b.textContent = text; b.onclick = fn; return b; }
+function idInAdresse() {
+  if (!kartenId || new URLSearchParams(location.search).get('id') === kartenId) return;
+  try { history.replaceState(null, '', `${location.pathname}?id=${encodeURIComponent(kartenId)}${location.hash}`); } catch (e) {}
+}
+function zeigeBeispiel() {
+  $('kartenChip').textContent = 'Beispiel'; $('kartenChip').className = 'chip';
+  $('karteLead').textContent = `Nach ${TOTAL} Behandlungen schenken wir Ihnen ein Fußbad mit Massage.`;
+  $('verbindenBox').hidden = false; $('qrWrap').hidden = true; qrFuer = null;
+  zeichneAbdruecke(5);
+  const t = $('kartenTun'); t.innerHTML = '';
+  if (DEMO) t.append(knopf('Demo-Karte anlegen', 'leise', () => {
+    kartenId = 'DEMO' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    store.set('musterschritt-id', kartenId); store.set('musterschritt-demo', '0');
+    idInAdresse(); ladeKarte();
+  }));
+}
+function zeigeKarte(n) {
+  const vorher = letzterStand; letzterStand = n;
+  $('kartenChip').textContent = DEMO ? 'Demo' : 'Ihre Karte'; $('kartenChip').className = 'chip live';
+  $('karteLead').textContent = n >= TOTAL ? `Ihre Karte ist voll. Zeigen Sie den Code beim nächsten Termin, dann bekommen Sie ${C.reward}.` : 'Zeigen Sie den Code bei jedem Termin.';
+  $('verbindenBox').hidden = true;
+  zeichneAbdruecke(n, vorher !== null && n > vorher ? vorher : undefined);
+  zeichneQr();
+  const t = $('kartenTun'); t.innerHTML = '';
+  if (DEMO) {
+    t.append(n < TOTAL ? knopf('Besuch stempeln (Demo)', '', () => setzeDemo(n + 1)) : knopf('Geschenk einlösen (Demo)', '', () => setzeDemo(0)));
+    t.append(knopf('Demo beenden', 'leise', () => {
+      store.del('musterschritt-id'); store.del('musterschritt-demo'); kartenId = null; letzterStand = null;
+      try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+      zeigeBeispiel();
+    }));
+  }
+}
+function setzeDemo(n) { store.set('musterschritt-demo', String(n)); zeigeKarte(n); }
+async function ladeKarte() {
+  $('kartenMsg').textContent = '';
+  if (!kartenId) return zeigeBeispiel();
+  idInAdresse();
+  if (DEMO) return zeigeKarte(Number(store.get('musterschritt-demo') || 0));
+  try {
+    const r = await fetch(`${C.apiUrl}?action=card&id=${encodeURIComponent(kartenId)}`);
+    const d = await r.json();
+    if (!d.ok) { $('kartenMsg').textContent = d.error === 'Karte nicht gefunden' ? 'Diese Karte kennen wir nicht. Prüfen Sie den Code oder fragen Sie beim nächsten Termin.' : d.error; return; }
+    store.set('musterschritt-last', String(d.stamps)); zeigeKarte(d.stamps);
+  } catch (e) {
+    const last = store.get('musterschritt-last');
+    if (last !== null) zeigeKarte(Number(last));
+    $('kartenMsg').textContent = 'Keine Verbindung. Angezeigt wird der zuletzt bekannte Stand.';
+  }
+}
+$('verbindenForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const code = $('codeEingabe').value.trim().toUpperCase();
+  if (!/^[A-Z0-9]{6,12}$/.test(code)) { $('kartenMsg').textContent = 'Der Code hat 6 bis 12 Zeichen, nur Buchstaben und Ziffern. Er steht unter Ihrem QR-Code.'; return; }
+  kartenId = code; store.set('musterschritt-id', code); ladeKarte();
+});
+ladeKarte();
+if (!DEMO) setInterval(() => { if (kartenId && !document.hidden) ladeKarte(); }, 60000);
+
+// Handy-Leiste erst nach dem Hero, Kopflinie erst beim Scrollen
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([e]) => $('daumen').classList.toggle('weg', e.isIntersecting)).observe(document.querySelector('.hero .tun'));
+} else $('daumen').classList.remove('weg');
+addEventListener('scroll', () => $('kopf').classList.toggle('unten', scrollY > 8), { passive: true });
+
+let springe = (sel) => document.querySelector(sel).scrollIntoView();
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.2/p5.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.topology.min.js"></script>
+<script>
+(function bewegung() {
+  const still = ruhig();
+
+  // Vanta: feine Linien wandern durch die Sohlen, nur solange der Hero sichtbar ist
+  const feld = $('sohlenFeld');
+  let vanta = null;
+  const starte = () => {
+    if (vanta || still || typeof VANTA === 'undefined' || !VANTA.TOPOLOGY) return;
+    try {
+      vanta = VANTA.TOPOLOGY({ el: feld, color: 0x7d8fab, backgroundColor: 0xdde5ef, mouseControls: false, touchControls: false, gyroControls: false, scale: 1, scaleMobile: 1 });
+      feld.classList.add('lebt');
+    } catch (e) { vanta = null; }
+  };
+  const stoppe = () => { if (vanta) { vanta.destroy(); vanta = null; feld.classList.remove('lebt'); } };
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => (e.isIntersecting ? starte() : stoppe()), { rootMargin: '80px' }).observe(feld);
+  else starte();
+
+  if (typeof gsap === 'undefined' || still) return;
+  const hatST = typeof ScrollTrigger !== 'undefined';
+  if (hatST) gsap.registerPlugin(ScrollTrigger);
+
+  if (typeof Lenis !== 'undefined') {
+    const lenis = new Lenis({ duration: 1.15 });
+    if (hatST) lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    springe = (sel) => lenis.scrollTo(sel, { offset: -84 });
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      const ziel = a && a.getAttribute('href').length > 1 && document.querySelector(a.getAttribute('href'));
+      if (!ziel) return;
+      e.preventDefault(); lenis.scrollTo(ziel, { offset: -84 });
+    });
+  }
+
+  // Ein Auftritt beim Laden: Bogen hebt sich, Überschrift Zeile für Zeile
+  gsap.timeline({ defaults: { ease: 'power3.out' } })
+    .from('.sohlen-rahmen', { y: 50, autoAlpha: 0, duration: 1.2 })
+    .from('.hero .h1 .z > span', { yPercent: 105, duration: 1, stagger: .14 }, '-=.9')
+    .from('#offen, .hero .lead, .hero .tun', { y: 14, autoAlpha: 0, duration: .7, stagger: .08 }, '-=.6');
+
+  if (!hatST) return;
+  gsap.from('#zeitstrahl i', { scaleX: 0, duration: .8, stagger: .15, ease: 'power2.inOut', scrollTrigger: { trigger: '#zeitstrahl', start: 'top 88%' } });
+  // Überschriften und Karten fahren beim Scrollen sanft ein (nur wenn GSAP läuft, sonst bleibt alles sichtbar)
+  gsap.utils.toArray('.h2').forEach((el) => gsap.from(el, { y: 30, autoAlpha: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));
+  ['.warum .wrap > *', '.schritte > *', '.besuch .wrap > *'].forEach((sel) => {
+    gsap.utils.toArray(sel).forEach((el, i) => gsap.from(el, { y: 26, autoAlpha: 0, duration: .8, delay: (i % 3) * .08, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } }));
+  });
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
