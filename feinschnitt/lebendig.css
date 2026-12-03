@@ -1,0 +1,71 @@
+/* Eigener Look für Salon Feinschnitt: warmes Papier, Pflaume, Rosé und Kupfer.
+   Liegt über der Grundvorlage und überschreibt nur Farben, Schrift und Hero. */
+:root {
+  --bg: #fbf4ee;
+  --bg-grouped: #f3e5df;
+  --surface: #fffaf6;
+  --label: #2b1a24;
+  --label-2: #7b6571;
+  --separator: rgba(43, 26, 36, .14);
+  --tint: #8c2f5f;
+  --tint-fill: rgba(140, 47, 95, .1);
+  --bar: rgba(251, 244, 238, .82);
+  --shadow: 0 1px 2px rgba(43, 26, 36, .05), 0 10px 28px rgba(43, 26, 36, .08);
+  --rose: #e7a9c1;
+  --kupfer: #b8683f;
+  --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #170d14; --bg-grouped: #21121b; --surface: #2b1923;
+    --label: #f6ebe4; --label-2: #bfa6b2; --separator: rgba(246, 235, 228, .16);
+    --tint: #f0a3c4; --tint-fill: rgba(240, 163, 196, .16); --bar: rgba(23, 13, 20, .82);
+    --shadow: 0 0 0 1px rgba(246, 235, 228, .07);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #170d14; --bg-grouped: #21121b; --surface: #2b1923;
+  --label: #f6ebe4; --label-2: #bfa6b2; --separator: rgba(246, 235, 228, .16);
+  --tint: #f0a3c4; --tint-fill: rgba(240, 163, 196, .16); --bar: rgba(23, 13, 20, .82);
+  --shadow: 0 0 0 1px rgba(246, 235, 228, .07);
+}
+
+.display, .title, .brand, .list-title, .card-count, .step h3 {
+  font-family: var(--serif);
+}
+.display { font-weight: 600; letter-spacing: -.025em; line-height: 1.02; }
+.title { font-weight: 600; letter-spacing: -.02em; }
+.brand { font-weight: 600; font-size: 19px; letter-spacing: -.01em; }
+.eyebrow { color: var(--kupfer); }
+
+/* Hero: Papier mit fließenden Haarlinien, Scherenbild als flache Farbfläche (kein Verlauf) */
+.hero { position: relative; overflow: hidden; }
+.hero .wrap { position: relative; z-index: 1; }
+.flow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.flow path { fill: none; stroke-linecap: round; }
+.flow .f1 { stroke: var(--tint); stroke-width: 1.6; opacity: .38; }
+.flow .f2 { stroke: var(--kupfer); stroke-width: 1.4; opacity: .4; }
+.flow .f3 { stroke: var(--rose); stroke-width: 2.2; opacity: .7; }
+
+.hero-art {
+  background: #6e2150;
+  box-shadow: var(--shadow);
+}
+.hero-art::before {
+  content: ""; position: absolute; width: 62%; aspect-ratio: 1; right: -14%; top: -26%;
+  border-radius: 50%; background: #8c2f5f;
+}
+.hero-art::after {
+  content: ""; position: absolute; width: 34%; aspect-ratio: 1; left: -8%; bottom: -22%;
+  border-radius: 50%; background: var(--kupfer); opacity: .9;
+}
+.art-scissors { z-index: 1; color: #fff3ec; }
+.art-chip { z-index: 2; }
+.art-chip b { color: var(--kupfer); }
+
+.grouped { background: var(--bg-grouped); }
+.btn:not(.plain) { box-shadow: 0 1px 0 rgba(43, 26, 36, .15); }
+
+/* Wörter fahren aus einer Maske ein */
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+.w > span { display: inline-block; }

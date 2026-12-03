@@ -377,6 +377,38 @@ footer .wrap { display: grid; gap: 10px; }
 .total small { font-weight: 400; }
 
 </style>
+<script>
+window.LEBENDIG = {
+  offset: 60,
+  split: ['.hero .display', 'main section .title'],
+  reveal: ['#leistungen .head-row', '#leistungen .services', '.loyalty-text', '.card-ui', '#termin .order', '#ablauf .step', '#besuch .visit', '#app .install-head'],
+  draw: ['.flow path'],
+  parallax: [{ sel: '.hero-art', y: -30 }],
+  custom: function (g) {
+    var svg = document.querySelector('.art-scissors');
+    if (svg) {
+      var k = svg.children, a = [k[2], k[4]], b = [k[3], k[5]];
+      g.set([a, b], { svgOrigin: '120 82' });
+      [k[0], k[1]].forEach(function (p, i) {
+        var l = p.getTotalLength();
+        g.set(p, { strokeDasharray: l, strokeDashoffset: l });
+        g.to(p, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.out', delay: .4 + i * .3 });
+      });
+      var tl = g.timeline({ repeat: -1, repeatDelay: 2.4, delay: 1.4 });
+      for (var n = 0; n < 2; n++) {
+        tl.to(a, { rotation: -13, duration: .16, ease: 'power2.in' })
+          .to(b, { rotation: 13, duration: .16, ease: 'power2.in' }, '<')
+          .to([a, b], { rotation: 0, duration: .22, ease: 'power2.out' });
+      }
+    }
+    g.to('.art-chip-1', { y: -9, duration: 2.8, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+    g.to('.art-chip-2', { y: 9, duration: 3.3, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+  }
+};
+</script>
+<script src="lebendig.js"></script>
+<link rel="stylesheet" href="lebendig.css">
+
 </head>
 <body>
 
@@ -402,6 +434,11 @@ footer .wrap { display: grid; gap: 10px; }
 
 <main>
   <section class="hero" id="start">
+    <svg class="flow" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
+      <path class="f1" d="M-20 520C150 380 260 640 430 500S700 260 1020 380"/>
+      <path class="f2" d="M-20 590C170 470 300 700 480 560S760 340 1020 460"/>
+      <path class="f3" d="M-20 450C120 330 250 560 400 430S690 190 1020 300"/>
+    </svg>
     <div class="wrap hero-grid">
       <div class="hero-text">
         <span class="status-pill" id="status"><i></i><span id="statusText">Heute geöffnet</span></span>

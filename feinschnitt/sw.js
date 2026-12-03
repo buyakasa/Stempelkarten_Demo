@@ -1,8 +1,10 @@
-const CACHE = 'feinschnitt-v2';
+const CACHE = 'feinschnitt-v3';
 const SHELL = [
   'index.html',
   'mitarbeiter.html',
   'config.js',
+  'lebendig.js',
+  'lebendig.css',
   'styles.css',
   'app-mitarbeiter.js',
   'manifest.webmanifest',
