@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -12,35 +12,58 @@
 <meta name="apple-mobile-web-app-title" content="Musterkorn">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Bäckerei Musterkorn</title>
+
 <style>
 /* Layout: Apple-HIG-Webseite und Home-Bildschirm-App in einem – große Titel, eine Spalte mit 1020px Inhaltsbreite, Kacheln im Raster, gruppierte Listen, Tab-Leiste am Handy */
 :root {
-  --bg: #000000;
-  --bg-grouped: #000000;
-  --surface: #1c1c1e;
-  --label: #ffffff;
-  --label-2: #d1d1d6;
-  --separator: rgba(255, 255, 255, .22);
-  --tint: #ffb35c;               /* Krustenton auf Schwarz, gut lesbar */
-  --tint-fill: rgba(255, 179, 92, .16);
-  --on-tint: #000000;
-  --green: #30d158;
-  --red: #ff6961;
-  --bar: rgba(0, 0, 0, .72);
+  --bg: #ffffff;
+  --bg-grouped: #f5f5f7;
+  --surface: #ffffff;
+  --label: #1d1d1f;
+  --label-2: #6e6e73;
+  --separator: rgba(60, 60, 67, .18);
+  --tint: #b35900;          /* Krustenton, kontraststark auf Weiß */
+  --tint-fill: rgba(179, 89, 0, .1);
+  --on-tint: #ffffff;
+  --green: #248a3d;
+  --red: #c4271b;
+  --bar: rgba(255, 255, 255, .78);
   --qr-bg: #ffffff;
-  --shadow: 0 0 0 1px rgba(255,255,255,.08);
+  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   --font-round: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --r-lg: 22px;
   --r-md: 14px;
   --tabbar-h: 0px;
-  --p: 0;                        /* Scroll-Fortschritt 0–1, setzt das Skript */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #000000; --bg-grouped: #0f0f10; --surface: #1c1c1e;
+    --label: #f5f5f7; --label-2: #a1a1a6; --separator: rgba(84, 84, 88, .55);
+    --tint: #ff9f0a; --tint-fill: rgba(255, 159, 10, .16); --on-tint: #1d1d1f;
+    --green: #30d158; --red: #ff6961; --bar: rgba(22, 22, 23, .78);
+    --shadow: 0 0 0 1px rgba(255,255,255,.06);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #000000; --bg-grouped: #0f0f10; --surface: #1c1c1e;
+  --label: #f5f5f7; --label-2: #a1a1a6; --separator: rgba(84, 84, 88, .55);
+  --tint: #ff9f0a; --tint-fill: rgba(255, 159, 10, .16); --on-tint: #1d1d1f;
+  --green: #30d158; --red: #ff6961; --bar: rgba(22, 22, 23, .78);
+  --shadow: 0 0 0 1px rgba(255,255,255,.06);
   color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
-[hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+/* Lenis + GSAP (Test) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+.display .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.display .w > span { display: inline-block; }
+.no-tr { transition: none !important; }
 body {
   background: var(--bg);
   color: var(--label);
@@ -56,56 +79,6 @@ body::before {
   content: ""; position: fixed; inset: 0 0 auto;
   height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bar);
 }
-/* Großes Schwarzbrot im Hintergrund: zieht beim Scrollen über die ganze Seite */
-.bread-bg {
-  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
-}
-.loaf-wrap {
-  position: absolute; left: 50%; top: 50%;
-  width: 160vw; min-width: 820px;
-  transform: translate(-50%, -50%) translateX(calc((var(--p) - .5) * 60vw));
-  opacity: .6;
-}
-.loaf-wrap > svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 30px 40px rgba(0,0,0,.6)); }
-.loaf-wrap .steam { left: 36%; top: -6%; width: 30%; height: 30%; }
-
-.steam { position: absolute; pointer-events: none; }
-.steam i {
-  position: absolute; bottom: 0; width: 46px; height: 150px; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255,255,255,.42), rgba(255,255,255,0));
-  filter: blur(5px); opacity: 0;
-  animation: rise 5.5s ease-in-out infinite;
-}
-.steam i:nth-child(1) { left: 12%; animation-delay: 0s; }
-.steam i:nth-child(2) { left: 38%; animation-delay: 1.4s; height: 190px; }
-.steam i:nth-child(3) { left: 62%; animation-delay: 2.7s; }
-.steam i:nth-child(4) { left: 84%; animation-delay: 4s; height: 170px; }
-.steam.mini { width: 44px; height: 60px; left: 30%; top: -36px; }
-.steam.mini i { width: 22px; height: 60px; filter: blur(3px); animation-duration: 3.6s; }
-.steam.mini i:nth-child(1) { left: 10%; }
-.steam.mini i:nth-child(2) { left: 56%; animation-delay: 1.8s; }
-@keyframes rise {
-  0%   { transform: translateY(0) scale(.7); opacity: 0; }
-  25%  { opacity: .75; }
-  100% { transform: translateY(-190px) scale(1.5); opacity: 0; }
-}
-
-/* Kleine Gebäck-Deko: schwebt sanft, liegt hinter den Inhalten */
-.decor { position: absolute; inset: 0; }
-.deco { position: absolute; width: 96px; opacity: .38; animation: bob 7s ease-in-out infinite; }
-.deco svg { width: 100%; height: auto; display: block; }
-.deco .steam { top: -40px; }
-.d1 { left: 6%; top: 14%; width: 110px; }
-.d3 { left: 10%; bottom: 12%; width: 92px; animation-delay: -4s; }
-@keyframes bob {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50%      { transform: translateY(-14px) rotate(4deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .steam i, .deco { animation: none !important; }
-  .steam i { opacity: .25; }
-  .loaf-wrap { transform: translate(-50%, -50%); }
-}
 img { display: block; max-width: 100%; }
 a { color: var(--tint); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -117,7 +90,7 @@ a:hover { text-decoration: underline; }
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
 section { padding-block: 72px; }
-.grouped { background: transparent; }
+.grouped { background: var(--bg-grouped); }
 
 /* Typo-Skala nach HIG: Large Title / Title / Headline / Body / Footnote */
 h1, h2, h3 { margin: 0; text-wrap: balance; }
@@ -263,7 +236,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 .add.done { background: var(--tint); color: var(--on-tint); }
 
 /* Backnacht – echte zeitliche Abfolge */
-.night { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); margin-top: 40px; }
+.night { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); margin-top: 40px; }
 .step { padding: 22px 22px 22px 0; border-top: 1px solid var(--separator); display: grid; gap: 6px; align-content: start; }
 .step time { font-family: var(--font-round); font-size: 34px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--tint); }
 .step h3 { font-size: 17px; font-weight: 600; }
@@ -298,16 +271,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 .card-count { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
 .card-count strong { font-variant-numeric: tabular-nums; }
 .reward-due { color: var(--tint); font-weight: 600; }
-.qr-fold { border-top: .5px solid var(--separator); padding-top: 14px; }
-.qr-fold summary {
-  list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px;
-  min-height: 44px; font-size: 15px; font-weight: 600; color: var(--tint); -webkit-tap-highlight-color: transparent;
-}
-.qr-fold summary::-webkit-details-marker { display: none; }
-.qr-fold summary svg { width: 18px; height: 18px; flex: none; transition: transform .25s ease; }
-.qr-fold[open] summary svg { transform: rotate(180deg); }
-.qr-none { margin: 4px 0 0; font-size: 15px; }
-.qr { display: grid; justify-items: center; gap: 8px; padding-top: 10px; }
+.qr { display: grid; justify-items: center; gap: 8px; padding-top: 18px; border-top: .5px solid var(--separator); }
 .qr-box { background: var(--qr-bg); padding: 10px; border-radius: var(--r-md); line-height: 0; }
 .qr-box svg { width: 196px; height: 196px; max-width: 100%; }
 .code { font: 600 15px var(--font-round); letter-spacing: .12em; font-variant-numeric: tabular-nums; }
@@ -379,54 +343,55 @@ footer .wrap { display: grid; gap: 10px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Mehl auf Schwarz: schwarzer Grund, weiße Schrift, Schwarzbrot im Hintergrund */
+:root[data-theme="dark"] { --surface: rgba(18, 17, 16, .9); --label-2: #b9b6b0; }
+.grouped { background: transparent; }
+main, footer { position: relative; z-index: 1; }
+.eyebrow { display: none; }
+.display, .title {
+  font-family: "Archivo", var(--font);
+  font-variation-settings: "wdth" 115;
+  font-weight: 800; letter-spacing: -.025em; line-height: 1;
+}
+.display { font-size: clamp(46px, 10vw, 112px); }
+.title { font-size: clamp(34px, 6vw, 60px); }
+.lead { color: #d8d5cf; }
+.hero { min-height: calc(100svh - 52px - var(--tabbar-h)); display: flex; align-items: center; padding-block: 48px; }
+.hero .wrap { width: 100%; }
+.hero-text { text-align: left; justify-items: start; }
+.hero-text .actions { justify-content: flex-start; }
+.hero-text .lead { max-width: 24ch; }
+.status-pill, .mini-card, .chip, .connect input { background: rgba(255, 255, 255, .09); }
+.chip.live { background: var(--tint-fill); }
+.loaf { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: #000; }
+.loaf-pos { position: absolute; inset: 0; display: grid; place-items: center; }
+.loaf img {
+  width: min(1000px, 112vw); max-width: none; height: auto; opacity: .34;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 52%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 52%, transparent 100%);
+}
+#laib { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding-block: 0 calc(56px + var(--tabbar-h)); }
+#laib::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 65%; background: linear-gradient(to top, #000 8%, transparent); pointer-events: none; }
+.laib-in { position: relative; display: grid; gap: 16px; justify-items: start; }
+.laib-in .lead { margin: 0; max-width: 28ch; }
+
+/* Tab-Leiste: gleitende Markierung */
+.tabbar a { position: relative; z-index: 1; transition: color .25s ease; }
+.tabbar a[aria-current="true"] { font-weight: 600; }
+.tab-pill {
+  position: absolute; z-index: 0; left: 0; top: 4px; bottom: calc(env(safe-area-inset-bottom, 0px) + 4px);
+  width: 0; border-radius: 16px; background: var(--tint-fill); opacity: 0; pointer-events: none;
+  transition: transform .45s cubic-bezier(.3, 1.25, .5, 1), width .3s ease, opacity .2s ease;
+}
+.tabbar a.bump svg { animation: tabbump .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes tabbump { 0% { transform: scale(1); } 40% { transform: translateY(-3px) scale(1.18); } 100% { transform: none; } }
+.navlinks a[aria-current="true"] { opacity: 1; color: var(--tint); }
 </style>
 </head>
 <body>
-<div class="bread-bg" aria-hidden="true">
-  <div class="loaf-wrap">
-  <svg viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Großes Schwarzbrot mit knuspriger Kruste und Mehl">
-  <defs>
-    <radialGradient id="crust" cx="42%" cy="26%" r="82%">
-      <stop offset="0" stop-color="#8f5a2e"/>
-      <stop offset=".42" stop-color="#4b2c15"/>
-      <stop offset="1" stop-color="#120804"/>
-    </radialGradient>
-    <linearGradient id="ear" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#d89a58" stop-opacity=".55"/>
-      <stop offset="1" stop-color="#d89a58" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="loafClip"><path d="M90 360 C70 220 260 120 600 112 C940 104 1130 210 1116 362 C1104 486 900 520 600 520 C300 520 110 480 90 360 Z"/></clipPath>
-  </defs>
-  <path d="M90 360 C70 220 260 120 600 112 C940 104 1130 210 1116 362 C1104 486 900 520 600 520 C300 520 110 480 90 360 Z" fill="url(#crust)"/>
-  <g clip-path="url(#loafClip)">
-    <ellipse cx="560" cy="170" rx="420" ry="70" fill="url(#ear)" transform="rotate(-4 560 170)"/>
-    <g fill="none" stroke="#2a170b" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M330 250 q30 -10 48 14"/><path d="M610 180 q24 -18 60 -6"/><path d="M860 290 q-20 10 -28 36"/><path d="M470 380 q26 8 44 -4"/><path d="M180 330 q18 -14 40 -2"/><path d="M1000 220 q-18 16 -10 40"/></g>
-    <g fill="none" stroke="#e8b27a" stroke-linecap="round" stroke-width="22" opacity=".42">
-      <path d="M300 250 C380 170 470 150 560 170"/>
-      <path d="M560 200 C640 150 730 140 820 170"/>
-      <path d="M850 260 C900 220 960 200 1030 214"/>
-    </g>
-    <g fill="none" stroke="#ffe2b8" stroke-linecap="round" stroke-width="5" opacity=".22">
-      <path d="M312 240 C385 168 468 146 556 166"/>
-      <path d="M566 192 C640 146 728 136 816 164"/>
-    </g>
-    <path d="M90 360 C200 300 400 470 600 470 C800 470 1000 300 1116 362" fill="none" stroke="#f0c48a" stroke-width="10" opacity=".08"/>
-    <g fill="#f4e8d6" opacity=".34"><circle cx="422" cy="174" r="1.2"/><circle cx="164" cy="331" r="2.0"/><circle cx="688" cy="483" r="1.6"/><circle cx="128" cy="289" r="1.2"/><circle cx="337" cy="337" r="1.2"/><circle cx="319" cy="368" r="1.2"/><circle cx="682" cy="274" r="1.6"/><circle cx="387" cy="171" r="1.2"/><circle cx="676" cy="341" r="1.6"/><circle cx="196" cy="345" r="1.6"/><circle cx="472" cy="335" r="1.2"/><circle cx="669" cy="365" r="2.6"/><circle cx="788" cy="286" r="2.0"/><circle cx="568" cy="489" r="2.0"/><circle cx="398" cy="436" r="1.6"/><circle cx="174" cy="235" r="2.6"/><circle cx="988" cy="410" r="2.0"/><circle cx="715" cy="142" r="2.6"/><circle cx="259" cy="252" r="2.6"/><circle cx="523" cy="505" r="1.2"/><circle cx="874" cy="346" r="2.0"/><circle cx="439" cy="255" r="2.6"/><circle cx="685" cy="298" r="1.2"/><circle cx="1059" cy="305" r="1.2"/><circle cx="152" cy="398" r="2.6"/><circle cx="382" cy="269" r="2.0"/><circle cx="113" cy="300" r="1.6"/><circle cx="717" cy="313" r="1.6"/><circle cx="878" cy="165" r="1.6"/><circle cx="498" cy="486" r="2.6"/><circle cx="173" cy="295" r="2.0"/><circle cx="976" cy="226" r="2.6"/><circle cx="480" cy="206" r="1.2"/><circle cx="271" cy="207" r="1.6"/><circle cx="277" cy="227" r="1.6"/><circle cx="520" cy="263" r="2.0"/><circle cx="619" cy="364" r="1.2"/><circle cx="559" cy="467" r="2.6"/><circle cx="498" cy="273" r="2.6"/><circle cx="741" cy="137" r="1.2"/><circle cx="203" cy="357" r="1.2"/><circle cx="194" cy="260" r="1.2"/><circle cx="476" cy="371" r="2.0"/><circle cx="708" cy="305" r="1.2"/><circle cx="568" cy="309" r="1.2"/><circle cx="238" cy="418" r="2.0"/><circle cx="581" cy="394" r="1.2"/><circle cx="461" cy="394" r="1.2"/><circle cx="868" cy="234" r="1.2"/><circle cx="804" cy="219" r="2.0"/><circle cx="1022" cy="257" r="1.6"/><circle cx="636" cy="430" r="2.0"/><circle cx="743" cy="362" r="1.6"/><circle cx="917" cy="446" r="1.6"/><circle cx="295" cy="313" r="1.2"/><circle cx="575" cy="191" r="2.0"/><circle cx="549" cy="494" r="2.0"/><circle cx="1070" cy="261" r="1.6"/><circle cx="195" cy="304" r="2.0"/><circle cx="300" cy="367" r="1.2"/><circle cx="582" cy="378" r="1.2"/><circle cx="489" cy="402" r="1.6"/><circle cx="580" cy="185" r="2.0"/><circle cx="831" cy="301" r="1.2"/><circle cx="834" cy="181" r="1.6"/><circle cx="118" cy="353" r="2.6"/><circle cx="917" cy="172" r="2.6"/><circle cx="764" cy="255" r="1.6"/><circle cx="835" cy="154" r="1.6"/><circle cx="535" cy="468" r="1.6"/><circle cx="604" cy="424" r="2.0"/><circle cx="356" cy="283" r="1.6"/><circle cx="1011" cy="382" r="2.6"/><circle cx="614" cy="468" r="1.6"/><circle cx="714" cy="429" r="1.6"/><circle cx="267" cy="305" r="1.2"/><circle cx="661" cy="245" r="2.6"/><circle cx="665" cy="213" r="2.0"/><circle cx="554" cy="123" r="1.2"/><circle cx="545" cy="362" r="1.6"/><circle cx="801" cy="297" r="2.6"/><circle cx="611" cy="213" r="2.0"/><circle cx="298" cy="295" r="2.6"/><circle cx="215" cy="292" r="1.2"/><circle cx="779" cy="287" r="1.6"/><circle cx="777" cy="432" r="1.6"/><circle cx="1054" cy="375" r="2.0"/><circle cx="1067" cy="274" r="2.6"/><circle cx="257" cy="384" r="1.6"/><circle cx="256" cy="288" r="2.6"/><circle cx="438" cy="192" r="2.0"/><circle cx="185" cy="261" r="2.0"/><circle cx="658" cy="292" r="1.2"/><circle cx="484" cy="323" r="2.0"/><circle cx="616" cy="138" r="1.6"/><circle cx="889" cy="222" r="1.6"/><circle cx="931" cy="459" r="2.0"/><circle cx="507" cy="331" r="2.6"/><circle cx="809" cy="149" r="1.2"/><circle cx="910" cy="187" r="1.2"/><circle cx="181" cy="218" r="1.6"/><circle cx="556" cy="250" r="2.6"/><circle cx="223" cy="327" r="1.6"/><circle cx="359" cy="186" r="2.0"/><circle cx="735" cy="329" r="1.6"/><circle cx="387" cy="316" r="1.6"/><circle cx="368" cy="440" r="2.0"/><circle cx="609" cy="511" r="2.6"/><circle cx="342" cy="294" r="2.6"/><circle cx="764" cy="335" r="2.6"/><circle cx="311" cy="206" r="1.6"/><circle cx="944" cy="400" r="1.6"/><circle cx="505" cy="254" r="1.2"/><circle cx="732" cy="471" r="2.6"/><circle cx="778" cy="227" r="1.6"/><circle cx="280" cy="222" r="1.2"/><circle cx="1088" cy="335" r="1.6"/><circle cx="314" cy="187" r="2.0"/><circle cx="482" cy="306" r="1.6"/><circle cx="345" cy="429" r="1.2"/><circle cx="361" cy="149" r="2.6"/><circle cx="692" cy="273" r="2.0"/><circle cx="402" cy="207" r="1.6"/><circle cx="765" cy="404" r="2.6"/><circle cx="874" cy="406" r="2.6"/><circle cx="243" cy="407" r="1.6"/><circle cx="1005" cy="368" r="1.6"/><circle cx="1024" cy="419" r="1.2"/><circle cx="938" cy="350" r="1.6"/><circle cx="744" cy="503" r="2.6"/><circle cx="948" cy="340" r="1.2"/><circle cx="733" cy="390" r="2.6"/><circle cx="361" cy="298" r="1.2"/><circle cx="858" cy="317" r="1.2"/><circle cx="766" cy="139" r="2.6"/><circle cx="362" cy="410" r="1.6"/><circle cx="327" cy="377" r="2.6"/><circle cx="597" cy="268" r="2.6"/><circle cx="1024" cy="229" r="1.2"/><circle cx="723" cy="374" r="1.2"/><circle cx="705" cy="247" r="2.0"/><circle cx="727" cy="166" r="2.6"/><circle cx="779" cy="394" r="2.6"/><circle cx="388" cy="323" r="2.6"/><circle cx="568" cy="425" r="1.6"/><circle cx="410" cy="147" r="2.6"/><circle cx="108" cy="299" r="2.6"/><circle cx="857" cy="219" r="2.0"/><circle cx="612" cy="474" r="2.0"/><circle cx="327" cy="478" r="2.6"/><circle cx="494" cy="177" r="2.6"/><circle cx="789" cy="277" r="1.6"/><circle cx="517" cy="265" r="1.2"/><circle cx="860" cy="454" r="1.2"/><circle cx="490" cy="467" r="1.2"/><circle cx="460" cy="287" r="2.0"/><circle cx="966" cy="227" r="1.2"/><circle cx="946" cy="229" r="1.6"/><circle cx="346" cy="220" r="2.0"/><circle cx="285" cy="264" r="2.6"/><circle cx="737" cy="485" r="1.6"/><circle cx="841" cy="296" r="1.6"/><circle cx="751" cy="229" r="1.2"/><circle cx="1026" cy="336" r="1.6"/><circle cx="574" cy="252" r="2.0"/><circle cx="352" cy="413" r="2.0"/><circle cx="507" cy="209" r="2.6"/><circle cx="662" cy="273" r="1.6"/><circle cx="750" cy="143" r="2.6"/><circle cx="655" cy="297" r="2.0"/><circle cx="233" cy="191" r="1.2"/><circle cx="269" cy="339" r="2.0"/><circle cx="335" cy="217" r="1.6"/><circle cx="1000" cy="418" r="2.6"/><circle cx="483" cy="416" r="1.6"/><circle cx="477" cy="250" r="1.2"/><circle cx="601" cy="346" r="2.0"/><circle cx="219" cy="317" r="1.6"/><circle cx="485" cy="375" r="2.6"/><circle cx="1009" cy="305" r="2.6"/><circle cx="345" cy="156" r="1.6"/><circle cx="809" cy="457" r="2.6"/><circle cx="674" cy="127" r="2.0"/><circle cx="1077" cy="368" r="2.6"/><circle cx="807" cy="158" r="1.2"/><circle cx="287" cy="218" r="1.2"/><circle cx="563" cy="503" r="1.6"/><circle cx="578" cy="208" r="1.6"/><circle cx="120" cy="280" r="2.0"/><circle cx="998" cy="376" r="1.2"/><circle cx="354" cy="384" r="2.0"/><circle cx="437" cy="284" r="2.6"/><circle cx="293" cy="437" r="1.2"/><circle cx="410" cy="447" r="1.6"/><circle cx="567" cy="220" r="2.0"/><circle cx="202" cy="366" r="1.6"/><circle cx="1010" cy="310" r="1.2"/><circle cx="494" cy="199" r="1.6"/><circle cx="516" cy="402" r="1.6"/><circle cx="494" cy="478" r="2.0"/><circle cx="1046" cy="246" r="1.6"/><circle cx="759" cy="326" r="2.6"/><circle cx="478" cy="265" r="2.0"/><circle cx="544" cy="156" r="1.2"/><circle cx="377" cy="255" r="1.2"/><circle cx="666" cy="422" r="2.6"/><circle cx="456" cy="447" r="2.6"/><circle cx="180" cy="400" r="1.6"/><circle cx="472" cy="487" r="1.6"/><circle cx="422" cy="413" r="2.6"/><circle cx="121" cy="280" r="2.6"/><circle cx="354" cy="417" r="2.0"/><circle cx="462" cy="249" r="1.2"/><circle cx="359" cy="404" r="2.0"/><circle cx="1038" cy="233" r="1.2"/><circle cx="578" cy="502" r="2.6"/><circle cx="1045" cy="236" r="1.6"/><circle cx="713" cy="246" r="2.0"/><circle cx="563" cy="432" r="1.2"/><circle cx="615" cy="272" r="1.6"/><circle cx="125" cy="337" r="2.0"/><circle cx="255" cy="286" r="1.2"/><circle cx="601" cy="402" r="2.6"/><circle cx="563" cy="476" r="1.6"/><circle cx="857" cy="458" r="1.2"/><circle cx="890" cy="232" r="2.0"/><circle cx="672" cy="264" r="2.0"/><circle cx="294" cy="213" r="1.6"/><circle cx="332" cy="227" r="1.6"/><circle cx="425" cy="274" r="1.6"/><circle cx="611" cy="206" r="1.2"/><circle cx="195" cy="306" r="1.6"/><circle cx="1088" cy="350" r="1.2"/><circle cx="472" cy="465" r="2.6"/><circle cx="709" cy="428" r="1.2"/><circle cx="199" cy="355" r="2.0"/><circle cx="313" cy="262" r="1.6"/><circle cx="930" cy="279" r="2.0"/><circle cx="280" cy="239" r="1.6"/><circle cx="122" cy="314" r="2.6"/><circle cx="496" cy="336" r="1.2"/><circle cx="760" cy="274" r="2.0"/><circle cx="510" cy="228" r="2.0"/><circle cx="519" cy="133" r="2.0"/><circle cx="877" cy="439" r="1.6"/><circle cx="491" cy="277" r="1.2"/><circle cx="535" cy="176" r="1.2"/><circle cx="932" cy="278" r="2.0"/><circle cx="563" cy="178" r="1.2"/><circle cx="917" cy="274" r="2.0"/><circle cx="846" cy="182" r="2.0"/><circle cx="381" cy="325" r="1.2"/><circle cx="202" cy="312" r="1.6"/><circle cx="399" cy="454" r="1.2"/><circle cx="1091" cy="309" r="1.2"/><circle cx="713" cy="372" r="1.2"/><circle cx="1018" cy="365" r="1.6"/><circle cx="747" cy="461" r="2.6"/><circle cx="721" cy="192" r="2.6"/><circle cx="278" cy="201" r="2.6"/><circle cx="459" cy="173" r="1.6"/><circle cx="132" cy="341" r="1.2"/><circle cx="775" cy="244" r="2.6"/><circle cx="705" cy="336" r="2.0"/><circle cx="756" cy="238" r="1.6"/><circle cx="527" cy="381" r="2.6"/><circle cx="607" cy="185" r="1.2"/><circle cx="725" cy="312" r="1.6"/><circle cx="548" cy="364" r="2.6"/><circle cx="948" cy="443" r="2.6"/><circle cx="532" cy="149" r="2.6"/><circle cx="607" cy="380" r="1.2"/><circle cx="743" cy="146" r="2.0"/><circle cx="888" cy="321" r="1.2"/><circle cx="862" cy="477" r="1.6"/><circle cx="720" cy="395" r="1.2"/><circle cx="595" cy="502" r="1.6"/><circle cx="794" cy="406" r="1.6"/><circle cx="157" cy="255" r="2.0"/><circle cx="372" cy="445" r="1.6"/><circle cx="583" cy="353" r="1.6"/><circle cx="277" cy="178" r="2.0"/><circle cx="787" cy="477" r="1.6"/><circle cx="903" cy="220" r="1.2"/><circle cx="743" cy="259" r="2.6"/><circle cx="660" cy="349" r="1.2"/><circle cx="349" cy="331" r="2.6"/><circle cx="847" cy="264" r="2.6"/><circle cx="460" cy="424" r="2.6"/><circle cx="326" cy="363" r="1.2"/><circle cx="394" cy="323" r="2.0"/><circle cx="691" cy="383" r="2.0"/><circle cx="842" cy="417" r="1.6"/><circle cx="243" cy="363" r="2.6"/><circle cx="519" cy="261" r="1.2"/><circle cx="225" cy="205" r="1.2"/><circle cx="454" cy="155" r="2.0"/><circle cx="638" cy="281" r="2.0"/><circle cx="694" cy="195" r="2.6"/><circle cx="912" cy="401" r="2.6"/><circle cx="188" cy="372" r="2.0"/><circle cx="502" cy="220" r="1.2"/><circle cx="1006" cy="355" r="2.6"/><circle cx="708" cy="323" r="2.6"/><circle cx="345" cy="481" r="1.2"/><circle cx="280" cy="177" r="1.2"/><circle cx="295" cy="360" r="2.6"/><circle cx="925" cy="183" r="2.0"/><circle cx="155" cy="367" r="2.6"/><circle cx="956" cy="416" r="2.6"/><circle cx="173" cy="379" r="1.6"/><circle cx="322" cy="155" r="1.6"/><circle cx="751" cy="162" r="2.0"/><circle cx="820" cy="221" r="2.6"/><circle cx="794" cy="486" r="2.0"/><circle cx="393" cy="491" r="1.6"/><circle cx="178" cy="319" r="1.6"/><circle cx="357" cy="208" r="1.6"/><circle cx="425" cy="471" r="2.0"/><circle cx="707" cy="267" r="2.6"/><circle cx="574" cy="328" r="1.2"/><circle cx="970" cy="290" r="1.6"/><circle cx="675" cy="238" r="1.6"/><circle cx="492" cy="351" r="1.6"/><circle cx="444" cy="170" r="1.2"/><circle cx="750" cy="129" r="1.2"/><circle cx="696" cy="260" r="1.2"/><circle cx="993" cy="420" r="2.6"/><circle cx="960" cy="443" r="1.2"/><circle cx="937" cy="370" r="2.0"/><circle cx="580" cy="166" r="1.6"/><circle cx="392" cy="249" r="2.0"/><circle cx="380" cy="404" r="2.0"/><circle cx="708" cy="306" r="2.0"/><circle cx="514" cy="290" r="1.2"/><circle cx="446" cy="400" r="1.6"/><circle cx="823" cy="450" r="2.0"/><circle cx="297" cy="423" r="1.2"/><circle cx="594" cy="437" r="1.6"/><circle cx="1082" cy="354" r="2.0"/></g>
-  </g>
-</svg>
-  <div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  </div>
-  <div class="decor" aria-hidden="true">
-    <div class="deco d1">
-      <svg viewBox="0 0 120 80"><ellipse cx="60" cy="46" rx="50" ry="26" fill="#c27a3e"/><path d="M26 40 q34 -18 68 0" fill="none" stroke="#f3d6a8" stroke-width="5" stroke-linecap="round" opacity=".55"/><path d="M40 34 l12 -6 M62 30 l12 -4 M46 48 l12 -4" stroke="#6b3a18" stroke-width="3" stroke-linecap="round"/></svg>
-      <span class="steam mini"><i></i><i></i></span>
-    </div>
-    <div class="deco d3">
-      <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="#b8733b"/><path d="M60 60 m-4 0 a4 4 0 1 1 8 0 a10 10 0 1 1 -18 0 a16 16 0 1 1 26 -6 a22 22 0 1 1 -36 14" fill="none" stroke="#f1d6a7" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg>
-      <span class="steam mini"><i></i><i></i></span>
-    </div>
-  </div>
-</div>
+
+<div class="loaf" aria-hidden="true"><div class="loaf-pos"><img src="img/hero-brote.jpg" alt="" width="900" height="599"></div></div>
 
 <nav class="navbar" aria-label="Hauptnavigation">
   <div class="wrap">
@@ -435,9 +400,9 @@ footer .wrap { display: grid; gap: 10px; }
       Musterkorn
     </a>
     <div class="navlinks">
-      <a href="#stempelkarte">Stempelkarte</a>
       <a href="#sortiment">Sortiment</a>
       <a href="#vorbestellen">Vorbestellen</a>
+      <a href="#stempelkarte">Stempelkarte</a>
       <a href="#besuch">Besuch</a>
       <a href="#app">App</a>
     </div>
@@ -465,53 +430,10 @@ footer .wrap { display: grid; gap: 10px; }
           <span class="chev" aria-hidden="true">›</span>
         </a>
       </div>
-      <div class="hero-img">
-        <img src="img/hero-brote.jpg" alt="Drei Brote mit Saaten und Mehl auf dunklem Holz, darauf Weizenähren" width="900" height="599">
-      </div>
     </div>
   </section>
 
-  <section class="grouped" id="stempelkarte">
-    <div class="wrap loyalty">
-      <div class="loyalty-text">
-        <div>
-          <p class="eyebrow">Digitale Stempelkarte</p>
-          <h2 class="title">Zehn Einkäufe. Ein Landbrot geschenkt.</h2>
-        </div>
-        <p class="lead" id="cardLead">An der Kasse zeigen wir Ihnen einen QR-Code. Einmal scannen, dann liegt Ihre Karte hier in der App.</p>
-        <div id="connectBox" class="field" hidden>
-          <label for="cardCodeInput">Karten-Code eingeben</label>
-          <form class="connect" id="connectForm" novalidate>
-            <input id="cardCodeInput" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="z. B. 7F3K9Q2M" maxlength="12">
-            <button class="btn small" type="submit">Verbinden</button>
-          </form>
-        </div>
-        <div class="actions" id="cardActions"></div>
-        <p class="msg" id="cardMsg" role="status"></p>
-      </div>
-      <div class="card-ui" id="cardUi">
-        <header><strong id="cardName">Musterkorn Treuekarte</strong><span class="chip" id="cardChip">Beispiel</span></header>
-        <div class="stamps" id="stamps"></div>
-        <div class="progress" aria-hidden="true"><span id="progress"></span></div>
-        <div class="card-count">
-          <strong id="cardCount">7 von 10 Stempeln</strong>
-          <span class="foot" style="font-size:15px" id="cardReward">Noch 3 bis zum Landbrot</span>
-        </div>
-        <details class="qr-fold" id="qrFold">
-          <summary><span id="qrFoldLabel">QR-Code und Karten-ID anzeigen</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-          <div class="qr" id="qrWrap" hidden>
-            <span class="foot">An der Kasse vorzeigen oder die Karten-ID nennen</span>
-            <div class="qr-box" id="qr"></div>
-            <span class="foot">Karten-ID</span>
-            <span class="code" id="cardCode"></span>
-          </div>
-          <p class="foot qr-none" id="qrNone">Sie haben noch keine Karte. Beim nächsten Einkauf legen wir sie an der Kasse an, danach stehen hier Ihr QR-Code und Ihre Karten-ID.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section id="sortiment">
+  <section class="grouped" id="sortiment">
     <div class="wrap">
       <div class="head-row">
         <div>
@@ -529,7 +451,7 @@ footer .wrap { display: grid; gap: 10px; }
     </div>
   </section>
 
-  <section class="grouped" id="vorbestellen">
+  <section id="vorbestellen">
     <div class="wrap">
       <p class="eyebrow">Vorbestellen</p>
       <h2 class="title">Reservieren, abholen, fertig.</h2>
@@ -566,12 +488,47 @@ footer .wrap { display: grid; gap: 10px; }
     </div>
   </section>
 
+  <section class="grouped" id="stempelkarte">
+    <div class="wrap loyalty">
+      <div class="loyalty-text">
+        <div>
+          <p class="eyebrow">Digitale Stempelkarte</p>
+          <h2 class="title">Zehn Einkäufe. Ein Landbrot geschenkt.</h2>
+        </div>
+        <p class="lead" id="cardLead">An der Kasse zeigen wir Ihnen einen QR-Code. Einmal scannen, dann liegt Ihre Karte hier in der App.</p>
+        <div id="connectBox" class="field" hidden>
+          <label for="cardCodeInput">Karten-Code eingeben</label>
+          <form class="connect" id="connectForm" novalidate>
+            <input id="cardCodeInput" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="z. B. 7F3K9Q2M" maxlength="12">
+            <button class="btn small" type="submit">Verbinden</button>
+          </form>
+        </div>
+        <div class="actions" id="cardActions"></div>
+        <p class="msg" id="cardMsg" role="status"></p>
+      </div>
+      <div class="card-ui" id="cardUi">
+        <header><strong id="cardName">Musterkorn Treuekarte</strong><span class="chip" id="cardChip">Beispiel</span></header>
+        <div class="stamps" id="stamps"></div>
+        <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+        <div class="card-count">
+          <strong id="cardCount">7 von 10 Stempeln</strong>
+          <span class="foot" style="font-size:15px" id="cardReward">Noch 3 bis zum Landbrot</span>
+        </div>
+        <div class="qr" id="qrWrap" hidden>
+          <span class="foot">An der Kasse vorzeigen</span>
+          <div class="qr-box" id="qr"></div>
+          <span class="code" id="cardCode"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="besuch">
     <div class="wrap">
       <p class="eyebrow">Besuch</p>
       <h2 class="title" style="margin-bottom:40px">Kommen Sie vorbei.</h2>
       <div class="visit">
-        <div class="visit-img"><img src="img/theke.jpg" alt="Bäckereitheke mit Baguettes, Landbroten und Preisschildern" width="900" height="670" loading="lazy"></div>
+        <div class="visit-img"><img src="img/theke.jpg" alt="Bäckereitheke mit Baguettes, Landbroten und Preisschildern" width="900" height="670" decoding="async"></div>
         <div class="visit-info">
           <div>
             <p class="list-title">Öffnungszeiten</p>
@@ -602,6 +559,14 @@ footer .wrap { display: grid; gap: 10px; }
         <div class="step"><time>03:30</time><h3>Steinofen</h3><p>Anbacken bei 250 °C, dann fallend. 60 Minuten für ein 1-kg-Brot.</p></div>
         <div class="step"><time>06:00</time><h3>Theke auf</h3><p>Noch warm, wenn die ersten Kundinnen und Kunden kommen.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section id="laib" aria-labelledby="laibTitle">
+    <div class="wrap laib-in">
+      <h2 class="title" id="laibTitle">Um sechs liegen sie in der Theke.</h2>
+      <p class="lead">Bis 18 Uhr vorbestellen, am nächsten Morgen abholen.</p>
+      <div class="actions"><a class="btn" href="#vorbestellen">Vorbestellen</a></div>
     </div>
   </section>
 
@@ -647,9 +612,9 @@ footer .wrap { display: grid; gap: 10px; }
 
 <nav class="tabbar" id="tabbar" aria-label="App-Navigation">
   <a href="#start" data-tab="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1Z"/></svg>Start</a>
-  <a href="#stempelkarte" data-tab="stempelkarte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8" cy="10" r="1.4" fill="currentColor"/><circle cx="12" cy="10" r="1.4" fill="currentColor"/><circle cx="16" cy="10" r="1.4"/><path d="M7 15h6"/></svg>Karte</a>
   <a href="#sortiment" data-tab="sortiment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11c0-3.3 3.1-6 7-6s7 2.7 7 6v6.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 17.5Z"/><path d="m9 9.5 1.5 2M12 8.5l1.5 2M15 9.5l-1 1.5"/></svg>Sortiment</a>
   <a href="#vorbestellen" data-tab="vorbestellen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>Bestellen</a>
+  <a href="#stempelkarte" data-tab="stempelkarte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8" cy="10" r="1.4" fill="currentColor"/><circle cx="12" cy="10" r="1.4" fill="currentColor"/><circle cx="16" cy="10" r="1.4"/><path d="M7 15h6"/></svg>Karte</a>
   <a href="#besuch" data-tab="besuch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>Besuch</a>
 </nav>
 
@@ -690,7 +655,7 @@ try { const saved = JSON.parse(store.get('musterkorn-cart')); if (saved) cart = 
 function renderProducts(cat) {
   $('products').innerHTML = PRODUCTS.filter((p) => cat === 'alle' || p.cat === cat).map((p) => `
     <article class="product">
-      <div class="ph"><img src="img/${p.img}" alt="${p.alt}" loading="lazy"></div>
+      <div class="ph"><img src="img/${p.img}" alt="${p.alt}" decoding="async"></div>
       <div class="body">
         <span class="tag">${p.tag}</span>
         <h3>${p.name}</h3>
@@ -829,9 +794,8 @@ function renderMini(n) {
 }
 
 function renderQr() {
-  $('qrWrap').hidden = false;
-  $('qrNone').hidden = true;
   if (qrFor === cardId) return;
+  $('qrWrap').hidden = false;
   $('cardCode').textContent = cardId;
   const url = `${location.origin}${location.pathname}?id=${cardId}`;
   if (typeof qrcode !== 'undefined') {
@@ -860,7 +824,6 @@ function showSample() {
   $('cardLead').textContent = 'An der Kasse zeigen wir Ihnen einen QR-Code. Einmal scannen, dann liegt Ihre Karte hier in der App.';
   $('connectBox').hidden = false;
   $('qrWrap').hidden = true;
-  $('qrNone').hidden = false;
   $('miniCard').hidden = true;
   qrFor = null;
   renderStamps(7);
@@ -881,8 +844,8 @@ function showCard(n) {
   $('cardChip').textContent = DEMO ? 'Demo' : 'Ihre Karte';
   $('cardChip').className = 'chip live';
   $('cardLead').textContent = n >= TOTAL
-    ? `Ihre Karte ist voll. Zeigen Sie Ihren QR-Code an der Kasse oder nennen Sie Ihre Karten-ID, dann bekommen Sie ${C.reward}.`
-    : 'Zeigen Sie bei jedem Einkauf Ihren QR-Code an der Kasse oder nennen Sie Ihre Karten-ID. Wir stempeln, und der Stand erscheint hier automatisch.';
+    ? `Ihre Karte ist voll. Zeigen Sie den Code an der Kasse und Sie bekommen ${C.reward}.`
+    : 'Zeigen Sie den Code bei jedem Einkauf an der Kasse. Wir stempeln, und der Stand erscheint hier automatisch.';
   $('connectBox').hidden = true;
   renderStamps(n, prev !== null && n > prev ? prev : undefined);
   renderMini(n);
@@ -936,16 +899,12 @@ $('connectForm').addEventListener('submit', (e) => {
   e.preventDefault();
   const code = $('cardCodeInput').value.trim().toUpperCase();
   if (!/^[A-Z0-9]{6,12}$/.test(code)) {
-    $('cardMsg').textContent = 'Der Code hat 6 bis 12 Zeichen, nur Buchstaben und Ziffern. Sie finden ihn auf der Karte unter „QR-Code und Karten-ID anzeigen“.';
+    $('cardMsg').textContent = 'Der Code hat 6 bis 12 Zeichen, nur Buchstaben und Ziffern. Sie finden ihn unter dem QR-Code.';
     return;
   }
   cardId = code;
   store.set('stempel-id', code);
   loadCard();
-});
-
-$('qrFold').addEventListener('toggle', () => {
-  $('qrFoldLabel').textContent = $('qrFold').open ? 'QR-Code und Karten-ID ausblenden' : 'QR-Code und Karten-ID anzeigen';
 });
 
 loadCard();
@@ -969,16 +928,59 @@ $('installBtn').addEventListener('click', async () => {
   $('installBtn').hidden = true;
 });
 
-// ---------- Tab-Leiste: aktiven Bereich markieren ----------
+// ---------- Tab-Leiste: folgt dem Scrollen, reagiert auf Tippen ----------
 (function tabs() {
-  const links = [...document.querySelectorAll('#tabbar a')];
-  const set = (id) => links.forEach((a) => a.setAttribute('aria-current', a.dataset.tab === id));
-  set('start');
-  if (!('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => { if (en.isIntersecting) set(en.target.id); });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  links.forEach((a) => { const s = $(a.dataset.tab); if (s) io.observe(s); });
+  const bar = $('tabbar');
+  const links = [...bar.querySelectorAll('a')];
+  const navs = [...document.querySelectorAll('.navlinks a')];
+  const ids = links.map((a) => a.dataset.tab);
+  const pill = document.createElement('i');
+  pill.className = 'tab-pill';
+  pill.setAttribute('aria-hidden', 'true');
+  bar.prepend(pill);
+  let current = null, lockUntil = 0, ticking = false;
+
+  function movePill() {
+    const a = links.find((x) => x.dataset.tab === current);
+    if (!a || !a.offsetWidth) { pill.style.opacity = '0'; return; }
+    pill.style.opacity = '1';
+    pill.style.width = `${a.offsetWidth - 8}px`;
+    pill.style.transform = `translateX(${a.offsetLeft + 4}px)`;
+  }
+  function set(id) {
+    if (id === current) return;
+    current = id;
+    links.forEach((a) => {
+      const on = a.dataset.tab === id;
+      a.setAttribute('aria-current', on);
+      if (on) { a.classList.remove('bump'); void a.offsetWidth; a.classList.add('bump'); }
+    });
+    navs.forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === `#${id}`));
+    movePill();
+  }
+  // Aktiv ist der letzte Bereich, dessen Oberkante die 40-%-Linie des Bildschirms erreicht hat
+  function spy() {
+    ticking = false;
+    if (performance.now() < lockUntil) return;
+    const line = window.innerHeight * 0.4;
+    let found = ids[0];
+    ids.forEach((id) => { const el = $(id); if (el && el.getBoundingClientRect().top <= line) found = id; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) found = ids[ids.length - 1];
+    set(found);
+  }
+  const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } };
+
+  // Tippen: sofort markieren, während des Scrollens nicht flackern
+  links.forEach((a) => a.addEventListener('click', () => {
+    set(a.dataset.tab);
+    lockUntil = performance.now() + 1300;
+    setTimeout(spy, 1350);
+  }));
+  ['wheel', 'touchstart', 'keydown'].forEach((ev) => window.addEventListener(ev, () => { lockUntil = 0; }, { passive: true }));
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', () => { movePill(); queue(); });
+  window.addEventListener('load', movePill);
+  spy();
 })();
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
@@ -988,28 +990,128 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 renderProducts('alle');
 renderCart();
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
-/* Schwarzbrot: Fortschritt aus der Scroll-Position, bei reduzierter Bewegung ganz zeigen */
-(function () {
-  var root = document.documentElement;
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    root.style.setProperty('--p', '.5');
-    return;
-  }
-  var ticking = false;
-  function update() {
-    var max = root.scrollHeight - window.innerHeight;
-    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    root.style.setProperty('--p', p.toFixed(4));
-    ticking = false;
-  }
-  function request() {
-    if (!ticking) { ticking = true; requestAnimationFrame(update); }
-  }
-  window.addEventListener('scroll', request, { passive: true });
-  window.addEventListener('resize', request);
-  update();
+// ---------- Bewegung: Brot-Szene + kleine Einblendungen ----------
+// Fehlen die Bibliotheken (offline), bleibt die Seite statisch und das Brot liegt ruhig im Hintergrund.
+(function motion() {
+  if (typeof gsap === 'undefined') return;
+  const hasST = typeof ScrollTrigger !== 'undefined';
+  if (hasST) gsap.registerPlugin(ScrollTrigger);
+  const img = document.querySelector('.loaf img');
+  if (!img) return;
+  const small = () => window.innerWidth < 720;
+  const noTr = (els, on) => els.forEach((el) => el.classList.toggle('no-tr', on));
+  const popIn = (els, vars) => {
+    els = gsap.utils.toArray(els);
+    if (!els.length) return;
+    noTr(els, true);
+    gsap.to(els, Object.assign({ y: 0, autoAlpha: 1, duration: .7, stagger: .07, ease: 'power3.out',
+      onComplete: () => { gsap.set(els, { clearProps: 'transform,opacity,visibility' }); noTr(els, false); } }, vars));
+  };
+
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const cleanups = [];
+
+    // Weiches Scrollen für Sprünge im Menü (am Handy bleibt das normale Wischen)
+    if (typeof Lenis !== 'undefined') {
+      const lenis = new Lenis({ duration: 1.1 });
+      if (hasST) lenis.on('scroll', ScrollTrigger.update);
+      const raf = (t) => lenis.raf(t * 1000);
+      gsap.ticker.add(raf);
+      gsap.ticker.lagSmoothing(0);
+      const onAnchor = (e) => {
+        const a = e.target.closest('a[href^="#"]');
+        const t = a && a.getAttribute('href').length > 1 && document.querySelector(a.getAttribute('href'));
+        if (!t) return;
+        e.preventDefault();
+        lenis.scrollTo(t, { offset: -64 });
+      };
+      document.addEventListener('click', onAnchor);
+      cleanups.push(() => { document.removeEventListener('click', onAnchor); gsap.ticker.remove(raf); lenis.destroy(); });
+    }
+
+    // Start: das Brot ist groß und nur zum Teil im Bild, es blendet langsam ein
+    gsap.set(img, { scale: small() ? 1.5 : 1.9, xPercent: small() ? 10 : 20, yPercent: -6, rotation: 6, opacity: 0 });
+    gsap.to(img, { opacity: .34, duration: 1.8, ease: 'power2.out' });
+
+    // Hero: Überschrift Wort für Wort, dann Text und Buttons
+    const h1 = document.querySelector('.hero .display');
+    if (h1 && !h1.querySelector('.w')) {
+      const text = h1.textContent.trim();
+      h1.setAttribute('aria-label', text);
+      h1.innerHTML = text.split(/\s+/).map((w) => `<span class="w" aria-hidden="true"><span>${w}</span></span>`).join(' ');
+    }
+    gsap.timeline({ defaults: { ease: 'power3.out' } })
+      .from('#status', { y: 12, autoAlpha: 0, duration: .5 })
+      .from('.hero .display .w > span', { yPercent: 110, duration: .9, stagger: .09 }, '-=.2')
+      .from('.hero .lead', { y: 16, autoAlpha: 0, duration: .7 }, '-=.6')
+      .from('.hero .actions > *', { y: 12, autoAlpha: 0, duration: .5, stagger: .08 }, '-=.5');
+
+    if (!hasST) return () => cleanups.forEach((f) => f());
+
+    // Beim Scrollen rückt das Brot in die Mitte, wird kleiner und liegt am Ende ganz im Bild
+    gsap.to(img, {
+      scale: () => (small() ? .9 : 1), xPercent: 0, yPercent: 0, rotation: 0, ease: 'none',
+      scrollTrigger: { trigger: 'main', start: 'top top', endTrigger: '#laib', end: 'center center', scrub: .8, invalidateOnRefresh: true },
+    });
+    // Hell wird es nur im Schlussbild; dahinter liegen Text und Formulare auf Schwarz
+    gsap.timeline({ scrollTrigger: { trigger: '#laib', start: 'top 75%', end: 'bottom 15%', scrub: true } })
+      .fromTo(img, { opacity: .34 }, { opacity: 1, duration: .4, ease: 'none', immediateRender: false })
+      .to(img, { opacity: 1, duration: .25 })
+      .to(img, { opacity: 0, duration: .35, ease: 'none' });
+
+    // Überschriften jeder Sektion gleiten herein
+    gsap.utils.toArray('main section:not(.hero):not(#laib)').forEach((sec) => {
+      const els = sec.querySelectorAll('.title, .lead');
+      if (els.length) gsap.from(els, { y: 28, autoAlpha: 0, duration: .8, stagger: .09, ease: 'power3.out',
+        scrollTrigger: { trigger: sec, start: 'top 80%' } });
+    });
+
+    // Produktkacheln: Bilder sind schon geladen, die Kacheln schweben in Gruppen herein
+    const cards = gsap.utils.toArray('#products .product');
+    noTr(cards, true);
+    gsap.set(cards, { y: 48, autoAlpha: 0 });
+    ScrollTrigger.batch(cards, { start: 'top 95%', once: true, onEnter: (batch) => popIn(batch) });
+    const onFilter = (e) => {
+      if (!e.target.closest('button')) return;
+      const fresh = gsap.utils.toArray('#products .product');
+      gsap.set(fresh, { y: 20, autoAlpha: 0 });
+      popIn(fresh, { duration: .5, stagger: .05 });
+      ScrollTrigger.refresh();
+    };
+    document.getElementById('filter').addEventListener('click', onFilter);
+    cleanups.push(() => document.getElementById('filter').removeEventListener('click', onFilter));
+
+    // Backnacht: Schritte nacheinander, wie eine Zeitleiste
+    gsap.from('#backnacht .step', { x: -24, autoAlpha: 0, duration: .7, stagger: .14, ease: 'power3.out',
+      scrollTrigger: { trigger: '#backnacht .night', start: 'top 85%' } });
+
+    // Stempelkarte: Karte kippt herein, Stempel setzen sich einzeln
+    gsap.from('#cardUi', { y: 60, rotation: -4, scale: .94, autoAlpha: 0, duration: 1, ease: 'power3.out',
+      scrollTrigger: { trigger: '#cardUi', start: 'top 88%' } });
+    const stamps = gsap.utils.toArray('#stamps .stamp');
+    noTr(stamps, true);
+    gsap.from(stamps, { scale: 0, duration: .45, stagger: .06, ease: 'back.out(2.4)',
+      scrollTrigger: { trigger: '#cardUi', start: 'top 70%', once: true },
+      onComplete: () => { gsap.set(stamps, { clearProps: 'transform' }); noTr(stamps, false); } });
+
+    // Theken-Foto mit leichtem Parallax
+    gsap.fromTo('.visit-img img', { yPercent: -6, scale: 1.14 }, { yPercent: 6, scale: 1.14, ease: 'none',
+      scrollTrigger: { trigger: '.visit-img', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+    // App-Icon hüpft herein
+    gsap.from('.app-icon', { scale: .5, rotation: -14, autoAlpha: 0, duration: .9, ease: 'back.out(1.8)',
+      scrollTrigger: { trigger: '#app', start: 'top 75%' } });
+
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener('load', onLoad);
+    cleanups.push(() => window.removeEventListener('load', onLoad));
+    return () => cleanups.forEach((f) => f());
+  });
 })();
 </script>
-</body>
-</html>
+
+</body></html>

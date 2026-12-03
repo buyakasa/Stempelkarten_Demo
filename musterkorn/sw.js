@@ -1,4 +1,4 @@
-const CACHE = 'musterkorn-v6';
+const CACHE = 'musterkorn-v7';
 const SHELL = [
   'index.html',
   'mitarbeiter.html',
