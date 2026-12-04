@@ -132,7 +132,13 @@ h2{font-size:clamp(2.4rem,9vw,4.6rem)}
 /* Konfigurator */
 .bau{background:var(--rot);color:var(--papier);padding:80px 0}
 .bau h2{margin-bottom:24px}
-.bau-g{display:grid;gap:26px}
+.bau-g{display:block}
+.bau-g>.bon{position:sticky;top:64px;z-index:6;width:100%;transform:none;padding:8px 10px 6px;margin-bottom:22px;box-shadow:4px 4px 0 var(--kohle)}
+.bau-g>.bon .bon-h{font-size:1rem;margin-bottom:4px;padding-bottom:4px;border-bottom-width:2px}
+.bau-g>.bon ul{display:flex;justify-content:space-between;gap:4px}
+.bau-g>.bon li{flex:1;min-width:0;flex-direction:column;gap:0;padding:0;justify-content:center}
+.bau-g>.bon li span,.bau-g>.bon .bon-f{display:none}
+.bau-g>.bon li svg{width:100%;max-width:40px;height:auto;aspect-ratio:1}
 .bon{background:var(--papier);color:var(--kohle);border-radius:14px;padding:18px 18px 14px;width:min(100%,320px);margin:0 auto;transform:rotate(-1.5deg);box-shadow:6px 6px 0 var(--kohle);--sauce:#fff6df;--m1:#5e3118;--m2:#8a4b25;--m3:#b97a3d}
 .bon-h{font:800 1.6rem var(--head);text-transform:uppercase;border-bottom:3px dashed var(--kohle);padding-bottom:8px;margin-bottom:6px}
 .bon ul{list-style:none;padding:0;margin:0}
@@ -175,7 +181,13 @@ footer a{color:var(--senf)}
   .z{grid-template-columns:190px 1fr;gap:30px;padding:26px 0}
   .z svg{width:190px;height:130px}
   .z h3{font-size:2.6rem}
-  .bau-g{grid-template-columns:1fr 1fr;align-items:center;gap:60px}
+  .bau-g{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:60px}
+  .bau-g>.bon{top:84px;width:360px;transform:rotate(-1.5deg);padding:18px 18px 14px;margin:0 auto;box-shadow:6px 6px 0 var(--kohle)}
+  .bau-g>.bon .bon-h{font-size:1.6rem;margin-bottom:6px;padding-bottom:8px;border-bottom-width:3px}
+  .bau-g>.bon ul{display:block}
+  .bau-g>.bon li{flex-direction:row;gap:12px;padding:5px 0}
+  .bau-g>.bon li span,.bau-g>.bon .bon-f{display:block}
+  .bau-g>.bon li svg{width:42px;max-width:none}
   .bon{width:360px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -197,7 +209,7 @@ footer a{color:var(--senf)}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <style>.k{stroke:#1b1411;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}</style>
-<symbol id="ic-fleisch" viewBox="0 0 64 64"><g transform="translate(-7 -17) scale(1.25)"><path class="k" d="M6 40c-2-11 9-17 19-15 9-5 22-2 28 6 7 3 7 11 0 15-9 6-24 6-33 2-8 2-13-2-14-8z" fill="var(--m1)"/><path class="k" d="M12 33c5-9 20-12 31-6 7 3 9 9 5 13-6 4-20 5-30 1-4-2-7-5-6-8z" fill="var(--m2)"/><path class="k" d="M20 33c6-5 16-5 22-1" fill="none" stroke="var(--m3)"/><path class="k" d="M18 45c9 4 21 4 30-1" fill="none" stroke="var(--m3)"/><path class="k" d="M14 26c4-7 16-9 26-5 5 2 7 6 5 9" fill="var(--m3)"/></g></symbol>
+<symbol id="ic-fleisch" viewBox="0 0 64 64"><g transform="translate(-3 -14) scale(1.1)"><path class="k" d="M6 40c-2-11 9-17 19-15 9-5 22-2 28 6 7 3 7 11 0 15-9 6-24 6-33 2-8 2-13-2-14-8z" fill="var(--m1)"/><path class="k" d="M12 33c5-9 20-12 31-6 7 3 9 9 5 13-6 4-20 5-30 1-4-2-7-5-6-8z" fill="var(--m2)"/><path class="k" d="M20 33c6-5 16-5 22-1" fill="none" stroke="var(--m3)"/><path class="k" d="M18 45c9 4 21 4 30-1" fill="none" stroke="var(--m3)"/><path class="k" d="M14 26c4-7 16-9 26-5 5 2 7 6 5 9" fill="var(--m3)"/></g></symbol>
 <symbol id="ic-salat" viewBox="0 0 64 64"><path class="k" d="M32 59C13 52 6 33 12 16c5 3 9-3 14-6 4 3 7-1 12 0 4 2 6 5 12 5 7 15 1 35-18 44z" fill="#6dbb4a"/><path d="M32 57V18M32 47L19 35M32 41l13-13M32 33L21 24M32 27l9-8" fill="none" stroke="#2f7a22" stroke-width="2.6" stroke-linecap="round"/></symbol>
 <symbol id="ic-tomate" viewBox="0 0 64 64"><circle class="k" cx="32" cy="36" r="23" fill="#e2352b"/><path d="M17 31c2-7 9-11 15-11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".6"/><path class="k" d="M32 9l4 6 6-3-2 7 7 2-6 4 3 6-7-2-5 6-5-6-7 2 3-6-6-4 7-2-2-7 6 3z" fill="#4fa34a" transform="translate(0 4) scale(.9) translate(3.5 0)"/></symbol>
 <symbol id="ic-kohl" viewBox="0 0 64 64"><circle class="k" cx="32" cy="33" r="25" fill="#7b2d8e"/><path d="M32 9c-11 9-11 40 0 48M32 9c11 9 11 40 0 48M9 27c14 6 32 6 46 0M13 17c11 8 27 8 38 0M12 46c13-5 27-5 40 0" fill="none" stroke="#e3b4f0" stroke-width="2.6" stroke-linecap="round"/></symbol>
