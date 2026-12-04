@@ -153,6 +153,7 @@ h2{font-size:clamp(2.4rem,9vw,4.6rem)}
 .chips input{position:absolute;opacity:0;pointer-events:none}
 .chips span{display:inline-block;padding:10px 16px;border:3px solid var(--papier);border-radius:999px;font-weight:800;transition:background .15s,color .15s,transform .15s}
 .chips input:checked+span{background:var(--papier);color:var(--rot);transform:rotate(-2deg)}
+.chips span svg{width:22px;height:22px;vertical-align:-5px;margin-right:6px}
 .chips input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
 .sum{font:800 1.5rem var(--head);text-transform:uppercase;margin:18px 0 12px;min-height:3.2em}
 .bau .btn{background:var(--papier);color:var(--rot);box-shadow:4px 4px 0 var(--kohle)}
@@ -209,6 +210,9 @@ footer a{color:var(--senf)}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <style>.k{stroke:#1b1411;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}</style>
+<symbol id="ic-rind" viewBox="0 0 64 64"><path class="k" d="M14 20c-6-1-9-6-8-11 5 0 9 3 11 7zM50 20c6-1 9-6 8-11-5 0-9 3-11 7z" fill="#fff6df"/><path class="k" d="M12 26c-6 0-9 3-8 7 3 3 8 3 11 0zM52 26c6 0 9 3 8 7-3 3-8 3-11 0z" fill="#d98b6a"/><path class="k" d="M16 18c6-4 26-4 32 0 3 8 2 20-2 28H18c-4-8-5-20-2-28z" fill="#f4ead2"/><path class="k" d="M20 18c4 3 20 3 24 0l-2 9H22z" fill="#2a1a12"/><path class="k" d="M16 40h32c2 8-1 16-16 16S14 48 16 40z" fill="#f0a8a0"/><circle cx="25" cy="49" r="2.4" fill="#2a1a12"/><circle cx="39" cy="49" r="2.4" fill="#2a1a12"/><circle cx="24" cy="34" r="2.6" fill="#2a1a12"/><circle cx="40" cy="34" r="2.6" fill="#2a1a12"/></symbol>
+<symbol id="ic-lamm" viewBox="0 0 64 64"><path class="k" d="M12 24c-6 0-9 4-8 9 5 2 9 0 11-4zM52 24c6 0 9 4 8 9-5 2-9 0-11-4z" fill="#3a2a22"/><path class="k" d="M14 22c-4-6 2-13 9-10 3-5 15-5 18 0 7-3 13 4 9 10 4 5 0 11-5 10H19c-5 1-9-5-5-10z" fill="#fff6df"/><path class="k" d="M20 30c0-6 24-6 24 0 0 14-4 26-12 26S20 44 20 30z" fill="#3a2a22"/><circle cx="26" cy="36" r="2.4" fill="#fff6df"/><circle cx="38" cy="36" r="2.4" fill="#fff6df"/><path class="k" d="M29 47c2 2 4 2 6 0" fill="none" stroke="#f0a8a0"/></symbol>
+<symbol id="ic-haehnchen" viewBox="0 0 64 64"><path class="k" d="M20 20c-2-8 2-14 6-10 2-6 9-6 10 0 4-3 7 4 4 10z" fill="#e8402e"/><path class="k" d="M18 24c0-9 8-14 16-12 8 2 12 8 10 16-1 8-6 14-14 16C18 46 18 32 18 24z" fill="#fff6df"/><path class="k" d="M18 28L6 33l12 5z" fill="#f6b21a"/><path class="k" d="M20 38c-2 6 2 10 6 9 2-3 0-8-6-9z" fill="#e8402e"/><circle cx="26" cy="27" r="2.6" fill="#2a1a12"/><path class="k" d="M34 44c6-4 14-2 16 4-6 6-14 6-20 2z" fill="#efd0a0"/><path class="k" d="M28 52l-2 8M36 52l2 8" fill="none"/></symbol>
 <symbol id="ic-fleisch" viewBox="0 0 64 64"><g transform="translate(-3 -14) scale(1.1)"><path class="k" d="M6 40c-2-11 9-17 19-15 9-5 22-2 28 6 7 3 7 11 0 15-9 6-24 6-33 2-8 2-13-2-14-8z" fill="var(--m1)"/><path class="k" d="M12 33c5-9 20-12 31-6 7 3 9 9 5 13-6 4-20 5-30 1-4-2-7-5-6-8z" fill="var(--m2)"/><path class="k" d="M20 33c6-5 16-5 22-1" fill="none" stroke="var(--m3)"/><path class="k" d="M18 45c9 4 21 4 30-1" fill="none" stroke="var(--m3)"/><path class="k" d="M14 26c4-7 16-9 26-5 5 2 7 6 5 9" fill="var(--m3)"/></g></symbol>
 <symbol id="ic-salat" viewBox="0 0 64 64"><path class="k" d="M32 59C13 52 6 33 12 16c5 3 9-3 14-6 4 3 7-1 12 0 4 2 6 5 12 5 7 15 1 35-18 44z" fill="#6dbb4a"/><path d="M32 57V18M32 47L19 35M32 41l13-13M32 33L21 24M32 27l9-8" fill="none" stroke="#2f7a22" stroke-width="2.6" stroke-linecap="round"/></symbol>
 <symbol id="ic-tomate" viewBox="0 0 64 64"><circle class="k" cx="32" cy="36" r="23" fill="#e2352b"/><path d="M17 31c2-7 9-11 15-11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".6"/><path class="k" d="M32 9l4 6 6-3-2 7 7 2-6 4 3 6-7-2-5 6-5-6-7 2 3-6-6-4 7-2-2-7 6 3z" fill="#4fa34a" transform="translate(0 4) scale(.9) translate(3.5 0)"/></symbol>
@@ -277,9 +281,9 @@ footer a{color:var(--senf)}
       <div>
         <div class="opt"><b>Fleisch</b>
           <div class="chips" id="o-fleisch">
-            <label><input type="radio" name="f" value="kalb" checked><span>Kalb</span></label>
-            <label><input type="radio" name="f" value="haehnchen"><span>Hähnchen</span></label>
-            <label><input type="radio" name="f" value="mix"><span>Mix</span></label>
+            <label><input type="radio" name="f" value="rind" checked><span><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-rind"/></svg> Rind</span></label>
+            <label><input type="radio" name="f" value="lamm"><span><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-lamm"/></svg> Lamm</span></label>
+            <label><input type="radio" name="f" value="haehnchen"><span><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-haehnchen"/></svg> Hähnchen</span></label>
           </div></div>
         <div class="opt"><b>Dazu</b>
           <div class="chips" id="o-zut">
@@ -394,7 +398,7 @@ footer a{color:var(--senf)}
 
   /* Zutatenliste */
   var Z=[
-    {n:'Fleisch',ic:'fleisch',t:'Dünn vom Drehspieß geschnitten, saftig und an den Kanten knusprig. Auf Wunsch Kalb, Hähnchen oder gemischt.'},
+    {n:'Fleisch',ic:'fleisch',t:'Dünn vom Drehspieß geschnitten, saftig und an den Kanten knusprig. Auf Wunsch Rind, Lamm oder Hähnchen.'},
     {n:'Salat',ic:'salat',t:'Krause, knackige Blätter, jeden Morgen frisch gewaschen.'},
     {n:'Tomaten',ic:'tomate',t:'Reif und in dicken Scheiben, damit sie Biss haben.'},
     {n:'Rotkohl',ic:'kohl',t:'Fein gehobelt, leicht säuerlich und schön bunt.'},
@@ -418,14 +422,14 @@ footer a{color:var(--senf)}
 
   /* Konfigurator */
   var sauceCol={knoblauch:'#fff6df',kraeuter:'#bfe39a',scharf:'#e8522e'};
-  var meat={kalb:['#5e3118','#8a4b25','#b97a3d'],haehnchen:['#a8702f','#d6a263','#efd0a0'],mix:['#5e3118','#d6a263','#b97a3d']};
-  var names={kalb:'Kalb',haehnchen:'Hähnchen',mix:'Mix aus Kalb und Hähnchen'};
+  var meat={rind:['#5e3118','#8a4b25','#b97a3d'],lamm:['#6b3a2a','#a05a3c','#c98a5e'],haehnchen:['#a8702f','#d6a263','#efd0a0']};
+  var names={rind:'Rind',lamm:'Lamm',haehnchen:'Hähnchen'};
   var sn={knoblauch:'Knoblauchsoße',kraeuter:'Kräutersoße',scharf:'scharfer Soße',keine:'ohne Soße'};
   var zn={salat:'Salat',tomate:'Tomaten',zwiebel:'Zwiebeln',kohl:'Rotkohl'};
   var bon=document.getElementById('bon'),bonL=document.getElementById('bonL');
   function row(ic,t){return '<li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-'+ic+'"/></svg><span>'+t+'</span></li>'}
   function upd(){
-    var f=document.querySelector('input[name=f]:checked').value,s=document.querySelector('input[name=s]:checked').value,on=[],h=row('fleisch',names[f].replace('Mix aus Kalb und Hähnchen','Mix'));
+    var f=document.querySelector('input[name=f]:checked').value,s=document.querySelector('input[name=s]:checked').value,on=[],h=row(f,names[f]);
     var m=meat[f];bon.style.setProperty('--m1',m[0]);bon.style.setProperty('--m2',m[1]);bon.style.setProperty('--m3',m[2]);
     document.querySelectorAll('#o-zut input').forEach(function(c){
       if(c.checked){on.push(zn[c.value]);h+=row(c.value,zn[c.value])}
