@@ -8,6 +8,8 @@
   (https://buyakasa.github.io/Stempelkarten_Demo/fusspflege/)
 - `kreativartwork/`: Entwurf für kreativartwork (Kinder-Kreativworkshops, Hannover-Vinnhorst), mit Platzhaltern, Formular noch nicht verbunden, nicht für Suchmaschinen
   (https://buyakasa.github.io/Stempelkarten_Demo/kreativartwork/)
+- `physiotherapie/`: Entwurf Praxis Winkelmaß (Physiotherapie, Hannover), Winkelmesser-Hero, Verlauf in Grad, Formular nur Vorschau, ohne fremde Server, nicht für Suchmaschinen
+  (https://buyakasa.github.io/Stempelkarten_Demo/physiotherapie/)
 - `muster-baeckerei/`: Muster-Bäcker, Website mit getrennter Stempelkarte unter `karte/`
 
 Die Hauptadresse leitet auf `musterkorn/` weiter.
