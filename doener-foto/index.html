@@ -62,9 +62,9 @@ h2{font-size:clamp(2.4rem,9vw,4.6rem)}
 .band{position:absolute;inset:0;will-change:transform}
 .band .sh{position:absolute;inset:0;}
 .band img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none}
-.lb{position:absolute;left:0;right:0;text-align:center;margin-top:20px;opacity:0;pointer-events:none}
-.lb b{display:block;font:800 1.45rem var(--head);text-transform:uppercase;color:var(--kohle);text-shadow:0 0 6px var(--senf),0 0 6px var(--senf),0 0 3px var(--senf)}
-.lb span{font-weight:700;font-size:.9rem}
+.lb{position:absolute;left:0;right:0;text-align:center;margin-top:12px;opacity:0;pointer-events:none}
+.lb b{display:block;font:800 1.35rem var(--head);text-transform:uppercase;color:var(--kohle);text-shadow:0 0 6px var(--senf),0 0 6px var(--senf),0 0 3px var(--senf)}
+.lb span{font-weight:700;font-size:.85rem;line-height:1.2;display:block}
 .steam2{position:absolute;left:30%;right:30%;top:-16%;height:18%;display:flex;justify-content:space-around;pointer-events:none}
 .steam2 i{width:5px;height:100%;border-radius:4px;background:linear-gradient(#fff0,#fffc,#fff0);animation:rise 2.4s ease-in-out infinite;opacity:0}
 .steam2 i:nth-child(2){animation-delay:.8s}.steam2 i:nth-child(3){animation-delay:1.6s}
@@ -228,10 +228,10 @@ footer a{color:var(--senf)}
 
     <div class="photo" id="fig" role="img" aria-label="Foto eines Döners, der beim Scrollen in Schichten auseinanderfährt">
       <div class="steam2" id="steam" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="band" data-i="0"><div class="sh"><img src="img/doener.webp" alt="" style="clip-path:polygon(0 0,100% 0,100% 28.31%,0 42.77%)" draggable="false"></div><div class="lb" style="top:35.12%"><b>Fladenbrot & Salat</b><span>außen knusprig, innen weich</span></div></div>
-      <div class="band" data-i="1"><div class="sh"><img src="img/doener.webp" alt="" style="clip-path:polygon(0 41.94%,100% 27.48%,100% 45.87%,0 59.30%)" draggable="false"></div><div class="lb" style="top:52.17%"><b>Fleisch & Salat</b><span>dünn vom Drehspieß</span></div></div>
-      <div class="band" data-i="2"><div class="sh"><img src="img/doener.webp" alt="" style="clip-path:polygon(0 58.47%,100% 45.04%,100% 74.79%,0 85.12%)" draggable="false"></div><div class="lb" style="top:79.55%"><b>Tomaten & Rotkohl</b><span>frisch geschnitten</span></div></div>
-      <div class="band" data-i="3"><div class="sh"><img src="img/doener.webp" alt="" style="clip-path:polygon(0 84.30%,100% 73.97%,100% 100%,0 100%)" draggable="false"></div><div class="lb" style="top:100.00%"><b>Fleisch & Fladenbrot</b><span>saftig, knusprige Kanten</span></div></div>
+      <div class="band" data-i="0"><div class="sh"><img src="img/doener.webp" alt="" style="clip-path:polygon(0 0,100% 0,100% 28.31%,0 42.77%)" draggable="false"></div><div class="lb" style="top:35.12%"><b>Fladenbrot</b><span>ofenfrisch, außen knusprig</span></div></div>
+      <div class="band" data-i="1"><div class="sh"><img src="img/doener.webp" alt="" style="clip-path:polygon(0 41.94%,100% 27.48%,100% 45.87%,0 59.30%)" draggable="false"></div><div class="lb" style="top:52.17%"><b>Salat & Soße</b><span>knackig, mit Knoblauchsoße</span></div></div>
+      <div class="band" data-i="2"><div class="sh"><img src="img/doener.webp" alt="" style="clip-path:polygon(0 58.47%,100% 45.04%,100% 74.79%,0 85.12%)" draggable="false"></div><div class="lb" style="top:79.55%"><b>Tomate & Rotkohl</b><span>reif und fein gehobelt</span></div></div>
+      <div class="band" data-i="3"><div class="sh"><img src="img/doener.webp" alt="" style="clip-path:polygon(0 84.30%,100% 73.97%,100% 100%,0 100%)" draggable="false"></div><div class="lb" style="top:100.00%"><b>Fleisch</b><span>dünn vom Drehspieß, saftig</span></div></div>
       </div>
 
     <div class="hint" id="hint"><b>↓</b> Scrollen</div>
@@ -359,7 +359,7 @@ footer a{color:var(--senf)}
     SH=stageEl.offsetHeight;
     var pw=Math.min(780,innerWidth*.94,(SH-440)*828/484);pw=Math.max(pw,Math.min(innerWidth*.94,300));
     photo.style.width=pw+'px';
-    GAP=Math.max(84,Math.min(190,(SH-pw*484/828-170)/3));
+    GAP=Math.max(96,Math.min(190,(SH-pw*484/828-170)/3));
     TOT=Math.max(1,sw.offsetHeight-SH);
   }
   function render(p){
