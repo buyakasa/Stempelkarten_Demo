@@ -12,6 +12,8 @@
   (https://buyakasa.github.io/Stempelkarten_Demo/physiotherapie/)
 - `doener/`: Entwurf Dönerladen Drehwerk (Hannover), Döner zerfällt beim Scrollen in die Zutaten, Konfigurator, Karte; ohne fremde Server, nicht für Suchmaschinen
   (https://buyakasa.github.io/Stempelkarten_Demo/doener/)
+- `doener-foto/`: Döner-Demo mit Foto und Unsplash-Zutatenfotos (nur privates Beispiel, nicht veröffentlichen; Fotos werden direkt von Unsplash geladen, Quellen im Footer; Header-Foto mit ungeklärten Rechten)
+  (https://buyakasa.github.io/Stempelkarten_Demo/doener-foto/)
 - `muster-baeckerei/`: Muster-Bäcker, Website mit getrennter Stempelkarte unter `karte/`
 
 Die Hauptadresse leitet auf `musterkorn/` weiter.
