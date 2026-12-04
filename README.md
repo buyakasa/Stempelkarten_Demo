@@ -10,6 +10,8 @@
   (https://buyakasa.github.io/Stempelkarten_Demo/kreativartwork/)
 - `physiotherapie/`: Entwurf Praxis Winkelmaß (Physiotherapie, Hannover), Winkelmesser-Hero, Verlauf in Grad, Formular nur Vorschau, ohne fremde Server, nicht für Suchmaschinen
   (https://buyakasa.github.io/Stempelkarten_Demo/physiotherapie/)
+- `doener/`: Entwurf Dönerladen Drehwerk (Hannover), Döner zerfällt beim Scrollen in die Zutaten, Konfigurator, Karte; ohne fremde Server, nicht für Suchmaschinen
+  (https://buyakasa.github.io/Stempelkarten_Demo/doener/)
 - `muster-baeckerei/`: Muster-Bäcker, Website mit getrennter Stempelkarte unter `karte/`
 
 Die Hauptadresse leitet auf `musterkorn/` weiter.

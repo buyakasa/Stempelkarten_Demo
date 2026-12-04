@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drehwerk – Döner in Hannover (Demo)</title>
+<meta name="description" content="Demo-Website für einen Dönerladen. Alle Angaben sind Platzhalter.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffc93c">
+<style>
+:root{
+  --senf:#ffc93c; --rot:#d7261e; --kohle:#1b1411; --papier:#fff4d6; --gruen:#4fa34a;
+  --head:"Avenir Next Condensed","Arial Narrow","Roboto Condensed","Franklin Gothic Medium",Impact,sans-serif;
+  --body:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --sauce:#fff6df;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--senf);color:var(--kohle);font:500 1.05rem/1.5 var(--body);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--kohle);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--head);font-weight:800;line-height:.95;letter-spacing:-.01em;text-transform:uppercase}
+h2{font-size:clamp(2.4rem,9vw,4.6rem)}
+.btn{display:inline-block;padding:14px 24px;background:var(--kohle);color:var(--senf);font:800 1.1rem var(--head);letter-spacing:.02em;text-transform:uppercase;text-decoration:none;border:0;border-radius:10px;cursor:pointer;box-shadow:4px 4px 0 var(--rot);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--rot)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--rot)}
+
+/* Kopf */
+.top{position:sticky;top:0;z-index:30;background:var(--kohle);color:var(--senf)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;font:800 1.55rem var(--head);letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
+.logo svg{width:24px;height:28px}
+.open{font-size:.85rem;font-weight:700;display:flex;align-items:center;gap:7px;text-align:right}
+.open i{width:10px;height:10px;border-radius:50%;background:#7dd35f;box-shadow:0 0 0 0 #7dd35f99;animation:ping 1.8s infinite;flex:none}
+.open.zu i{background:#ff7a6b;animation:none}
+@keyframes ping{70%{box-shadow:0 0 0 9px #7dd35f00}100%{box-shadow:0 0 0 0 #7dd35f00}}
+
+/* Bühne mit Scroll-Explosion */
+.stage-wrap{height:430svh;position:relative}
+.stage{position:sticky;top:56px;height:calc(100svh - 56px);overflow:hidden}
+.rays{position:absolute;left:50%;top:50%;width:190vmax;height:190vmax;margin:-95vmax 0 0 -95vmax;background:repeating-conic-gradient(#ffd25f 0 7.5deg,#ffc93c 7.5deg 15deg);animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stage svg.fig{position:absolute;left:50%;top:0;height:100%;max-width:100%;transform:translateX(-50%);overflow:visible}
+.intro{position:absolute;left:0;right:0;top:0;padding:18px 20px 0;text-align:center;pointer-events:none;will-change:opacity,transform}
+.intro h1{font-size:clamp(3.2rem,15vw,9rem);color:var(--kohle);text-shadow:3px 3px 0 var(--rot)}
+.intro p{font-weight:700;margin-top:8px}
+.hint{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:800 1rem var(--head);letter-spacing:.06em;text-transform:uppercase;transition:opacity .3s}
+.hint b{display:inline-block;animation:nudge 1.1s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(6px)}}
+.fin{position:absolute;left:0;right:0;bottom:10px;text-align:center;opacity:0;pointer-events:none}
+.fin p{display:inline-block;background:var(--kohle);color:var(--senf);font:800 1.5rem var(--head);text-transform:uppercase;padding:8px 18px;border-radius:10px;transform:rotate(-2deg)}
+.lab text{font-family:var(--head);font-weight:800;text-transform:uppercase}
+.steam path{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-dasharray:60 200;opacity:.7;animation:steam 2.4s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:.7s}.steam path:nth-child(3){animation-delay:1.4s}
+@keyframes steam{0%{stroke-dashoffset:60;opacity:0}30%{opacity:.8}100%{stroke-dashoffset:-140;opacity:0}}
+.bob{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px)}}
+
+/* Zutaten */
+.zut{background:var(--papier);padding:80px 0;border-top:8px solid var(--kohle)}
+.zut h2{margin-bottom:8px}
+.zut .lead{max-width:30em;margin-bottom:36px}
+.zl{display:grid;gap:0}
+.z{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;padding:18px 0;border-top:3px solid var(--kohle)}
+.z:last-child{border-bottom:3px solid var(--kohle)}
+.z svg{width:120px;height:84px;overflow:visible}
+.z h3{font-size:2rem;margin-bottom:4px}
+.z p{max-width:30em}
+.z:hover svg,.z.in svg{animation:wig .7s}
+@keyframes wig{25%{transform:rotate(-6deg) scale(1.06)}60%{transform:rotate(5deg) scale(1.06)}}
+.allerg{margin-top:22px;font-size:.9rem;opacity:.8}
+
+/* Konfigurator */
+.bau{background:var(--rot);color:var(--papier);padding:80px 0}
+.bau h2{margin-bottom:24px}
+.bau-g{display:grid;gap:26px}
+.bau svg{width:min(100%,300px);margin:0 auto;display:block;overflow:visible}
+.opt{margin-bottom:18px}
+.opt>b{display:block;font:800 1.2rem var(--head);text-transform:uppercase;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:10px 16px;border:3px solid var(--papier);border-radius:999px;font-weight:800;transition:background .15s,color .15s,transform .15s}
+.chips input:checked+span{background:var(--papier);color:var(--rot);transform:rotate(-2deg)}
+.chips input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+.sum{font:800 1.5rem var(--head);text-transform:uppercase;margin:18px 0 12px;min-height:3.2em}
+.bau .btn{background:var(--papier);color:var(--rot);box-shadow:4px 4px 0 var(--kohle)}
+#bmsg{margin-top:12px;font-weight:700;min-height:1.4em}
+
+/* Karte */
+.karte{background:var(--papier);padding:80px 0}
+.karte h2{margin-bottom:20px}
+.menu{list-style:none;padding:0;max-width:560px}
+.menu li{display:flex;align-items:baseline;gap:10px;padding:12px 0}
+.menu li b{font:800 1.5rem var(--head);text-transform:uppercase}
+.menu li i{flex:1;border-bottom:3px dotted var(--kohle);transform:translateY(-4px)}
+.menu li span{font:800 1.4rem var(--head)}
+.menu small{display:block;font-weight:500;font-size:.9rem;opacity:.75;text-transform:none;font-family:var(--body)}
+.menu li div{max-width:20em}
+
+footer{background:var(--kohle);color:var(--papier);padding:44px 0 56px;font-size:.95rem}
+footer h2{color:var(--senf);font-size:2.4rem;margin-bottom:12px}
+footer .demo{background:#ffc93c22;border:2px solid var(--senf);padding:12px 14px;border-radius:12px;margin:22px 0}
+footer a{color:var(--senf)}
+
+.js .rv{opacity:0;transform:translateY(24px) rotate(-1deg);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+@media(min-width:820px){
+  .z{grid-template-columns:190px 1fr;gap:30px;padding:26px 0}
+  .z svg{width:190px;height:130px}
+  .z h3{font-size:2.6rem}
+  .bau-g{grid-template-columns:1fr 1fr;align-items:center;gap:60px}
+  .bau svg{width:360px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Drehwerk, nach oben">
+      <svg viewBox="0 0 24 28" aria-hidden="true"><rect x="10.5" y="0" width="3" height="28" rx="1.5" fill="#ffc93c"/><path d="M4 6h16l-2 18H6z" fill="#b5602d"/><path d="M5 11h14M5.8 16h12.4M6.5 21h11" stroke="#7a3e1e" stroke-width="1.6"/></svg>
+      Drehwerk
+    </a>
+    <div class="open" id="open"><i></i><span id="openT">…</span></div>
+  </div>
+</header>
+
+<main>
+<div class="stage-wrap" id="sw">
+  <div class="stage" id="stage">
+    <div class="rays" aria-hidden="true"></div>
+    <div class="intro" id="intro">
+      <h1>Drehwerk</h1>
+      <p>Döner frisch vom Spieß. Scroll, wir nehmen ihn auseinander.</p>
+    </div>
+
+    <svg class="fig" id="fig" viewBox="0 0 400 880" role="img" aria-label="Eine Dönertasche, die beim Scrollen in ihre Zutaten zerfällt">
+      <defs>
+        <g id="L-brotBack">
+          <path d="M104 372C96 480 138 640 160 706Q200 718 240 706C262 640 304 480 296 372Z" fill="#d9953f" stroke="#8c5116" stroke-width="3" stroke-linejoin="round"/>
+          <ellipse cx="200" cy="372" rx="96" ry="16" fill="#7b4313" stroke="#8c5116" stroke-width="3"/>
+          <ellipse cx="200" cy="376" rx="84" ry="9" fill="#3b1f09"/>
+        </g>
+        <g id="L-brotFront">
+          <path d="M100 430C100 520 138 650 158 710Q200 724 242 710C262 650 300 520 300 430C262 454 138 454 100 430Z" fill="#eab45e" stroke="#8c5116" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M120 470C128 540 150 620 168 680M280 470C272 540 250 620 232 680" fill="none" stroke="#fff3c4" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+          <g fill="#b9772a" opacity=".55"><ellipse cx="150" cy="520" rx="9" ry="5" transform="rotate(30 150 520)"/><ellipse cx="238" cy="560" rx="10" ry="5" transform="rotate(-25 238 560)"/><ellipse cx="190" cy="620" rx="9" ry="5"/><ellipse cx="205" cy="490" rx="8" ry="4"/></g>
+          <g fill="#fff3c4"><circle cx="170" cy="500" r="2.4"/><circle cx="222" cy="520" r="2.4"/><circle cx="196" cy="560" r="2.4"/><circle cx="160" cy="590" r="2.4"/><circle cx="240" cy="610" r="2.4"/><circle cx="205" cy="660" r="2.4"/></g>
+        </g>
+        <g id="L-fleisch">
+          <g style="--a:var(--f1,#7a3e1e);--b:var(--f2,#9a5530);--c:var(--f3,#b56e3c)">
+            <g transform="translate(140 382) rotate(-25)"><rect x="-32" y="-10" width="64" height="20" rx="10" fill="var(--b)" stroke="var(--a)" stroke-width="3"/><path d="M-20 -2h30" stroke="var(--c)" stroke-width="4" stroke-linecap="round"/></g>
+            <g transform="translate(252 384) rotate(28)"><rect x="-32" y="-10" width="64" height="20" rx="10" fill="var(--c)" stroke="var(--a)" stroke-width="3"/><path d="M-18 0h28" stroke="var(--b)" stroke-width="4" stroke-linecap="round"/></g>
+            <g transform="translate(168 350) rotate(12)"><rect x="-34" y="-10" width="68" height="20" rx="10" fill="var(--a)" stroke="#3b1f09" stroke-width="3"/><path d="M-20 -2h34" stroke="var(--b)" stroke-width="4" stroke-linecap="round"/></g>
+            <g transform="translate(232 346) rotate(-16)"><rect x="-34" y="-10" width="68" height="20" rx="10" fill="var(--b)" stroke="var(--a)" stroke-width="3"/><path d="M-22 0h36" stroke="var(--c)" stroke-width="4" stroke-linecap="round"/></g>
+            <g transform="translate(200 372) rotate(4)"><rect x="-38" y="-11" width="76" height="22" rx="11" fill="var(--c)" stroke="var(--a)" stroke-width="3"/><path d="M-24 -2h40" stroke="var(--b)" stroke-width="4" stroke-linecap="round"/></g>
+          </g>
+        </g>
+        <g id="L-kohl" fill="none" stroke="#a02a78" stroke-width="8" stroke-linecap="round">
+          <path d="M128 352q12-30 26-6t26-8t26 6"/><path d="M196 350q14-28 28-4t24-8t18 8"/>
+          <path d="M140 336q16-18 28-2" stroke="#c44a96"/><path d="M214 334q14-16 30 0" stroke="#c44a96"/>
+        </g>
+        <g id="L-zwiebel" fill="none" stroke-linecap="round">
+          <ellipse cx="152" cy="316" rx="24" ry="12" stroke="#b77fd0" stroke-width="8" transform="rotate(-8 152 316)"/>
+          <ellipse cx="152" cy="316" rx="14" ry="6" stroke="#f2e4fa" stroke-width="4" transform="rotate(-8 152 316)"/>
+          <ellipse cx="246" cy="318" rx="24" ry="12" stroke="#b77fd0" stroke-width="8" transform="rotate(10 246 318)"/>
+          <ellipse cx="246" cy="318" rx="14" ry="6" stroke="#f2e4fa" stroke-width="4" transform="rotate(10 246 318)"/>
+          <ellipse cx="200" cy="326" rx="22" ry="11" stroke="#b77fd0" stroke-width="8"/>
+          <ellipse cx="200" cy="326" rx="12" ry="5" stroke="#f2e4fa" stroke-width="4"/>
+        </g>
+        <g id="L-tomate">
+          <g transform="translate(160 304) rotate(-10)"><ellipse rx="26" ry="17" fill="#e5362b" stroke="#a91f17" stroke-width="3"/><ellipse rx="16" ry="9" fill="#f0695a"/><g fill="#ffd27a"><ellipse cx="-8" cy="-2" rx="3" ry="2"/><ellipse cx="6" cy="2" rx="3" ry="2"/><ellipse cx="0" cy="-5" rx="3" ry="2"/></g></g>
+          <g transform="translate(228 296) rotate(8)"><ellipse rx="26" ry="17" fill="#e5362b" stroke="#a91f17" stroke-width="3"/><ellipse rx="16" ry="9" fill="#f0695a"/><g fill="#ffd27a"><ellipse cx="-7" cy="1" rx="3" ry="2"/><ellipse cx="7" cy="-2" rx="3" ry="2"/><ellipse cx="0" cy="4" rx="3" ry="2"/></g></g>
+          <g transform="translate(268 330) rotate(18)"><ellipse rx="22" ry="14" fill="#e5362b" stroke="#a91f17" stroke-width="3"/><ellipse rx="13" ry="7" fill="#f0695a"/></g>
+        </g>
+        <g id="L-salat">
+          <path d="M112 346C100 304 120 270 144 282C148 252 182 240 198 266C216 238 252 246 256 280C282 272 304 304 290 346Z" fill="#62b347" stroke="#2f7a24" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M144 340C140 312 150 296 160 290M200 340C198 304 204 286 210 276M254 340C254 314 262 298 272 292" fill="none" stroke="#9ad77a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M130 300q10-12 20-2M214 272q12-10 22 0" fill="none" stroke="#2f7a24" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+        </g>
+        <g id="L-sauce">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M128 262q18-24 36 0t36 0t36 0t30-2M152 262v28M214 262v18M258 262v24" stroke="#b39a62" stroke-width="15"/>
+            <path d="M128 262q18-24 36 0t36 0t36 0t30-2M152 262v28M214 262v18M258 262v24" style="stroke:var(--sauce)" stroke-width="9"/>
+          </g>
+        </g>
+      </defs>
+
+      <g id="bobg">
+      <g class="steam" id="steam" aria-hidden="true">
+        <path d="M160 215q-14-22 0-40t0-36"/><path d="M200 205q-14-22 0-40t0-36"/><path d="M240 215q-14-22 0-40t0-36"/>
+      </g>
+      <g id="parts">
+        <g data-k="brotBack"><use href="#L-brotBack"/></g>
+        <g data-k="fleisch"><use href="#L-fleisch"/></g>
+        <g data-k="kohl"><use href="#L-kohl"/></g>
+        <g data-k="zwiebel"><use href="#L-zwiebel"/></g>
+        <g data-k="tomate"><use href="#L-tomate"/></g>
+        <g data-k="salat"><use href="#L-salat"/></g>
+        <g data-k="sauce"><use href="#L-sauce"/></g>
+        <g data-k="brotFront"><use href="#L-brotFront"/></g>
+      </g>
+      </g>
+      <g class="lab" id="labs"></g>
+    </svg>
+
+    <div class="hint" id="hint"><b>↓</b> Scrollen</div>
+    <div class="fin" id="fin"><p>Alles drin. Alles frisch.</p></div>
+  </div>
+</div>
+
+<section class="zut" id="zutaten">
+  <div class="wrap">
+    <h2 class="rv">Das steckt drin</h2>
+    <p class="lead rv">Jede Zutat einzeln, damit du weißt, was du isst. (Alle Angaben in dieser Demo sind Platzhalter.)</p>
+    <div class="zl" id="zl"></div>
+    <p class="allerg rv">Allergene und Zusatzstoffe: bitte im Laden erfragen. In dieser Demo sind sie nicht angegeben.</p>
+  </div>
+</section>
+
+<section class="bau" id="bauen">
+  <div class="wrap">
+    <h2 class="rv">Bau deinen Döner</h2>
+    <div class="bau-g">
+      <svg viewBox="140 200 280 540" role="img" aria-label="Dein Döner" id="bsvg">
+        <use href="#L-brotBack"/>
+        <g id="b-fleisch"><use href="#L-fleisch"/></g>
+        <g id="b-kohl"><use href="#L-kohl"/></g>
+        <g id="b-zwiebel"><use href="#L-zwiebel"/></g>
+        <g id="b-tomate"><use href="#L-tomate"/></g>
+        <g id="b-salat"><use href="#L-salat"/></g>
+        <g id="b-sauce"><use href="#L-sauce"/></g>
+        <use href="#L-brotFront"/>
+      </svg>
+      <div>
+        <div class="opt"><b>Fleisch</b>
+          <div class="chips" id="o-fleisch">
+            <label><input type="radio" name="f" value="kalb" checked><span>Kalb</span></label>
+            <label><input type="radio" name="f" value="haehnchen"><span>Hähnchen</span></label>
+            <label><input type="radio" name="f" value="mix"><span>Mix</span></label>
+          </div></div>
+        <div class="opt"><b>Dazu</b>
+          <div class="chips" id="o-zut">
+            <label><input type="checkbox" value="salat" checked><span>Salat</span></label>
+            <label><input type="checkbox" value="tomate" checked><span>Tomate</span></label>
+            <label><input type="checkbox" value="zwiebel" checked><span>Zwiebeln</span></label>
+            <label><input type="checkbox" value="kohl" checked><span>Rotkohl</span></label>
+          </div></div>
+        <div class="opt"><b>Soße</b>
+          <div class="chips" id="o-sauce">
+            <label><input type="radio" name="s" value="knoblauch" checked><span>Knoblauch</span></label>
+            <label><input type="radio" name="s" value="kraeuter"><span>Kräuter</span></label>
+            <label><input type="radio" name="s" value="scharf"><span>Scharf</span></label>
+            <label><input type="radio" name="s" value="keine"><span>Ohne</span></label>
+          </div></div>
+        <p class="sum" id="sum" aria-live="polite"></p>
+        <button class="btn" id="order" type="button">So bestellst du</button>
+        <p id="bmsg" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="karte" id="karte">
+  <div class="wrap">
+    <h2 class="rv">Die Karte</h2>
+    <ul class="menu rv">
+      <li><div><b>Döner Tasche</b><small>Fladenbrot, Fleisch, Salat, Soße</small></div><i></i><span>7,50 €</span></li>
+      <li><div><b>Dürüm</b><small>im dünnen Fladen gerollt</small></div><i></i><span>8,00 €</span></li>
+      <li><div><b>Döner Teller</b><small>mit Pommes und Salat</small></div><i></i><span>11,50 €</span></li>
+      <li><div><b>Falafel Tasche</b><small>vegetarisch</small></div><i></i><span>6,50 €</span></li>
+      <li><div><b>Pommes</b></div><i></i><span>3,50 €</span></li>
+      <li><div><b>Ayran</b></div><i></i><span>2,00 €</span></li>
+    </ul>
+    <p class="allerg rv" style="margin-top:14px">Beispielpreise für die Demo.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Komm vorbei</h2>
+    <p>Drehwerk, Beispielstraße 12, 30161 Hannover (erfunden)</p>
+    <p>Mo bis Do 11–23 Uhr, Fr und Sa 11–1 Uhr, So 12–23 Uhr (Beispielzeiten)</p>
+    <p class="demo"><strong>Demo-Entwurf.</strong> Laden, Adresse, Zeiten, Preise und Texte sind erfunden. „So bestellst du“ sendet nichts.</p>
+    <p>Impressum und Datenschutz folgen mit den echten Daten. Diese Seite lädt nichts von fremden Servern.</p>
+    <p style="margin-top:8px">Gebaut von Werbung ohne Blabla.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var d=document.documentElement; d.classList.add('js');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var clamp=function(x,a,b){return Math.max(a,Math.min(b,x))};
+  var ease=function(t){return 1-Math.pow(1-t,3)};
+
+  /* Offen-Anzeige (Beispielzeiten) */
+  (function(){
+    var n=new Date(),dow=n.getDay(),h=n.getHours()+n.getMinutes()/60,open=false,text;
+    var plan={0:[12,23],1:[11,23],2:[11,23],3:[11,23],4:[11,23],5:[11,25],6:[11,25]};
+    var p=plan[dow],prev=plan[(dow+6)%7];
+    if(h>=p[0]&&h<p[1]) open=true;
+    if(prev[1]>24&&h<prev[1]-24) open=true;
+    var el=document.getElementById('open');
+    document.getElementById('openT').textContent=open?'Jetzt geöffnet':'Gerade zu';
+    if(!open) el.classList.add('zu');
+  })();
+
+  /* Layer-Definition: Mitte zusammengebaut c, Ziel t, Drehung, Skalierung, Beschriftung */
+  var L=[
+    {k:'sauce',  c:[200,262],t:[285,60], r:10, s:1.05,n:'Soße',     sub:'Kräuter, Knoblauch, scharf',ly:56},
+    {k:'salat',  c:[200,300],t:[105,140],r:-12,s:1,   n:'Salat',    sub:'knackig und frisch',ly:72},
+    {k:'zwiebel',c:[200,320],t:[300,225],r:14, s:1.05,n:'Zwiebeln', sub:'in feinen Ringen',ly:44},
+    {k:'kohl',   c:[200,340],t:[100,290],r:-8, s:1,   n:'Rotkohl',  sub:'fein geschnitten',ly:50},
+    {k:'tomate', c:[215,310],t:[300,350],r:10, s:1.05,n:'Tomaten',  sub:'frisch aufgeschnitten',ly:64},
+    {k:'fleisch',c:[196,366],t:[105,430],r:-6, s:1,   n:'Fleisch',  sub:'vom Drehspieß',ly:64},
+    {k:'brotBack',c:[200,540],t:[115,650],r:-8, s:.62,n:'Fladenbrot',sub:'frisch gebacken',ly:0,lab:false},
+    {k:'brotFront',c:[200,570],t:[285,665],r:8, s:.62,n:'Fladenbrot',sub:'aufgeschnitten',ly:0,lab:false}
+  ];
+  var parts=document.getElementById('parts'),labs=document.getElementById('labs'),NS='http://www.w3.org/2000/svg';
+  var order=['sauce','salat','zwiebel','kohl','tomate','fleisch','brotFront','brotBack'];
+  L.forEach(function(o){
+    o.g=parts.querySelector('[data-k="'+o.k+'"]');
+    o.i=order.indexOf(o.k);
+    if(o.lab===false) return;
+    var g=document.createElementNS(NS,'g');g.setAttribute('opacity','0');
+    var t1=document.createElementNS(NS,'text');t1.setAttribute('x',o.t[0]);t1.setAttribute('y',o.t[1]+o.ly);t1.setAttribute('text-anchor','middle');t1.setAttribute('font-size','24');t1.setAttribute('fill','#1b1411');t1.setAttribute('stroke','#ffc93c');t1.setAttribute('stroke-width','5');t1.setAttribute('paint-order','stroke');t1.textContent=o.n;
+    g.appendChild(t1);labs.appendChild(g);o.lg=g;
+  });
+  /* gemeinsames Brot-Etikett */
+  var bg=document.createElementNS(NS,'g');bg.setAttribute('opacity','0');
+  var bt=document.createElementNS(NS,'text');bt.setAttribute('x',200);bt.setAttribute('y',795);bt.setAttribute('text-anchor','middle');bt.setAttribute('font-size','24');bt.setAttribute('fill','#1b1411');bt.setAttribute('stroke','#ffc93c');bt.setAttribute('stroke-width','5');bt.setAttribute('paint-order','stroke');bt.textContent='Fladenbrot';
+  bg.appendChild(bt);labs.appendChild(bg);
+
+  var K=1;
+  function setK(){K=innerWidth>=820?2:1}
+  setK();
+  var sw=document.getElementById('sw'),intro=document.getElementById('intro'),hint=document.getElementById('hint'),fin=document.getElementById('fin'),steam=document.getElementById('steam'),fig=document.getElementById('fig');
+  function render(p){
+    var first=0;
+    L.forEach(function(o){
+      var e=reduce?1:ease(clamp((p-.1-o.i*.045)/.3,0,1));
+      if(reduce&&false) e=1;
+      var tx=200+(o.t[0]-200)*K,x=o.c[0]+(tx-o.c[0])*e,y=o.c[1]+(o.t[1]-o.c[1])*e,sc=1+(o.s-1)*e;
+      o.g.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+(o.r*e).toFixed(1)+') scale('+sc.toFixed(3)+') translate('+(-o.c[0])+' '+(-o.c[1])+')');
+      if(o.lg){o.lg.setAttribute('opacity',clamp((e-.75)/.25,0,1).toFixed(2));o.lg.firstChild.setAttribute('x',tx)}
+      if(o.k==='sauce') first=e;
+    });
+    bt.setAttribute('x',200);bg.setAttribute('opacity',clamp((ease(clamp((p-.1-6*.045)/.3,0,1))-.75)/.25,0,1).toFixed(2));
+    steam.style.opacity=clamp(1-first*3,0,1);
+    intro.style.opacity=clamp(1-p/.09,0,1);
+    intro.style.transform='translateY('+(-clamp(p/.09,0,1)*30).toFixed(1)+'px)';
+    hint.style.opacity=p<.04?1:0;
+    fin.style.opacity=clamp((p-.9)/.07,0,1);
+    document.getElementById('bobg').classList.toggle('bob',p<.02&&!reduce);
+  }
+  var ticking=false;
+  function onScroll(){
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(function(){
+      ticking=false;
+      var r=sw.getBoundingClientRect(),total=sw.offsetHeight-document.getElementById('stage').offsetHeight;
+      render(clamp(-(r.top-56)/total,0,1));
+    });
+  }
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',function(){setK();onScroll()});render(0);onScroll();
+
+  /* Zutatenliste */
+  var Z=[
+    {k:'fleisch',n:'Fleisch',c:[196,366],t:'Dünn vom Drehspieß geschnitten, saftig und knusprig an den Kanten. Auf Wunsch Kalb, Hähnchen oder gemischt.'},
+    {k:'salat',n:'Salat',c:[200,300],t:'Knackig und frisch, jeden Morgen geschnitten.'},
+    {k:'tomate',n:'Tomaten',c:[215,310],t:'Reif und in dicken Scheiben, damit sie Biss haben.'},
+    {k:'zwiebel',n:'Zwiebeln',c:[200,320],t:'In feinen Ringen. Wer sie nicht mag, sagt es einfach.'},
+    {k:'kohl',n:'Rotkohl',c:[200,340],t:'Fein gehobelt, ein bisschen säuerlich und schön bunt.'},
+    {k:'sauce',n:'Soßen',c:[200,262],t:'Knoblauch, Kräuter oder scharf. Eine, zwei oder alle drei.'},
+    {k:'brotFront',n:'Fladenbrot',c:[200,570],w:230,h:330,t:'Ofenfrisch aufgeschnitten und leicht angeröstet.'}
+  ];
+  var zl=document.getElementById('zl');
+  Z.forEach(function(o){
+    var w=o.w||220,h=o.h||150,vb=[o.c[0]-w/2,o.c[1]-h/2,w,h].join(' ');
+    var row=document.createElement('div');row.className='z rv';
+    row.innerHTML='<svg viewBox="'+vb+'" aria-hidden="true"><use href="#L-'+(o.k==='brotFront'?'brotBack':o.k)+'"/>'+(o.k==='brotFront'?'<use href="#L-brotFront"/>':'')+'</svg><div><h3>'+o.n+'</h3><p>'+o.t+'</p></div>';
+    zl.appendChild(row);
+  });
+
+  /* Einblenden */
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+    rv.forEach(function(el){io.observe(el)});
+  } else rv.forEach(function(el){el.classList.add('in')});
+
+  /* Konfigurator */
+  var sauceCol={knoblauch:'#fff6df',kraeuter:'#bfe39a',scharf:'#e8522e'};
+  var meat={kalb:['#7a3e1e','#9a5530','#b56e3c'],haehnchen:['#b9803e','#d9a56a','#ecc590'],mix:['#7a3e1e','#d9a56a','#b56e3c']};
+  var names={kalb:'Kalb',haehnchen:'Hähnchen',mix:'Mix aus Kalb und Hähnchen'};
+  var sn={knoblauch:'Knoblauchsoße',kraeuter:'Kräutersoße',scharf:'scharfer Soße',keine:'ohne Soße'};
+  var zn={salat:'Salat',tomate:'Tomaten',zwiebel:'Zwiebeln',kohl:'Rotkohl'};
+  var bsvg=document.getElementById('bsvg');
+  function upd(){
+    var f=document.querySelector('input[name=f]:checked').value,s=document.querySelector('input[name=s]:checked').value,on=[];
+    var m=meat[f];bsvg.style.setProperty('--f1',m[0]);bsvg.style.setProperty('--f2',m[1]);bsvg.style.setProperty('--f3',m[2]);
+    document.querySelectorAll('#o-zut input').forEach(function(c){
+      document.getElementById('b-'+c.value).style.display=c.checked?'':'none';
+      if(c.checked) on.push(zn[c.value]);
+    });
+    document.getElementById('b-sauce').style.display=s==='keine'?'none':'';
+    if(s!=='keine') bsvg.style.setProperty('--sauce',sauceCol[s]);
+    document.getElementById('sum').textContent='Döner mit '+names[f]+(on.length?', '+on.join(', '):'')+' und '+sn[s];
+  }
+  document.querySelectorAll('.chips input').forEach(function(i){i.addEventListener('change',upd)});
+  upd();
+  document.getElementById('order').addEventListener('click',function(){
+    document.getElementById('bmsg').textContent='Vorschau: In der echten Seite ginge die Bestellung jetzt an den Laden. Hier wird nichts gesendet.';
+  });
+})();
+</script>
+</body>
+</html>
