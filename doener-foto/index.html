@@ -37,7 +37,7 @@ h2{font-size:clamp(2.4rem,9vw,4.6rem)}
 @keyframes ping{70%{box-shadow:0 0 0 9px #7dd35f00}100%{box-shadow:0 0 0 0 #7dd35f00}}
 
 /* Bühne mit Scroll-Explosion */
-.stage-wrap{height:200svh;position:relative}
+.stage-wrap{height:280svh;position:relative}
 .stage{position:sticky;top:56px;height:calc(100svh - 56px);overflow:hidden}
 .rays{position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;background:repeating-conic-gradient(#ffd25f 0 7.5deg,#ffc93c 7.5deg 15deg);will-change:transform}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -353,30 +353,31 @@ footer a{color:var(--senf)}
   function render(p){
     var e0=0;
     for(var i=0;i<4;i++){
-      var e=reduce?1:ease(clamp((p-.03-i*.05)/.27,0,1));if(i===0)e0=e;
+      var q=clamp((p-.04-i*.07)/.5,0,1),e=reduce?1:q*q*(3-2*q);if(i===0)e0=e;
       bands[i].style.transform='translate3d('+(dxs[i]*e).toFixed(1)+'px,'+((i-1.5)*GAP*e).toFixed(1)+'px,0) rotate('+(rot[i]*e).toFixed(2)+'deg)';
       lbs[i].style.opacity=clamp((e-.7)/.3,0,1).toFixed(2);
     }
     var a=reduce?0:(1-e0);
     photo.style.transform='translate(-50%,-46%) rotate('+(-3*a).toFixed(2)+'deg) scale('+(1+.04*a).toFixed(3)+')';
     steam.style.opacity=clamp(1-e0*3,0,1);
-    intro.style.opacity=clamp(1-p/.06,0,1);
-    intro.style.transform='translateY('+(-clamp(p/.06,0,1)*30).toFixed(1)+'px)';
-    hint.style.opacity=p<.03?1:0;
-    fin.style.opacity=clamp((p-.5)/.1,0,1);
+    intro.style.opacity=clamp(1-p/.1,0,1);
+    intro.style.transform='translateY('+(-clamp(p/.1,0,1)*30).toFixed(1)+'px)';
+    hint.style.opacity=p<.04?1:0;
+    fin.style.opacity=clamp((p-.8)/.1,0,1);
     if(!reduce) rays.style.transform='rotate('+(p*40).toFixed(1)+'deg)';
   }
-  var ticking=false;
+  var cur=0,tgt=0,raf=0;
+  function tick(){
+    raf=0;var d=tgt-cur;
+    if(reduce||Math.abs(d)<.0006){cur=tgt;render(cur);return}
+    cur+=d*.16;render(cur);raf=requestAnimationFrame(tick);
+  }
   function onScroll(){
-    if(ticking) return; ticking=true;
-    requestAnimationFrame(function(){
-      ticking=false;
-      var p=clamp(-(sw.getBoundingClientRect().top-56)/TOT,0,1);
-      if(Math.abs(p-last)>.0004){last=p;render(p)}
-    });
+    tgt=clamp(-(sw.getBoundingClientRect().top-56)/TOT,0,1);
+    if(!raf) raf=requestAnimationFrame(tick);
   }
   addEventListener('scroll',onScroll,{passive:true});
-  addEventListener('resize',function(){measure();last=-1;onScroll()});
+  addEventListener('resize',function(){measure();onScroll()});
   measure();render(0);onScroll();
 
   /* Zutatenliste */
