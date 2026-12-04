@@ -76,10 +76,48 @@ h2{font-size:clamp(2.4rem,9vw,4.6rem)}
 .fly.mul{mix-blend-mode:multiply}
 .fly.rd img{aspect-ratio:1;object-fit:cover;border-radius:50%;border:5px solid var(--kohle);box-shadow:0 8px 14px #5a2a0055}
 .fly.rd{--s:clamp(58px,15vw,170px)}
-.z img{width:130px;height:90px;object-fit:cover;border-radius:12px;background:#ffc93c55}
-.z img.mu{object-fit:contain;mix-blend-mode:multiply;padding:4px}
-.z:hover img,.z.in img{animation:wig .7s}
+.z .ph{width:130px;height:90px;border-radius:12px;background:#ffc93c;overflow:hidden}
+.z .ph img{display:block;width:100%;height:100%;object-fit:cover}
+.z .ph img.mu{object-fit:contain;mix-blend-mode:multiply;padding:4px}
+.z:hover .ph,.z.in .ph{animation:wig .7s}
 .cred{margin-top:10px;font-size:.8rem;opacity:.8}
+
+/* Spießkarte */
+.stamp{background:var(--kohle);color:var(--papier);padding:80px 0;border-top:8px solid var(--rot)}
+.stamp h2{color:var(--senf);margin-bottom:14px}
+.st-g{display:grid;gap:34px;align-items:center;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.st-g{grid-template-columns:minmax(0,1fr) 440px}}
+.stamp .lead{max-width:28em}
+.kact{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.kact .btn{box-shadow:4px 4px 0 var(--senf);background:var(--rot);color:var(--papier)}
+.kact .btn.leise{background:transparent;color:var(--papier);box-shadow:none;border:3px solid var(--papier)}
+.kmsg{margin-top:14px;font-weight:700;color:var(--senf);min-height:1.4em}
+.kv{margin-top:20px}
+.kv label{display:block;font-weight:700;margin-bottom:6px}
+.kv form{display:flex;gap:8px}
+.kv input{flex:1;min-width:0;min-height:48px;border:3px solid var(--papier);background:transparent;color:var(--papier);border-radius:10px;padding:0 14px;text-transform:uppercase;letter-spacing:.08em;font:700 1rem var(--body)}
+.kv input::placeholder{text-transform:none;letter-spacing:0;color:#fff4d6aa}
+.kv .btn{padding:0 18px;box-shadow:none;background:var(--senf);color:var(--kohle)}
+.ticket{position:relative;background:var(--senf);color:var(--kohle);border-radius:16px;padding:22px 20px 20px;transform:rotate(1.2deg);box-shadow:8px 8px 0 var(--rot)}
+.ticket:before,.ticket:after{content:"";position:absolute;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--kohle)}
+.ticket:before{left:-13px}.ticket:after{right:-13px}
+.tk-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:3px dashed var(--kohle);padding-bottom:12px;margin-bottom:16px}
+.tk-head b{font:800 1.6rem var(--head);text-transform:uppercase;letter-spacing:.02em}
+.chip2{font:800 .8rem var(--head);text-transform:uppercase;background:var(--kohle);color:var(--senf);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.slot{position:relative;aspect-ratio:1;border:3px dashed #1b141155;border-radius:50%;display:grid;place-items:center;font:800 1.1rem var(--head);color:#1b141199}
+.slot svg{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)}
+.slot.an{border:3px solid var(--kohle);background:var(--rot);color:var(--papier)}
+.slot.an span{opacity:0}
+.slot.neu svg{animation:stp .5s cubic-bezier(.2,1.6,.4,1) both}
+.slot.gift{border-style:solid;border-color:var(--kohle);color:var(--kohle);font-size:.9rem;letter-spacing:.03em}
+@keyframes stp{0%{transform:scale(2.2) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+.tk-stand{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin-top:16px;font-weight:700}
+.tk-stand .f{color:var(--rot);font-weight:800}
+.tk-qr{display:grid;justify-items:center;gap:8px;margin-top:18px;padding-top:16px;border-top:3px dashed var(--kohle);font-weight:700}
+.qrb{background:#fff;padding:10px;border-radius:12px;line-height:0}
+.qrb svg{width:150px;height:150px}
+.kcode{font:800 1.3rem var(--head);letter-spacing:.14em}
 /* Zutaten */
 .zut{background:var(--papier);padding:80px 0;border-top:8px solid var(--kohle)}
 .zut h2{margin-bottom:8px}
@@ -191,7 +229,6 @@ footer a{color:var(--senf)}
       <div class="band" data-i="3"><div class="sh"><img src="img/doener.webp" alt="" style="clip-path:polygon(0 84.30%,100% 73.97%,100% 100%,0 100%)" draggable="false"></div><div class="lb" style="top:100.00%"><b>Fleisch & Fladenbrot</b><span>saftig, knusprige Kanten</span></div></div>
       </div>
 
-    <div id="flies"><div class="fly mul" data-x="10" data-y="18" data-r="14"><img src="https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?ixlib=rb-4.1.0&fm=jpg&q=75&fit=max&w=700" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.parentNode.style.display='none'"></div><div class="fly rd" data-x="88" data-y="9" data-r="-18"><img src="https://images.unsplash.com/photo-1596995804697-27d11d43652e?ixlib=rb-4.1.0&fm=jpg&q=75&fit=max&w=700" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.parentNode.style.display='none'"></div><div class="fly mul" data-x="90" data-y="30" data-r="22"><img src="https://images.unsplash.com/photo-1582315742757-65a4e2055daf?ixlib=rb-4.1.0&fm=jpg&q=75&fit=max&w=700" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.parentNode.style.display='none'"></div><div class="fly mul" data-x="10" data-y="70" data-r="-26"><img src="https://images.unsplash.com/photo-1585849834908-3481231155e8?ixlib=rb-4.1.0&fm=jpg&q=75&fit=max&w=700" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.parentNode.style.display='none'"></div><div class="fly mul" data-x="90" data-y="76" data-r="30"><img src="https://images.unsplash.com/photo-1584701830110-c2ecf0a5f2a1?ixlib=rb-4.1.0&fm=jpg&q=75&fit=max&w=700" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.parentNode.style.display='none'"></div><div class="fly rd" data-x="10" data-y="45" data-r="-34"><img src="https://images.unsplash.com/photo-1678651535326-0aa4d7e4c0d4?ixlib=rb-4.1.0&fm=jpg&q=75&fit=max&w=700" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.parentNode.style.display='none'"></div></div>
     <div class="hint" id="hint"><b>↓</b> Scrollen</div>
     <div class="fin" id="fin"><p>Alles drin. Alles frisch.</p></div>
   </div>
@@ -203,6 +240,27 @@ footer a{color:var(--senf)}
     <p class="lead rv">Jede Zutat einzeln, damit du weißt, was du isst. (Alle Angaben in dieser Demo sind Platzhalter.)</p>
     <div class="zl" id="zl"></div>
     <p class="allerg rv">Allergene und Zusatzstoffe: bitte im Laden erfragen. In dieser Demo sind sie nicht angegeben.</p>
+  </div>
+</section>
+
+<section class="stamp" id="stempelkarte" aria-labelledby="stTitel">
+  <div class="wrap st-g">
+    <div>
+      <h2 id="stTitel">Zehn Stempel, ein Döner gratis</h2>
+      <p class="lead" id="kLead"></p>
+      <div class="kv" id="kVerb" hidden>
+        <label for="kCodeIn">Karten-Code eingeben</label>
+        <form id="kForm" novalidate><input id="kCodeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="z. B. 7F3K9Q2M" maxlength="12"><button class="btn" type="submit">Verbinden</button></form>
+      </div>
+      <div class="kact" id="kTun"></div>
+      <p class="kmsg" id="kMsg" role="status"></p>
+    </div>
+    <div class="ticket" id="kUi">
+      <div class="tk-head"><b>Spießkarte</b><span class="chip2" id="kChip">Beispiel</span></div>
+      <div class="slots" id="kSlots"></div>
+      <div class="tk-stand"><span id="kStand"></span><span id="kPraemie"></span></div>
+      <div class="tk-qr" id="kQrW" hidden><span>Beim Bezahlen zeigen</span><div class="qrb" id="kQr"></div><span class="kcode" id="kCode"></span></div>
+    </div>
   </div>
 </section>
 
@@ -353,7 +411,7 @@ footer a{color:var(--senf)}
   var zl=document.getElementById('zl');
   Z.forEach(function(o){
     var row=document.createElement('div');row.className='z rv';
-    row.innerHTML='<img class="'+(o.mu?'mu':'')+'" src="'+o.img+'" alt="" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'"><div><h3>'+o.n+'</h3><p>'+o.t+'</p></div>';
+    row.innerHTML='<div class="ph"><img class="'+(o.mu?'mu':'')+'" src="'+o.img+'" alt="" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'"></div><div><h3>'+o.n+'</h3><p>'+o.t+'</p></div>';
     zl.appendChild(row);
   });
 
@@ -388,6 +446,71 @@ footer a{color:var(--senf)}
     document.getElementById('bmsg').textContent='Vorschau: In der echten Seite ginge die Bestellung jetzt an den Laden. Hier wird nichts gesendet.';
   });
 })();
+
+  /* Spießkarte (gleiches Backend wie die anderen Betriebe; ohne Script-URL läuft sie im Demo-Modus) */
+  (function(){
+    var C={name:'Drehwerk',total:10,reward:'1 Döner gratis',apiUrl:'https://script.google.com/macros/s/DEINE_SCRIPT_ID/exec'};
+    var DEMO=!C.apiUrl||C.apiUrl.indexOf('DEINE_SCRIPT_ID')>-1,T=C.total;
+    function $(i){return document.getElementById(i)}
+    var st={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
+    var id=new URLSearchParams(location.search).get('id');
+    if(id) st.set('drehwerk-id',id); else id=st.get('drehwerk-id');
+    var qrFor=null,last=null;
+    var icon='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3v5" stroke="#1b1411" stroke-width="3" stroke-linecap="round"/><path d="M11 9h18l5 24H6z" fill="#8a4b25" stroke="#1b1411" stroke-width="2.4" stroke-linejoin="round"/><path d="M9 16h22M8 22h24M7 28h26" stroke="#5e3118" stroke-width="2.4"/><path d="M14 11l-2 20" stroke="#d99a55" stroke-width="2" stroke-linecap="round"/><path d="M20 33v5" stroke="#1b1411" stroke-width="3" stroke-linecap="round"/></svg>';
+    function slots(n,from){
+      $('kSlots').innerHTML=Array.from({length:T},function(_,i){
+        var gift=i===T-1,on=i<n;
+        return '<div class="slot'+(on?' an':'')+(gift&&!on?' gift':'')+(from!==undefined&&i>=from&&i<n?' neu':'')+'">'+(on?icon:'')+'<span>'+(i+1)+'</span></div>';
+      }).join('');
+      $('kStand').textContent=n+' von '+T+' Dönern';
+      var p=$('kPraemie');p.className=n>=T?'f':'';
+      p.textContent=n>=T?'Geschenkt: '+C.reward:'noch '+(T-n)+' bis gratis';
+    }
+    function qr(){
+      if(qrFor===id) return;
+      $('kQrW').hidden=false;$('kCode').textContent=id;
+      if(typeof qrcode!=='undefined'){var q=qrcode(0,'M');q.addData(location.origin+location.pathname+'?id='+id);q.make();$('kQr').innerHTML=q.createSvgTag({cellSize:4,margin:0})}
+      qrFor=id;
+    }
+    function btn(t,c,f){var b=document.createElement('button');b.type='button';b.className='btn '+c;b.textContent=t;b.onclick=f;return b}
+    function addr(){if(!id||new URLSearchParams(location.search).get('id')===id) return;try{history.replaceState(null,'',location.pathname+'?id='+encodeURIComponent(id)+location.hash)}catch(e){}}
+    function example(){
+      $('kChip').textContent='Beispiel';$('kLead').textContent='Bei jedem Döner einen Stempel. Ist die Karte voll, schenken wir dir einen Döner.';
+      $('kVerb').hidden=false;$('kQrW').hidden=true;qrFor=null;slots(6);
+      var t=$('kTun');t.innerHTML='';
+      if(DEMO) t.appendChild(btn('Demo-Karte anlegen','',function(){id='DEMO'+Math.random().toString(36).slice(2,6).toUpperCase();st.set('drehwerk-id',id);st.set('drehwerk-demo','0');addr();load()}));
+    }
+    function show(n){
+      var prev=last;last=n;
+      $('kChip').textContent=DEMO?'Demo':'Deine Karte';
+      $('kLead').textContent=n>=T?'Deine Karte ist voll. Zeig den Code an der Kasse, dann bekommst du '+C.reward+'.':'Zeig den Code bei jedem Döner an der Kasse.';
+      $('kVerb').hidden=true;slots(n,prev!==null&&n>prev?prev:undefined);qr();
+      var t=$('kTun');t.innerHTML='';
+      if(DEMO){
+        t.appendChild(n<T?btn('Döner stempeln (Demo)','',function(){setDemo(n+1)}):btn('Gratis-Döner einlösen (Demo)','',function(){setDemo(0)}));
+        t.appendChild(btn('Demo beenden','leise',function(){st.del('drehwerk-id');st.del('drehwerk-demo');id=null;last=null;try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}example()}));
+      }
+    }
+    function setDemo(n){st.set('drehwerk-demo',String(n));show(n)}
+    function load(){
+      $('kMsg').textContent='';
+      if(!id) return example();
+      addr();
+      if(DEMO) return show(Number(st.get('drehwerk-demo')||0));
+      fetch(C.apiUrl+'?action=card&id='+encodeURIComponent(id)).then(function(r){return r.json()}).then(function(d){
+        if(!d.ok){$('kMsg').textContent=d.error==='Karte nicht gefunden'?'Diese Karte kennen wir nicht. Prüf den Code oder frag an der Kasse.':d.error;return}
+        st.set('drehwerk-last',String(d.stamps));show(d.stamps);
+      }).catch(function(){var l=st.get('drehwerk-last');if(l!==null) show(Number(l));$('kMsg').textContent='Keine Verbindung. Angezeigt wird der zuletzt bekannte Stand.'});
+    }
+    $('kForm').addEventListener('submit',function(e){
+      e.preventDefault();var c=$('kCodeIn').value.trim().toUpperCase();
+      if(!/^[A-Z0-9]{6,12}$/.test(c)){$('kMsg').textContent='Der Code hat 6 bis 12 Zeichen, nur Buchstaben und Ziffern.';return}
+      id=c;st.set('drehwerk-id',c);load();
+    });
+    load();
+    if(!DEMO) setInterval(function(){if(id&&!document.hidden) load()},60000);
+  })();
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 </body>
 </html>

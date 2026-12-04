@@ -18,5 +18,11 @@ window.BETRIEBE = [
     name: 'Fußpflege Musterschritt',
     apiUrl: 'https://script.google.com/macros/s/DEINE_SCRIPT_ID/exec', // nach dem Einrichten des Backends hier die echte URL eintragen
     siteUrl: 'https://buyakasa.github.io/Stempelkarten_Demo/fusspflege/index.html'
+  },
+  {
+    id: 'drehwerk',
+    name: 'Drehwerk Döner',
+    apiUrl: 'https://script.google.com/macros/s/DEINE_SCRIPT_ID/exec', // nach dem Einrichten des Backends hier die echte URL eintragen
+    siteUrl: 'https://buyakasa.github.io/Stempelkarten_Demo/doener-foto/index.html'
   }
 ];
