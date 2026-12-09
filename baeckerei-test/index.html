@@ -105,6 +105,7 @@ a{color:inherit}
 /* Ausgang: das Brot kommt gebacken heraus */
 .out{position:absolute;inset:0;pointer-events:none}
 .outglow{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at 50% 52%,rgba(255,138,42,.5),rgba(255,138,42,.12) 46%,transparent 72%)}
+.carry2 .loaf{width:.95em;left:-.475em;top:-.41em}
 .carry2{position:absolute;left:0;top:0;width:0;height:0;font-size:min(55vw,380px);will-change:transform,opacity;opacity:0}
 .steam{position:absolute;inset:0;overflow:hidden}
 .steam i{position:absolute;left:50%;top:34%;width:90px;height:90px;margin:-45px;border-radius:50%;background:radial-gradient(rgba(255,246,228,.5),transparent 65%);filter:blur(10px);opacity:0}
@@ -211,8 +212,8 @@ footer a{color:var(--ink)}
     <div class="out" id="out" aria-hidden="false">
       <div class="outglow" id="outglow"></div>
       <div class="steam" id="steam"></div>
-      <div class="carry2" id="carry2"><svg class="peel" id="cp2" viewBox="0 0 8400 300" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><defs><linearGradient id="pw2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2b97c"/><stop offset="1" stop-color="#b98a4e"/></linearGradient></defs><rect x="760" y="126" width="7640" height="48" rx="24" fill="#9b6e3a"/><rect x="760" y="126" width="7640" height="16" rx="8" fill="#c89b5e"/><ellipse cx="470" cy="172" rx="450" ry="112" fill="#7d5528"/><ellipse cx="470" cy="150" rx="450" ry="110" fill="url(#pw2)"/><g fill="none" stroke="#a97c42" stroke-width="5" opacity=".55"><path d="M90 130c120-30 300-40 560-30"/><path d="M60 160c200 20 520 24 800 0"/><path d="M150 195c200 14 400 12 640-10"/></g></svg><img class="loaf" id="cl2" src="img/landbrot-cut.webp" alt="Frisch gebackenes Landbrot auf dem Brotschieber"></div>
-      <div class="t5" id="t5"><div class="clk">06:00</div><h2>Noch warm aus dem Ofen.</h2><p>Das Landbrot liegt um sechs in der Theke.</p><div class="bt"><a class="b1" href="../musterkorn/">Zur Bäckerei</a><a class="b2" href="../musterkorn/#stempelkarte">Stempelkarte holen</a></div></div>
+      <div class="carry2" id="carry2"><svg class="peel" id="cp2" viewBox="0 0 8400 300" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><defs><linearGradient id="pw2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2b97c"/><stop offset="1" stop-color="#b98a4e"/></linearGradient></defs><rect x="760" y="126" width="7640" height="48" rx="24" fill="#9b6e3a"/><rect x="760" y="126" width="7640" height="16" rx="8" fill="#c89b5e"/><ellipse cx="470" cy="172" rx="450" ry="112" fill="#7d5528"/><ellipse cx="470" cy="150" rx="450" ry="110" fill="url(#pw2)"/><g fill="none" stroke="#a97c42" stroke-width="5" opacity=".55"><path d="M90 130c120-30 300-40 560-30"/><path d="M60 160c200 20 520 24 800 0"/><path d="M150 195c200 14 400 12 640-10"/></g></svg><img class="loaf" id="cl2" src="img/sonnenblumenbrot-cut.webp" alt="Frisch gebackenes Sonnenblumenbrot auf dem Brotschieber"></div>
+      <div class="t5" id="t5"><div class="clk">06:00</div><h2>Noch warm aus dem Ofen.</h2><p>Das Sonnenblumenbrot liegt um sechs in der Theke.</p><div class="bt"><a class="b1" href="../musterkorn/">Zur Bäckerei</a><a class="b2" href="../musterkorn/#stempelkarte">Stempelkarte holen</a></div></div>
     </div>
   </div>
 </section>
@@ -293,7 +294,7 @@ footer a{color:var(--ink)}
     var m=oven.querySelector('.mouth');mw=m.offsetWidth;mh=m.offsetHeight;
     var sw=innerWidth,sh=innerHeight,ow=Math.min(.88*sw,560),oh=ow*1.05,top=sh/2-oh/2;
     var fs=Math.min(.55*sw,380);carry2.style.fontSize=fs+'px';
-    X0=sw/2;Y0=top+oh*.86-mh*.2;S0=(mw*.46)/(1.12*fs);
+    X0=sw/2;Y0=top+oh*.86-mh*.2;S0=(mw*.46)/(.95*fs);
     X1=sw/2;Y1=sh*.42;
   }
   var RAW='brightness(1.22) saturate(.3) sepia(.25) contrast(.9) drop-shadow(0 .05em .06em rgba(0,0,0,.55))';
@@ -305,29 +306,16 @@ footer a{color:var(--ink)}
     fire.style.opacity=.45+.55*d;
     wall.style.setProperty('--sp',d);
     temp.textContent=Math.round(lerp(20,250,sm(clamp((c-.02)/.2))));
-    /* 1) Schieben: Rohling auf dem Schieber in den Ofen */
-    var p1=sm(clamp((c-.14)/.22)),wd=sm(clamp((c-.36)/.1)),b=clamp((c-.4)/.22);
-    var o=clamp((c-.64)/.24),eo=1-Math.pow(1-o,3),pull=o>0;
-    var inOv=c>=.36&&!pull;
-    var x2,y2,sc,op;
-    if(!pull){
-      x2=lerp(X1,X0,p1);y2=lerp(sh*.8,Y0,p1);sc=lerp(1,S0,p1);
-      op=sm(clamp((c-.12)/.04))*(c<.5?1:0);
-      cl2.style.opacity=c<.36?1:0;cl2.style.filter=RAW;
-      cp2.style.transform='translate3d('+(wd*sw*1.6/(sc*Math.min(.55*sw,380)))+'px,'+(wd*sh*.2/(sc*Math.min(.55*sw,380)))+'px,0)';
-      cp2.style.opacity=1-wd;
-    }else{
-      x2=lerp(X0,X1,eo);y2=lerp(Y0,Y1,eo)+Math.sin(eo*PI)*14;sc=lerp(S0,1,eo);op=1;
-      cl2.style.opacity=1;cl2.style.filter='';cp2.style.transform='none';cp2.style.opacity=1;
-    }
-    carry2.style.opacity=op;
+    var b=clamp((c-.08)/.34);
+    var o=clamp((c-.44)/.44),eo=1-Math.pow(1-o,3),pull=o>0;
+    var x2=lerp(X0,X1,eo),y2=lerp(Y0,Y1,eo)+Math.sin(eo*PI)*14,sc=lerp(S0,1,eo);
+    carry2.style.opacity=sm(clamp((c-.42)/.04));
+    cl2.style.opacity=1;cl2.style.filter='';cp2.style.transform='none';cp2.style.opacity=1;
     carry2.style.transform='translate3d('+x2+'px,'+y2+'px,0) rotate('+(reduce?0:Math.sin(t*2)*.012*eo)+'rad) scale('+sc+')';
-    /* 2) Backen */
-    inside.style.opacity=inOv?clamp((c-.36)/.03):0;
-    insImg.style.filter='brightness('+lerp(1.22,.95,b)+') saturate('+lerp(.3,1.4,b)+') sepia('+lerp(.25,.55,b)+') contrast('+lerp(.9,1.08,b)+') drop-shadow(0 4px 6px rgba(0,0,0,.6))';
+    inside.style.opacity=0;
     var tt=210+Math.round(lerp(0,150,b));
     t3b.textContent=('0'+Math.floor(tt/60)).slice(-2)+':'+('0'+tt%60).slice(-2);
-    t3b.style.opacity=Math.min(clamp((c-.38)/.04),1-clamp((c-.6)/.04));
+    t3b.style.opacity=Math.min(clamp((c-.06)/.04),1-clamp((c-.4)/.04));
     t3.style.opacity=1-clamp((c-.06)/.12);
     for(var i=0;i<EN;i++){
       var ph=reduce?.5:((t*.1+i*.173)%1);
