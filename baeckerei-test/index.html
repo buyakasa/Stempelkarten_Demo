@@ -370,5 +370,25 @@ footer a{color:var(--ink)}
   measure();requestAnimationFrame(tick);
 })();
 </script>
+<script data-aktuell>
+/* Holt neue Versionen automatisch, auch wenn die Seite auf dem Home-Bildschirm liegt */
+(function(){
+  if(!/^https?:/.test(location.protocol))return;
+  var url=location.href.split('#')[0],base=null,last=0;
+  function hash(t){var h=5381,i=t.length;while(i)h=(h*33)^t.charCodeAt(--i);return h>>>0}
+  function check(){
+    if(Date.now()-last<20000)return;last=Date.now();
+    fetch(url,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+      var h=hash(t);if(base===null){base=h;return}
+      if(h!==base){location.reload()}
+    }).catch(function(){});
+    if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()}).catch(function(){});
+  }
+  check();
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check()});
+  window.addEventListener('pageshow',function(e){if(e.persisted)check()});
+  window.addEventListener('focus',check);
+})();
+</script>
 </body>
 </html>

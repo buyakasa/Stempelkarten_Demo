@@ -1,4 +1,4 @@
-const CACHE = 'musterkorn-v7';
+const CACHE = 'musterkorn-v8';
 const SHELL = [
   'index.html',
   'mitarbeiter.html',
@@ -43,7 +43,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: 'no-cache' })
       .then((res) => {
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put(url.pathname, copy));
