@@ -183,7 +183,8 @@ footer a{color:var(--ink)}
       <div class="clock" id="clock" aria-live="off">22:00<small>Während Sie schlafen</small></div>
       <div class="frame" aria-hidden="true">
         <img id="l0" src="https://images.unsplash.com/photo-1760445528098-92db82cb5959?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=75&w=900&h=600" alt="" referrerpolicy="no-referrer">
-        <img id="l1" src="https://images.unsplash.com/photo-1595801105145-795f1927c0fc?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=75&w=900&h=600" alt="" referrerpolicy="no-referrer">
+        <img id="l1" src="https://images.unsplash.com/photo-1666356011542-0acf82fb16a1?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=75&w=900&h=600" alt="" referrerpolicy="no-referrer">
+        <img id="l2" src="https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=75&w=900&h=600" alt="" referrerpolicy="no-referrer">
         <div class="glowl" id="gl"></div>
       </div>
       <ul class="ph" id="ph">
@@ -216,7 +217,7 @@ footer a{color:var(--ink)}
   </div>
 </section>
 
-<footer>Testseite für die Bäckerei Musterkorn, fiktiver Betrieb, Fotos: Musterkorn-Entwurf, Unsplash (Zutaten: Ahmet Koç, Teig: Duncan Kidd).<br><a href="../musterkorn/">Zur Original-Seite mit Stempelkarte</a></footer>
+<footer>Testseite für die Bäckerei Musterkorn, fiktiver Betrieb, Fotos: Musterkorn-Entwurf, Unsplash (Mehl: Ahmet Koç, Kneten: Ian Talmacs, Formen: Nadya Spetnitskaya).<br><a href="../musterkorn/">Zur Original-Seite mit Stempelkarte</a></footer>
 
 <script>
 (function(){
@@ -268,14 +269,14 @@ footer a{color:var(--ink)}
   }
 
   /* ---- Zeitraffer (vor dem Ofen) ---- */
-  var clock=$('clock'),lay=[$('l0'),$('l1')],gl=$('gl'),phs=$('ph').children;
+  var clock=$('clock'),lay=[$('l0'),$('l1'),$('l2')],gl=$('gl'),phs=$('ph').children;
   var pm=[0,30,270,330];
   function r4(c){
     var m=Math.round(c*330),tt=(22*60+m)%1440,h=Math.floor(tt/60),mi=tt%60;
     clock.firstChild.nodeValue=(h<10?'0':'')+h+':'+(mi<10?'0':'')+mi;
-    var u=sm(clamp((c-.06)/.16));
-    lay[0].style.opacity=1-u;lay[1].style.opacity=u;
-    lay[0].style.transform='scale('+(1+.12*c)+')';lay[1].style.transform='scale('+(1+.14*c)+')';
+    var u=sm(clamp((c-.07)/.1)),u2=sm(clamp((c-.76)/.1));
+    lay[0].style.opacity=1-u;lay[1].style.opacity=u*(1-u2);lay[2].style.opacity=u2;
+    for(var q=0;q<3;q++)lay[q].style.transform='scale('+(1+(.1+.03*q)*c)+')';
     gl.style.opacity=0;
     for(var j=0;j<4;j++)phs[j].classList.toggle('on',m>=pm[j]);
   }
