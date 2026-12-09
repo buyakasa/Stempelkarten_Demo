@@ -60,7 +60,7 @@ a{color:inherit}
 .card.t a{display:inline-block;margin-top:14px;padding:12px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
 
 /* 3 Ofen-Portal */
-#s3{height:300vh;height:300svh;background:var(--bg)}
+#s3{height:340vh;height:340svh;background:var(--bg)}
 .ovenw{position:absolute;left:50%;top:50%;width:min(88vw,560px);aspect-ratio:1/1.05;margin:calc(min(88vw,560px)*-.525) 0 0 calc(min(88vw,560px)*-.5);transform-origin:50% 59%;will-change:transform}
 .wall{position:absolute;inset:0;border-radius:26px 26px 6px 6px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='40'><rect width='60' height='40' fill='%23281b13'/><g stroke='%2313100c' stroke-width='3' fill='none'><path d='M0 1.5H60M0 21.5H60M30 1.5V21.5M0 21.5V41.5M60 21.5V41.5'/></g></svg>") 0 0/54px 36px;box-shadow:inset 0 0 0 3px #3a2a1f,0 30px 80px rgba(0,0,0,.6)}
 .plate{position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%);padding:5px 14px;border-radius:6px;background:#1c1713;font:700 12px var(--mono);letter-spacing:.08em;white-space:nowrap;color:var(--mute);box-shadow:inset 0 0 0 1px #3a2a1f}
@@ -84,10 +84,10 @@ a{color:inherit}
 .t3{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 64px);text-align:center;padding:0 22px}
 .t3 h2{margin:0;font:800 clamp(1.9rem,6vw,3.2rem)/1.05 var(--serif);letter-spacing:-.02em}
 .t3 p{margin:8px 0 0;color:var(--mute)}
-.t3b{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;opacity:0;font:700 clamp(1.4rem,5vw,2.2rem) var(--serif);color:var(--glow)}
+.t3b{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;opacity:0;font:700 clamp(1.4rem,5vw,2.2rem) var(--serif);color:#fff6e4;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 
 /* 4 Zeitraffer + Backuhr */
-#s4{height:240vh;height:240svh}
+#s4{height:200vh;height:200svh}
 .s4in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4vh,22px);padding:64px 18px 18px}
 .clock{font:700 clamp(3.6rem,17vw,7.5rem)/1 var(--mono);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .clock small{display:block;text-align:center;font:600 13px var(--sans);letter-spacing:0;color:var(--mute);margin-top:6px}
@@ -102,33 +102,25 @@ a{color:inherit}
 .ph li.on i{background:var(--glow);border-color:var(--glow)}
 .ph li.on i::after{content:"";position:absolute;left:4px;top:0;width:5px;height:10px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:rotate(40deg)}
 
-/* 5 Theke */
-#s5{padding:14vh 18px 80px}
-#s5 h2{margin:0 auto 10px;max-width:16ch;text-align:center;font:800 clamp(2.1rem,8vw,3.6rem)/1.05 var(--serif);letter-spacing:-.02em}
-#s5 .sub{margin:0 auto 26px;max-width:34ch;text-align:center;color:var(--mute)}
-.acc{width:min(100%,560px);margin:0 auto;display:grid;gap:10px}
-.acc details{background:#15110e;border-radius:18px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;transition:box-shadow .2s}
-.acc details[open]{box-shadow:inset 0 0 0 1px var(--glow)}
-.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:0 20px;min-height:76px;font:800 1.7rem var(--serif);-webkit-tap-highlight-color:transparent}
-.acc summary::-webkit-details-marker{display:none}
-.acc summary small{margin-left:auto;font:600 .85rem var(--sans);color:var(--mute)}
-.acc summary::after{content:"+";font:300 2rem var(--sans);color:var(--glow);transition:transform .25s;line-height:1}
-.acc details[open] summary::after{transform:rotate(45deg)}
-.acc .body{display:grid;grid-template-columns:40% 1fr;gap:14px;padding:0 14px 16px;align-items:center}
-.acc .body img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
-.acc details[open] .body img{animation:rv .5s ease both}
-@keyframes rv{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-.acc h3{margin:0 0 4px;font:700 1.2rem var(--serif)}
-.acc p{margin:0 0 8px;color:var(--mute);font-size:.95rem;line-height:1.4}
-.acc .pr{display:block;margin-bottom:10px;font:700 1rem var(--mono);color:var(--glow)}
-.acc a.go{display:inline-block;padding:9px 14px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:.9rem;text-decoration:none}
-.cta{display:block;width:min(100%,560px);margin:26px auto 0;padding:16px 20px;border-radius:999px;background:var(--glow);color:#1a0c02;text-align:center;font-weight:800;text-decoration:none}
+/* Ausgang: das Brot kommt gebacken heraus */
+.out{position:absolute;inset:0;pointer-events:none}
+.outglow{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at 50% 52%,rgba(255,138,42,.5),rgba(255,138,42,.12) 46%,transparent 72%)}
+.carry2{position:absolute;left:50%;top:40%;width:0;height:0;font-size:min(55vw,380px);will-change:transform,opacity;opacity:0}
+.steam{position:absolute;inset:0;overflow:hidden}
+.steam i{position:absolute;left:50%;top:40%;width:90px;height:90px;margin:-45px;border-radius:50%;background:radial-gradient(rgba(255,246,228,.5),transparent 65%);filter:blur(10px);opacity:0}
+.t5{position:absolute;left:0;right:0;bottom:calc(5vh + env(safe-area-inset-bottom));text-align:center;padding:0 22px;opacity:0}
+.t5 .clk{font:700 2.4rem var(--mono);letter-spacing:-.03em;color:var(--glow)}
+.t5 h2{margin:2px 0 4px;font:800 clamp(1.8rem,6vw,2.8rem)/1.05 var(--serif);letter-spacing:-.02em}
+.t5 p{margin:0 0 14px;color:var(--mute)}
+.t5 .bt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;pointer-events:auto}
+.t5 a{padding:13px 20px;border-radius:999px;font-weight:800;text-decoration:none}
+.t5 .b1{background:var(--ink);color:var(--bg)}.t5 .b2{background:var(--glow);color:#1a0c02}
 footer{padding:40px 20px 60px;text-align:center;color:var(--mute);font-size:14px}
 footer a{color:var(--ink)}
 
 /* Reduzierte Bewegung: alles statisch sichtbar */
 .rm .pin{height:auto!important}
-.rm .stick,.rm .s4in{position:relative;height:auto;min-height:100svh}
+.rm .out{position:relative;min-height:80svh}.rm .carry2{position:relative;top:auto;margin:20vh auto 0}.rm .stick,.rm .s4in{position:relative;height:auto;min-height:100svh}
 .rm .track{overflow-x:auto;padding-bottom:12px}
 .rm .belt{position:relative;height:auto;padding:24px 0}
 .rm #s2 .stick{display:flex;flex-direction:column}
@@ -184,55 +176,47 @@ footer a{color:var(--ink)}
   </div>
 </section>
 
-<!-- 3 -->
-<section id="s3" class="pin" aria-label="Ofen">
-  <div class="stick">
-    <div class="t3" id="t3"><h2>Der Ofen heizt vor.</h2><p>Scrollen, die Türen gehen auf.</p></div>
-    <div class="ovenw" id="oven" aria-hidden="true">
-      <div class="wall"></div>
-      <div class="mouth"><div class="fire" id="fire"></div><div class="embers" id="embers"></div><div class="inside" id="inside"><img src="img/landbrot-cut.webp" alt=""><img src="img/landbrot-cut.webp" alt=""><img src="img/landbrot-cut.webp" alt=""></div><div class="door l" id="dl"></div><div class="door r" id="dr"></div></div>
-      <div class="plate">STEINOFEN · <span id="temp">20</span> °C</div>
-    </div>
-    <div class="dark" id="dark"></div>
-    <div class="t3b" id="t3b">Es ist 22:00.</div>
-  </div>
-</section>
-
 <!-- 4 -->
 <section id="s4" class="pin" aria-label="Während Sie schlafen">
   <div class="stick">
     <div class="s4in">
       <div class="clock" id="clock" aria-live="off">22:00<small>Während Sie schlafen</small></div>
       <div class="frame" aria-hidden="true">
-        <img id="l0" src="https://images.unsplash.com/photo-1595801105145-795f1927c0fc?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=75&w=900&h=600" alt="" referrerpolicy="no-referrer">
-        <img id="l1" src="https://images.unsplash.com/photo-1591724508612-e9538fed160c?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=75&w=900&h=600" alt="" referrerpolicy="no-referrer">
-        <img id="l2" src="https://images.unsplash.com/photo-1772758632439-bf8e77124b6f?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=75&w=900&h=600" alt="" referrerpolicy="no-referrer">
-        <img id="l3" src="../musterkorn/img/landbrot.jpg" alt="">
+        <img id="l0" src="https://images.unsplash.com/photo-1760445528098-92db82cb5959?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=75&w=900&h=600" alt="" referrerpolicy="no-referrer">
+        <img id="l1" src="https://images.unsplash.com/photo-1595801105145-795f1927c0fc?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=75&w=900&h=600" alt="" referrerpolicy="no-referrer">
         <div class="glowl" id="gl"></div>
       </div>
       <ul class="ph" id="ph">
-        <li><i></i><time>22:00</time><span>Hauptteig kneten</span></li>
+        <li><i></i><time>22:00</time><span>Mehl, Wasser, Salz abwiegen</span></li>
+        <li><i></i><time>22:30</time><span>Teig kneten</span></li>
         <li><i></i><time>02:30</time><span>Von Hand formen</span></li>
         <li><i></i><time>03:30</time><span>Rein in den Steinofen</span></li>
-        <li><i></i><time>06:00</time><span>Theke auf, noch warm</span></li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- 5 -->
-<section id="s5" aria-label="Theke">
-  <h2>Heute in der Theke.</h2>
-  <p class="sub">Vier Fächer, tippe eins an.</p>
-  <div class="acc">
-    <details name="theke" open><summary>Brot<small>3 Sorten</small></summary><div class="body"><img src="../musterkorn/img/landbrot.jpg" alt="Landbrot" loading="lazy"><div><h3>Musterkorn-Landbrot</h3><p>Roggenmischbrot, 48 Stunden Teigführung.</p><span class="pr">5,40 €</span><a class="go" href="../musterkorn/#vorbestellen">Vormerken</a></div></div></details>
-    <details name="theke"><summary>Brötchen<small>4 Sorten</small></summary><div class="body"><img src="../musterkorn/img/hero-brote.jpg" alt="Roggenbrötchen" loading="lazy"><div><h3>Roggenbrötchen</h3><p>Kleine Kruste, kräftig, noch warm.</p><span class="pr">0,70 €</span><a class="go" href="../musterkorn/#vorbestellen">Vormerken</a></div></div></details>
-    <details name="theke"><summary>Gebäck<small>5 Sorten</small></summary><div class="body"><img src="../musterkorn/img/croissant.jpg" alt="Buttercroissant" loading="lazy"><div><h3>Buttercroissant</h3><p>27 Schichten, französische Butter.</p><span class="pr">1,60 €</span><a class="go" href="../musterkorn/#vorbestellen">Vormerken</a></div></div></details>
-    <details name="theke"><summary>Süßes<small>3 Sorten</small></summary><div class="body"><img src="../musterkorn/img/donuts.jpg" alt="Donuts" loading="lazy"><div><h3>Donuts</h3><p>Pistazie, Karamell oder Schokolade.</p><span class="pr">2,40 €</span><a class="go" href="../musterkorn/#vorbestellen">Vormerken</a></div></div></details>
+<!-- 3 -->
+<section id="s3" class="pin" aria-label="Ofen">
+  <div class="stick">
+    <div class="t3" id="t3"><h2>Der Ofen heizt vor.</h2><p>Scrollen, die Türen gehen auf.</p></div>
+    <div class="ovenw" id="oven" aria-hidden="true">
+      <div class="wall"></div>
+      <div class="mouth"><div class="fire" id="fire"></div><div class="embers" id="embers"></div><div class="door l" id="dl"></div><div class="door r" id="dr"></div></div>
+      <div class="plate">STEINOFEN · <span id="temp">20</span> °C</div>
+    </div>
+    <div class="dark" id="dark"></div>
+    <div class="t3b" id="t3b">03:30 · Rein in den Ofen.</div>
+    <div class="out" id="out" aria-hidden="false">
+      <div class="outglow" id="outglow"></div>
+      <div class="steam" id="steam"></div>
+      <div class="carry2" id="carry2"><div class="peel"></div><img class="loaf" src="img/landbrot-cut.webp" alt="Frisch gebackenes Landbrot auf dem Brotschieber"></div>
+      <div class="t5" id="t5"><div class="clk">06:00</div><h2>Noch warm aus dem Ofen.</h2><p>Das Landbrot liegt um sechs in der Theke.</p><div class="bt"><a class="b1" href="../musterkorn/">Zur Bäckerei</a><a class="b2" href="../musterkorn/#stempelkarte">Stempelkarte holen</a></div></div>
+    </div>
   </div>
-  <a class="cta" href="../musterkorn/#stempelkarte">Stempelkarte holen</a>
 </section>
-<footer>Testseite für die Bäckerei Musterkorn, fiktiver Betrieb, Fotos: Musterkorn-Entwurf, Unsplash (Teig: Duncan Kidd, Laib: Lucas Myers, Ofen: Yasin Onus).<br><a href="../musterkorn/">Zur Original-Seite mit Stempelkarte</a></footer>
+
+<footer>Testseite für die Bäckerei Musterkorn, fiktiver Betrieb, Fotos: Musterkorn-Entwurf, Unsplash (Zutaten: Ahmet Koç, Teig: Duncan Kidd).<br><a href="../musterkorn/">Zur Original-Seite mit Stempelkarte</a></footer>
 
 <script>
 (function(){
@@ -283,52 +267,63 @@ footer a{color:var(--ink)}
     van.style.transform='translate(-50%,'+(Math.sin(d/38)*1.4)+'px)';
   }
 
-  /* ---- 3 Ofen ---- */
-  var oven=$('oven'),dl=$('dl'),dr=$('dr'),fire=$('fire'),dark=$('dark'),t3=$('t3'),t3b=$('t3b'),temp=$('temp'),inside=$('inside'),embers=$('embers'),wall=oven.querySelector('.wall');
-  var em=[],EN=18,mw=300,mh=300;
+  /* ---- Zeitraffer (vor dem Ofen) ---- */
+  var clock=$('clock'),lay=[$('l0'),$('l1')],gl=$('gl'),phs=$('ph').children;
+  var pm=[0,30,270,330];
+  function r4(c){
+    var m=Math.round(c*330),tt=(22*60+m)%1440,h=Math.floor(tt/60),mi=tt%60;
+    clock.firstChild.nodeValue=(h<10?'0':'')+h+':'+(mi<10?'0':'')+mi;
+    var u=sm(clamp((c-.06)/.16));
+    lay[0].style.opacity=1-u;lay[1].style.opacity=u;
+    lay[0].style.transform='scale('+(1+.12*c)+')';lay[1].style.transform='scale('+(1+.14*c)+')';
+    gl.style.opacity=0;
+    for(var j=0;j<4;j++)phs[j].classList.toggle('on',m>=pm[j]);
+  }
+
+  /* ---- Ofen: hinein, backen, Brot kommt heraus ---- */
+  var oven=$('oven'),dl=$('dl'),dr=$('dr'),fire=$('fire'),dark=$('dark'),t3=$('t3'),t3b=$('t3b'),temp=$('temp'),embers=$('embers'),wall=oven.querySelector('.wall');
+  var carry2=$('carry2'),outglow=$('outglow'),t5=$('t5'),steam=$('steam');
+  var em=[],EN=18,mw=300,mh=300,st=[];
   for(var k=0;k<EN;k++){var e=document.createElement('span');e.className='ember';embers.appendChild(e);em.push(e)}
+  for(var k2=0;k2<7;k2++){var q2=document.createElement('i');steam.appendChild(q2);st.push(q2)}
   function m3(){var m=oven.querySelector('.mouth');mw=m.offsetWidth;mh=m.offsetHeight}
   function r3(c,t){
-    var d=sm(clamp((c-.08)/.3));
+    var d=sm(clamp((c-.05)/.2));
     dl.style.transform='rotateY('+(-110*d)+'deg)';
     dr.style.transform='rotateY('+(110*d)+'deg)';
     fire.style.opacity=.45+.55*d;
     wall.style.setProperty('--sp',d);
-    inside.style.setProperty('--in',clamp((d-.25)/.5));
-    temp.textContent=Math.round(lerp(20,250,sm(clamp((c-.04)/.36))));
-    var q=clamp((c-.4)/.5);
+    temp.textContent=Math.round(lerp(20,250,sm(clamp((c-.03)/.25))));
+    var q=clamp((c-.24)/.26);
     oven.style.transform='scale('+Math.exp(Math.log(26)*q)+')';
-    dark.style.opacity=sm(clamp((c-.72)/.22));
-    t3.style.opacity=1-clamp((c-.08)/.14);
-    t3b.style.opacity=clamp((c-.9)/.08);
+    var dk=sm(clamp((c-.42)/.14));
+    dark.style.opacity=dk;
+    t3.style.opacity=1-clamp((c-.06)/.12);
+    t3b.style.opacity=Math.min(clamp((c-.26)/.06),1-clamp((c-.44)/.06));
     for(var i=0;i<EN;i++){
       var ph=reduce?.5:((t*.1+i*.173)%1);
       var x=((i*53)%86+7)/100*mw+Math.sin(t*1.3+i)*10*(reduce?0:1);
-      var y=mh*(1-ph*1.05);
-      em[i].style.transform='translate('+x+'px,'+y+'px)';
-      em[i].style.opacity=Math.sin(ph*PI)*d*.95;
+      em[i].style.transform='translate('+x+'px,'+mh*(1-ph*1.05)+'px)';
+      em[i].style.opacity=Math.sin(ph*PI)*d*.95*(1-dk);
     }
-  }
-
-  /* ---- 4 Zeitraffer ---- */
-  var clock=$('clock'),lay=[$('l0'),$('l1'),$('l2'),$('l3')],gl=$('gl'),phs=$('ph').children;
-  var pm=[0,270,330,480];
-  function r4(c){
-    var m=Math.round(c<1/3?lerp(0,270,c*3):(c<2/3?lerp(270,330,(c-1/3)*3):lerp(330,480,(c-2/3)*3)));
-    var tt=(22*60+m)%1440,h=Math.floor(tt/60),mi=tt%60;
-    clock.firstChild.nodeValue=(h<10?'0':'')+h+':'+(mi<10?'0':'')+mi;
-    var f=c*3,k=Math.min(2,Math.floor(f)),u=sm(clamp(f-k));
-    for(var i=0;i<4;i++){lay[i].style.opacity=i===k?1-u:(i===k+1?u:0)}
-    lay[0].style.transform='scale('+(1+.06*(1-c))+')';
-    gl.style.opacity=(c>.45&&c<.9)?Math.sin(clamp((c-.45)/.45)*PI)*.8:0;
-    for(var j=0;j<4;j++)phs[j].classList.toggle('on',m>=pm[j]);
+    /* Brot kommt heraus */
+    var o=clamp((c-.58)/.3),eo=1-Math.pow(1-o,3);
+    outglow.style.opacity=sm(clamp((c-.54)/.14));
+    carry2.style.opacity=clamp(o*4);
+    carry2.style.transform='translate3d(0,'+(1-eo)*40+'px,0) rotate('+(reduce?0:Math.sin(t*2)*.012)+'rad) scale('+lerp(.12,1,eo)+')';
+    for(var s2=0;s2<st.length;s2++){
+      var p2=reduce?.5:((t*.14+s2*.19)%1);
+      st[s2].style.transform='translate('+((s2-3)*34+Math.sin(t+s2)*14)+'px,'+(-p2*220)+'px) scale('+(.6+p2)+')';
+      st[s2].style.opacity=Math.sin(p2*PI)*.55*clamp((o-.4)*2);
+    }
+    t5.style.opacity=clamp((c-.86)/.1);
   }
 
   /* ---- Sektionen verwalten ---- */
   var secs=[
-    {el:$('s1'),m:m1,r:r1},{el:$('s2'),m:m2,r:r2},{el:$('s3'),m:m3,r:r3},{el:$('s4'),m:function(){},r:r4}
+    {el:$('s1'),m:m1,r:r1},{el:$('s2'),m:m2,r:r2},{el:$('s4'),m:function(){},r:r4},{el:$('s3'),m:m3,r:r3}
   ];
-  secs.forEach(function(s){s.p=0;s.c=reduce?(s.el.id==='s3'?.3:1):0});
+  secs.forEach(function(s){s.p=0;s.c=reduce?1:0});
   function measure(){secs.forEach(function(s){s.m()})}
   function target(s){
     var r=s.el.getBoundingClientRect(),h=r.height-innerHeight;
