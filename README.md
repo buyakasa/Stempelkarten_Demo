@@ -14,6 +14,8 @@
   (https://buyakasa.github.io/Stempelkarten_Demo/doener/)
 - `doener-foto/`: Döner-Demo mit Foto und Unsplash-Zutatenfotos (Icons statt Fotos für die Zutaten, inkl. Spießkarte mit 10 Stempeln, in der Mitarbeiter-App als „Drehwerk Döner“ eingetragen, Backend-URL noch Platzhalter; nur privates Beispiel, nicht veröffentlichen; Fotos werden direkt von Unsplash geladen, Quellen im Footer; Header-Foto mit ungeklärten Rechten)
   (https://buyakasa.github.io/Stempelkarten_Demo/doener-foto/)
+- `baeckerei-test/`: Testseite Bäckerei Musterkorn mit Scroll-Effekten (Ring-Laib am Haken, Lieferwagen mit Seitwärts-Inhalt, Ofen-Portal, Teig-Zeitraffer mit Backuhr, Ofenturm mit 15 Fächern); ohne Bibliotheken, nicht für Suchmaschinen
+  (https://buyakasa.github.io/Stempelkarten_Demo/baeckerei-test/)
 - `muster-baeckerei/`: Muster-Bäcker, Website mit getrennter Stempelkarte unter `karte/`
 
 Die Hauptadresse leitet auf `musterkorn/` weiter.
