@@ -185,7 +185,8 @@ footer a{color:var(--ink)}
         <img id="l0" src="https://images.unsplash.com/photo-1760445528098-92db82cb5959?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=75&w=900&h=600" alt="" referrerpolicy="no-referrer">
         <img id="l1" src="https://images.unsplash.com/photo-1592038597827-754d5d1fe84e?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=75&w=900&h=600" alt="" referrerpolicy="no-referrer">
         <img id="l2" src="https://images.unsplash.com/photo-1595378832774-ef26f78a2f9d?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=75&w=900&h=600" alt="" referrerpolicy="no-referrer">
-        <img id="l3" src="https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=75&w=900&h=600" alt="" referrerpolicy="no-referrer">
+        <img id="l3" src="https://images.unsplash.com/photo-1666356011542-0acf82fb16a1?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=75&w=900&h=600" alt="" referrerpolicy="no-referrer">
+        <img id="l4" src="https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=75&w=900&h=600" alt="" referrerpolicy="no-referrer">
         <div class="glowl" id="gl"></div>
       </div>
       <ul class="ph" id="ph">
@@ -212,7 +213,7 @@ footer a{color:var(--ink)}
     <div class="out" id="out" aria-hidden="false">
       <div class="outglow" id="outglow"></div>
       <div class="steam" id="steam"></div>
-      <div class="carry2" id="carry2"><svg class="peel" viewBox="0 0 8400 300" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><defs><linearGradient id="pw2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2b97c"/><stop offset="1" stop-color="#b98a4e"/></linearGradient></defs><rect x="760" y="126" width="7640" height="48" rx="24" fill="#9b6e3a"/><rect x="760" y="126" width="7640" height="16" rx="8" fill="#c89b5e"/><ellipse cx="470" cy="172" rx="450" ry="112" fill="#7d5528"/><ellipse cx="470" cy="150" rx="450" ry="110" fill="url(#pw2)"/><g fill="none" stroke="#a97c42" stroke-width="5" opacity=".55"><path d="M90 130c120-30 300-40 560-30"/><path d="M60 160c200 20 520 24 800 0"/><path d="M150 195c200 14 400 12 640-10"/></g></svg><img class="loaf" src="img/landbrot-cut.webp" alt="Frisch gebackenes Landbrot auf dem Brotschieber"></div>
+      <div class="carry2" id="carry2"><svg class="peel" id="cp2" viewBox="0 0 8400 300" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><defs><linearGradient id="pw2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2b97c"/><stop offset="1" stop-color="#b98a4e"/></linearGradient></defs><rect x="760" y="126" width="7640" height="48" rx="24" fill="#9b6e3a"/><rect x="760" y="126" width="7640" height="16" rx="8" fill="#c89b5e"/><ellipse cx="470" cy="172" rx="450" ry="112" fill="#7d5528"/><ellipse cx="470" cy="150" rx="450" ry="110" fill="url(#pw2)"/><g fill="none" stroke="#a97c42" stroke-width="5" opacity=".55"><path d="M90 130c120-30 300-40 560-30"/><path d="M60 160c200 20 520 24 800 0"/><path d="M150 195c200 14 400 12 640-10"/></g></svg><img class="loaf" id="cl2" src="img/landbrot-cut.webp" alt="Frisch gebackenes Landbrot auf dem Brotschieber"></div>
       <div class="t5" id="t5"><div class="clk">06:00</div><h2>Noch warm aus dem Ofen.</h2><p>Das Landbrot liegt um sechs in der Theke.</p><div class="bt"><a class="b1" href="../musterkorn/">Zur Bäckerei</a><a class="b2" href="../musterkorn/#stempelkarte">Stempelkarte holen</a></div></div>
     </div>
   </div>
@@ -270,15 +271,15 @@ footer a{color:var(--ink)}
   }
 
   /* ---- Zeitraffer (vor dem Ofen) ---- */
-  var clock=$('clock'),lay=[$('l0'),$('l1'),$('l2'),$('l3')],gl=$('gl'),phs=$('ph').children;
+  var clock=$('clock'),lay=[$('l0'),$('l1'),$('l2'),$('l3'),$('l4')],gl=$('gl'),phs=$('ph').children;
   var pm=[0,30,270,330];
   function r4(c){
     var m=Math.round(c*330),tt=(22*60+m)%1440,h=Math.floor(tt/60),mi=tt%60;
     clock.firstChild.nodeValue=(h<10?'0':'')+h+':'+(mi<10?'0':'')+mi;
-    var T=[.04,.1,.76],w=[];
-    for(var q=0;q<3;q++)w[q]=sm(clamp((c-T[q])/.06));
-    lay[0].style.opacity=1-w[0];lay[1].style.opacity=w[0]*(1-w[1]);lay[2].style.opacity=w[1]*(1-w[2]);lay[3].style.opacity=w[2];
-    for(var q2=0;q2<4;q2++)lay[q2].style.transform='scale('+(1+(.08+.02*q2)*c)+')';
+    var T=[.04,.1,.2,.78],w=[];
+    for(var q=0;q<4;q++)w[q]=sm(clamp((c-T[q])/.05));
+    lay[0].style.opacity=1-w[0];lay[1].style.opacity=w[0]*(1-w[1]);lay[2].style.opacity=w[1]*(1-w[2]);lay[3].style.opacity=w[2]*(1-w[3]);lay[4].style.opacity=w[3];
+    for(var q2=0;q2<5;q2++)lay[q2].style.transform='scale('+(1+(.08+.02*q2)*c)+')';
     gl.style.opacity=0;
     for(var j=0;j<4;j++)phs[j].classList.toggle('on',m>=pm[j]);
   }
@@ -289,6 +290,7 @@ footer a{color:var(--ink)}
   var em=[],EN=18,mw=300,mh=300,st=[],X0=0,Y0=0,S0=.3,X1=0,Y1=0;
   for(var k=0;k<EN;k++){var e=document.createElement('span');e.className='ember';embers.appendChild(e);em.push(e)}
   for(var k2=0;k2<7;k2++){var q2=document.createElement('i');steam.appendChild(q2);st.push(q2)}
+  var cl2=$('cl2'),cp2=$('cp2');
   function m3(){
     var m=oven.querySelector('.mouth');mw=m.offsetWidth;mh=m.offsetHeight;
     var sw=innerWidth,sh=innerHeight,ow=Math.min(.88*sw,560),oh=ow*1.05,top=sh/2-oh/2;
@@ -296,19 +298,38 @@ footer a{color:var(--ink)}
     X0=sw/2;Y0=top+oh*.86-mh*.2;S0=(mw*.46)/(1.12*fs);
     X1=sw/2;Y1=sh*.42;
   }
+  var RAW='brightness(1.22) saturate(.3) sepia(.25) contrast(.9) drop-shadow(0 .05em .06em rgba(0,0,0,.55))';
   function r3(c,t){
-    var d=sm(clamp((c-.04)/.2));
+    var sw=innerWidth,sh=innerHeight;
+    var d=sm(clamp((c-.02)/.14));
     dl.style.transform='rotateY('+(-110*d)+'deg)';
     dr.style.transform='rotateY('+(110*d)+'deg)';
     fire.style.opacity=.45+.55*d;
     wall.style.setProperty('--sp',d);
-    temp.textContent=Math.round(lerp(20,250,sm(clamp((c-.02)/.22))));
-    var b=clamp((c-.24)/.3);
-    inside.style.setProperty('--in',clamp((d-.3)/.4));
-    insImg.style.filter='brightness('+lerp(.5,1,b)+') sepia('+lerp(.9,.2,b)+') saturate(1.35) drop-shadow(0 4px 6px rgba(0,0,0,.6))';
+    temp.textContent=Math.round(lerp(20,250,sm(clamp((c-.02)/.2))));
+    /* 1) Schieben: Rohling auf dem Schieber in den Ofen */
+    var p1=sm(clamp((c-.14)/.22)),wd=sm(clamp((c-.36)/.1)),b=clamp((c-.4)/.22);
+    var o=clamp((c-.64)/.24),eo=1-Math.pow(1-o,3),pull=o>0;
+    var inOv=c>=.36&&!pull;
+    var x2,y2,sc,op;
+    if(!pull){
+      x2=lerp(X1,X0,p1);y2=lerp(sh*.8,Y0,p1);sc=lerp(1,S0,p1);
+      op=sm(clamp((c-.12)/.04))*(c<.5?1:0);
+      cl2.style.opacity=c<.36?1:0;cl2.style.filter=RAW;
+      cp2.style.transform='translate3d('+(wd*sw*1.6/(sc*Math.min(.55*sw,380)))+'px,'+(wd*sh*.2/(sc*Math.min(.55*sw,380)))+'px,0)';
+      cp2.style.opacity=1-wd;
+    }else{
+      x2=lerp(X0,X1,eo);y2=lerp(Y0,Y1,eo)+Math.sin(eo*PI)*14;sc=lerp(S0,1,eo);op=1;
+      cl2.style.opacity=1;cl2.style.filter='';cp2.style.transform='none';cp2.style.opacity=1;
+    }
+    carry2.style.opacity=op;
+    carry2.style.transform='translate3d('+x2+'px,'+y2+'px,0) rotate('+(reduce?0:Math.sin(t*2)*.012*eo)+'rad) scale('+sc+')';
+    /* 2) Backen */
+    inside.style.opacity=inOv?clamp((c-.36)/.03):0;
+    insImg.style.filter='brightness('+lerp(1.22,.95,b)+') saturate('+lerp(.3,1.4,b)+') sepia('+lerp(.25,.55,b)+') contrast('+lerp(.9,1.08,b)+') drop-shadow(0 4px 6px rgba(0,0,0,.6))';
     var tt=210+Math.round(lerp(0,150,b));
     t3b.textContent=('0'+Math.floor(tt/60)).slice(-2)+':'+('0'+tt%60).slice(-2);
-    t3b.style.opacity=Math.min(clamp((c-.22)/.05),1-clamp((c-.55)/.05));
+    t3b.style.opacity=Math.min(clamp((c-.38)/.04),1-clamp((c-.6)/.04));
     t3.style.opacity=1-clamp((c-.06)/.12);
     for(var i=0;i<EN;i++){
       var ph=reduce?.5:((t*.1+i*.173)%1);
@@ -316,20 +337,16 @@ footer a{color:var(--ink)}
       em[i].style.transform='translate('+x+'px,'+mh*(1-ph*1.05)+'px)';
       em[i].style.opacity=Math.sin(ph*PI)*d*.95;
     }
-    var o=clamp((c-.58)/.3),eo=1-Math.pow(1-o,3),on=o>0;
-    inside.style.opacity=on?0:1;
+    /* 3) Herausziehen */
     oven.style.transform='scale('+lerp(1,1.18,eo)+')';
     oven.style.opacity=lerp(1,.22,eo);
-    outglow.style.opacity=sm(clamp((c-.56)/.2));
-    var x2=lerp(X0,X1,eo),y2=lerp(Y0,Y1,eo)+Math.sin(eo*PI)*14,sc=lerp(S0,1,eo);
-    carry2.style.opacity=on?1:0;
-    carry2.style.transform='translate3d('+x2+'px,'+y2+'px,0) rotate('+(reduce?0:Math.sin(t*2)*.012*eo)+'rad) scale('+sc+')';
+    outglow.style.opacity=sm(clamp((c-.62)/.2));
     for(var s2=0;s2<st.length;s2++){
       var p2=reduce?.5:((t*.14+s2*.19)%1);
       st[s2].style.transform='translate('+((s2-3)*34+Math.sin(t+s2)*14)+'px,'+(-p2*220)+'px) scale('+(.6+p2)+')';
       st[s2].style.opacity=Math.sin(p2*PI)*.55*clamp((o-.5)*2);
     }
-    t5.style.opacity=clamp((c-.86)/.1);
+    t5.style.opacity=clamp((c-.9)/.08);
   }
 
   /* ---- Sektionen verwalten ---- */
